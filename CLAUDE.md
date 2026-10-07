@@ -160,7 +160,7 @@ To view on phone: same Wi-Fi network, navigate to `http://<laptop-ip>:8080`.
    - For Charities → Launch Your Campaign → `charities.html`
    - For Individuals → Join a Team Near You → `join.html`
 
-8. **Footer** — 4-column grid (`1.4fr 2fr 1fr 0.8fr`): brand/tagline (Inspire Change logo image), Pages (`.footer-pages` — centered rows of links with gold dot `.footer-sep` separators: sub-pages show Home · Partner With Us · Launch a Campaign / Join a Team · Contact; homepage shows one row of Partner With Us · Launch a Campaign · Join a Team), Contact (email only), Follow Us (LinkedIn only). Background `transparent` to show body gradient. Gold `border-top` at `rgba(212,168,75,0.15)` for separation. Contact column shows only `info@envisionfundraising.ca` (no phone/address). Homepage footer omits "Home" and "Contact" links. Pages-row links hover with a gentle `scale(1.08)` + gold underline.
+8. **Footer** — 4-column grid (footer-bottom: "© 2026 Envision Fundraising Inc." + "Website by Oliver Beatty") (`1.4fr 2fr 1fr 0.8fr`): brand/tagline (Inspire Change logo image), Pages (`.footer-pages` — centered rows of links with gold dot `.footer-sep` separators: sub-pages show Home · Partner With Us · Launch a Campaign / Join a Team · Contact; homepage shows one row of Partner With Us · Launch a Campaign · Join a Team), Contact (email only), Follow Us (LinkedIn only). Background `transparent` to show body gradient. Gold `border-top` at `rgba(212,168,75,0.15)` for separation. Contact column shows only `info@envisionfundraising.ca` (no phone/address). Homepage footer omits "Home" and "Contact" links. Pages-row links hover with a gentle `scale(1.08)` + gold underline.
 
 ### Visual Progression Effects
 The homepage uses several layered techniques to create a sense of scroll progression:
@@ -357,7 +357,6 @@ The locations grid converts to a 3D horizontal auto-scrolling carousel on mobile
 
 ### Placeholder Content to Replace
 - Supporting team grid section removed — all team members now in `.team-featured` cards
-- Footer credit: `Website by [Your Name/Agency]`
 
 ### Logo Situation
 - All logos now PNG except Trillium (still .jpg)

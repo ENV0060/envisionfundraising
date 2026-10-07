@@ -3,6 +3,33 @@
 ## Overview
 Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US company running face-to-face donor fundraising campaigns for major charities. Built as clean multi-page HTML/CSS/JS — no frameworks.
 
+## Start Here (for a new session)
+
+### Where the code lives
+- **Live site**: https://envisionfundraising.ca (Netlify; auto-deploys from GitHub `ENV0060/envisionfundraising`, branch `main`). Also served at `envisionfundraising.netlify.app`.
+- **Work in a git worktree, not the main folder.** All edits since March were made on branch `claude/site-updates` in `/Users/ollie/Envision - Website/.claude/worktrees/eloquent-hugle`, pushed to `main`. The main folder (`/Users/ollie/Envision - Website`) is Ollie's **photo/document drop folder** and its own `main` checkout is stale with local changes — do not edit or commit there.
+- **First thing each session**: `git fetch origin` and make sure your branch contains `origin/main` (`git log --oneline -1 origin/main`); if starting a new worktree, base it on `origin/main`.
+
+### Workflow Ollie expects
+1. Make the change → **verify in the preview** (`preview_start` name `envision-site`; desktop ~1280px, and mobile) → commit locally with a clear message.
+2. **Do not push until Ollie says "push"** (Ollie often batches several changes first). To push, Ollie pastes a GitHub token in chat; push with it inline and never store it:
+   `git -c credential.helper= push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" <branch>:main`
+   Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
+3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=36**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
+4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
+
+### Photos
+- Ollie drops originals in the main folder (e.g. `/Users/ollie/Envision - Website/Photos/...`). Copy **web-sized** versions into the worktree: `sips -Z 1600 -s format jpeg -s formatOptions 80 <src> --out <dst>` (team headshots ~800px). Never commit the 5–17 MB camera originals.
+- Check what arrives: phone screenshots may have black bars to crop out; files named `.jpg` may really be PNG/WebP; phone exports with `uuid=…&code=…` names get renamed (e.g. `flare-<8 chars>.jpg`).
+- After adding collage photos, review crops at tile shape and add `photoFocus` entries as needed (see Join page section).
+- **Photo Crop Review page** (Claude artifact, private to Ollie): https://claude.ai/artifact/AD9PtxaKdGyq1fWGq3eCKe — shows every photo as the site crops it; Ollie ticks "Redo" and pastes back a list of IDs (C12, T3, BD-Windsor…). Regenerate it after photo changes with `ruby -E UTF-8:UTF-8 tools/crop-review/build.rb` (writes `photo-crop-review.html` there), then republish that file to the same artifact URL.
+
+### Copy (writing) preferences
+- Keep Ollie's voice; tighten rather than rewrite. Explain small grammar fixes in a line.
+- Avoid run-on sentences and comma chains, slogan-style "punchy" lines, and generic/eye-roll phrasing ("a force in…", "change the world"). Prefer concrete facts (e.g. "500,000 donors… sights set on a million").
+- Don't invent claims or numbers; use only figures already on the site or given by Ollie.
+- Offer 2–3 options when Ollie is workshopping, with a recommendation.
+
 ## Design System
 
 ### Colours
@@ -100,7 +127,7 @@ To view on phone: same Wi-Fi network, navigate to `http://<laptop-ip>:8080`.
 
 8 sections including decorative curve dividers (stripped down from earlier 10-section version):
 
-1. **Navigation** — Fixed sticky nav with Inspire Change logo image (`Photos/Envision Logo - Inspire Change.png`, `filter: invert(1)`, 36px height) + hamburger only (no visible nav-links on homepage). Hamburger opens a slide-in dropdown panel from the right. Dropdown contains: audience links (Partner With Us, Launch Your Campaign, Join a Team Near You), divider, About Us, Meet the Team, Careers, FAQs, Get In Touch button, and social icons. Audience links in dropdown use class `dropdown-audience-links`. SVG inside button has `pointer-events: none` to fix click propagation. Scrolled state: **dynamic JS-driven background** that samples the body gradient at the current scroll position, creating a seamless color match (no visible border or hard line). Desktop padding `14px 0 42px`, mobile `10px 0 32px`.
+1. **Navigation** — Fixed sticky nav with Inspire Change logo image (`Photos/Envision Logo - Inspire Change.png`, `filter: invert(1)`, 36px height) + hamburger only (no visible nav-links on homepage). Hamburger opens a slide-in dropdown panel from the right. Dropdown contains: audience links (Partner With Us, Launch Your Campaign, Join a Team Near You), divider, About Us, Meet the Team, Get In Touch button, and a LinkedIn icon (no Careers/FAQs links — removed). Audience links in dropdown use class `dropdown-audience-links`. SVG inside button has `pointer-events: none` to fix click propagation. Scrolled state: **dynamic JS-driven background** that samples the body gradient at the current scroll position, creating a seamless color match (no visible border or hard line). Desktop padding `14px 0 42px`, mobile `10px 0 32px`.
 
 2. **Hero** — Full-viewport with animated intro sequence using **Inspire Change logo** (`Photos/Envision Logo - Inspire Change.png`):
    - Single image with `filter: invert(1)` + `mix-blend-mode: screen` for dark background rendering
@@ -133,7 +160,7 @@ To view on phone: same Wi-Fi network, navigate to `http://<laptop-ip>:8080`.
    - For Charities → Launch Your Campaign → `charities.html`
    - For Individuals → Join a Team Near You → `join.html`
 
-8. **Footer** — 4-column grid (`1.4fr 2fr 1fr 0.8fr`): brand/tagline (Inspire Change logo image), Pages (`.footer-pages` — centered rows of links with gold dot `.footer-sep` separators: sub-pages show Home · Partner With Us · Launch a Campaign / Join a Team · Contact; homepage shows one row of Partner With Us · Launch a Campaign · Join a Team), Contact (email only), Follow Us (LinkedIn only). Background `transparent` to show body gradient. Gold `border-top` at `rgba(212,168,75,0.15)` for separation. Contact info is placeholder. Homepage footer omits "Home" and "Contact" links. Page links have hover scale effect (`transform: scale(1.16)` with `transform-origin: left center`); contact links excluded from scale via `.footer-contact` class.
+8. **Footer** — 4-column grid (`1.4fr 2fr 1fr 0.8fr`): brand/tagline (Inspire Change logo image), Pages (`.footer-pages` — centered rows of links with gold dot `.footer-sep` separators: sub-pages show Home · Partner With Us · Launch a Campaign / Join a Team · Contact; homepage shows one row of Partner With Us · Launch a Campaign · Join a Team), Contact (email only), Follow Us (LinkedIn only). Background `transparent` to show body gradient. Gold `border-top` at `rgba(212,168,75,0.15)` for separation. Contact column shows only `info@envisionfundraising.ca` (no phone/address). Homepage footer omits "Home" and "Contact" links. Pages-row links hover with a gentle `scale(1.08)` + gold underline.
 
 ### Visual Progression Effects
 The homepage uses several layered techniques to create a sense of scroll progression:
@@ -213,8 +240,8 @@ Interactive city explorer page for team recruitment:
 - **Page Hero**: Dual-state hero — landing shows "Join a Team Near You" (Inter 600 weight, off-white) + 5 static team photos from `Photos/Company Team Photos/Join a Team Landing Photos/`. When city selected, hero transforms to city skyline photo with Ken Burns zoom, city name + tagline overlay.
 - **`.join-content-wrapper`**: Same radial gradient overlay pattern as partner/team/about pages. `::before` navy veil for seamless hero blend.
 - **City Selection Grid** (`.join-explorer`): 10 city cards in 4-column grid (`max-width: 1200px`). Each card: skyline photo, gradient scrim, city name + metadata (region, est. year). Bouncy hover (scale + translateY + gold border glow). Cities: Ottawa (2014, founding), Toronto / GTA (2016, includes the Mississauga office), Vancouver (2017), Calgary (2018), Edmonton (2020), Halifax (2023), Windsor (2024), Denver (2026), Houston (2026), Montreal (2026). City copy lives in `cityData` / `cityOrder` in script.js. A city can set `bannerPos` (e.g. Windsor `center 35%`) to move the city-page banner crop.
-- **City Detail View** (`.join-detail`): Two-column layout — left sidebar (220px sticky) with 7 other city thumbnail cards + "Join a Team Near You" label; right main panel with team info card, 6-photo collage (3x2 grid), Apply Now + View All Cities CTAs.
-- **Photo Collage**: 6 photos at a time (rotation: one tile swaps every 2.8s; tiles take turns in shuffled rounds with the most recently changed tiles held to the end of the next round, so each photo stays up ~14s+; swaps preload + decode the next photo, then fade photo and blurred backdrop together via `.swapping`; `collageGen` invalidates timers from a previous city visit) drawn from the `teamPhotos` list in script.js (`Photos/Company Team Photos/` — Calgary, FLARE, Vancouver and 2026 Gala folders). New phone-export photos with messy names (e.g. `uuid=…&code=001…`) are copied in as `flare-<first 8 of uuid>.jpg` in a 3-column CSS grid (210px rows, 12px gap). Images use `object-position: center 22%` so portrait shots keep heads in frame. Photos that need a different crop are listed in `photoFocus` (script.js, next to `teamPhotos`) — e.g. tall selfies with faces low in the frame use `center 50%`–`65%`; `setCollagePhoto()` applies it. A `photoFocus` value can also be an object: `{ fit: true }` shows the whole photo (object-fit: contain) over a blurred copy of itself (`.join-collage-item.is-fit::before`, `--fit-bg`), and `{ fit: true, zoom: 1.4 }` zooms partway back in, anchored at `pos` (default top centre). **Add new photos as web-sized copies** (≈1600px long edge, JPEG ~80% — e.g. `sips -Z 1600 -s format jpeg -s formatOptions 80`), never the 5–17 MB camera originals. Photos cycle every 2.8s with opacity fade animation. Runtime filename-based dedup prevents same image from different paths. 30-second cooldown on removed photos before re-entering pool. Fisher-Yates shuffle for randomized order.
+- **City Detail View** (`.join-detail`): Two-column layout — left sidebar (220px sticky, scrolls) with the other 9 city thumbnail cards + "Join a Team Near You" label; right main panel with team info card, 6-photo collage (3x2 grid), Apply Now + View All Cities CTAs.
+- **Photo Collage**: 6 photos at a time (rotation: one tile swaps every 2.8s; tiles take turns in shuffled rounds with the most recently changed tiles held to the end of the next round, so each photo stays up ~14s+; swaps preload + decode the next photo, then fade photo and blurred backdrop together via `.swapping`; `collageGen` invalidates timers from a previous city visit) drawn from the `teamPhotos` list in script.js (`Photos/Company Team Photos/` — Calgary, FLARE, Vancouver and 2026 Gala folders). New phone-export photos with messy names (e.g. `uuid=…&code=001…`) are copied in as `flare-<first 8 of uuid>.jpg` in a 3-column CSS grid (210px rows, 12px gap). Images use `object-position: center 22%` so portrait shots keep heads in frame. Photos that need a different crop are listed in `photoFocus` (script.js, next to `teamPhotos`) — e.g. tall selfies with faces low in the frame use `center 50%`–`65%`; `setCollagePhoto()` applies it. A `photoFocus` value can also be an object: `{ fit: true }` shows the whole photo (object-fit: contain) over a blurred copy of itself (`.join-collage-item.is-fit::before`, `--fit-bg`), and `{ fit: true, zoom: 1.4 }` zooms partway back in, anchored at `pos` (default top centre). **Add new photos as web-sized copies** (≈1600px long edge, JPEG ~80% — e.g. `sips -Z 1600 -s format jpeg -s formatOptions 80`), never the 5–17 MB camera originals. Runtime filename-based dedup prevents same image from different paths. 30-second cooldown on removed photos before re-entering pool. Fisher-Yates shuffle for randomized order.
 - **Transitions**: Grid → detail (fade out/up → fade in/up with staggered sidebar + collage entrance). City swap via sidebar (crossfade main panel). Detail → grid via "View All Cities" button.
 - **Browser History**: `pushState`/`popstate` for proper back/forward navigation between grid and city states. URL hash deep linking (`#city-ottawa` etc.).
 - **CTA Section**: "Looking for Other Opportunities?" with editorial two-column layout (reuses `.team-cta-row`): For Directors → Partner With Us, For Charities → Launch a Campaign.
@@ -234,7 +261,7 @@ Application/contact form page with Netlify form integration:
   - **Submit**: Gold CTA button, client-side validation (required fields + email format)
 - **CTA Section**: "Looking for Something Else?" with Partner With Us + Join a Team links
 - Shared footer + nav with visible nav-links
-- All pages use cache busters `style.css?v=18` / `script.js?v=18` — bump on every CSS/JS change
+- Cache busters: see "Start Here → Workflow" (currently `?v=36` on every page)
 
 ## Navigation — Unified Across All Pages
 
@@ -300,7 +327,7 @@ The locations grid converts to a 3D horizontal auto-scrolling carousel on mobile
 - `clip-path: polygon()` animation for progressive logo reveal — L-shaped polygon hides bottom-right ("Inspire Change.") while keeping left (brackets) fully visible, then collapses notch to reveal
 - `filter: invert(1)` + `mix-blend-mode: screen` on hero logo img and nav logo for dark background rendering
 - `mix-blend-mode: overlay` for hero logo shimmer effect
-- Footer link hover: `transform: scale(1.16)` with `transform-origin: left center`, contact links excluded
+- Footer Pages-row link hover: `scale(1.08)` with centred transform-origin + gold underline
 - Location cards as `<a>` elements linking to `join.html`
 - **Wrapper div pattern** (`.team-paths-wrapper`, `.partner-content-wrapper`): When radial gradient overlays must span multiple sections seamlessly, wrap them in a single parent div with overlays on the parent and all sections set to `background: transparent`. Prevents visible seams at section boundaries (CSS backgrounds are confined to their element's bounding box).
 - **Editorial CTA pattern** (`.team-cta-row` / `.team-cta-block`): Two-column grid of link blocks with gold top border that animates to full width on hover via `::before` pseudo-element. Reused on both team.html and partner.html.
@@ -342,7 +369,7 @@ The locations grid converts to a 3D horizontal auto-scrolling carousel on mobile
 - Prefers iterative visual refinement — likes seeing changes and adjusting
 - Warm, mission-driven but visually sophisticated aesthetic
 - No frameworks — clean multi-page HTML/CSS/JS
-- Personality-driven copy (team bios are witty/bold, not corporate)
+- Team bios are now sincere and specific (written with Ollie), not the old jokey placeholders
 
 ## Director Openings (Open Positions)
 - **Join page**: `directorOpenings` object in script.js (next to `cityData`) lists hiring cities (currently Ottawa and Vancouver; Halifax removed 2026-10-05 once its team was filled) with a per-city lead paragraph. `renderCityContent()` fills `#spotlight-city-name`, `#spotlight-lead`, `#spotlight-meta` and toggles `.active` on `#detail-city-spotlight`. Add/remove a city by editing that object only.

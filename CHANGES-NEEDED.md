@@ -118,3 +118,14 @@ Notes: Reply goes to the applicant (form field is named `email`). Resumes arrive
 The domain's SPF TXT record is `v=spf1 include:secureserver.net -all`, which doesn't authorize Microsoft 365 (the actual mail provider, per the MX record). Outgoing mail may land in spam; DKIM is set up, which partly compensates.
 
 Change the `@` TXT record to `v=spf1 include:spf.protection.outlook.com -all` — first confirm nothing else sends mail as @envisionfundraising.ca (newsletter tools etc.); if something does, add its include too.
+
+---
+
+## 9. Stop publishing internal files on the live site
+
+**Status:** Pending (found 2026-10-07; needs Ollie's go-ahead)
+**Priority:** High
+
+Netlify publishes every file in the repo, so these are publicly downloadable from envisionfundraising.ca: `CLAUDE.md`, `CHANGES-NEEDED.md`, `Considerations and To-Do's.docx`, `Charity Websites List.docx`, the save-state pages (`index-new-logo.html`, `style-new-logo.css`, `join-cramped-save.html`, `style-cramped-save.css`) and `tools/`.
+
+Proposed fix: add a `netlify.toml` whose build command deletes those files from the deploy only (they stay in the repo and in Ollie's folder), then confirm each URL returns 404. Until then, keep sensitive details out of CLAUDE.md and CHANGES-NEEDED.md.

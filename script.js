@@ -1195,32 +1195,6 @@ document.addEventListener('DOMContentLoaded', () => {
       el.addEventListener('mouseleave', () => setStep(el.dataset.step, false));
     });
 
-    // Dotted arch joining the three step cards at the same spot (top middle of each)
-    const arch = pwLoop.querySelector('.pw-arch');
-    const layout = pwLoop.querySelector('.pw-orbit-layout');
-    const drawArch = () => {
-      if (!arch || getComputedStyle(arch).display === 'none') return;
-      const box = layout.getBoundingClientRect();
-      const topMid = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2 - box.left, r.top - box.top]; };
-      const [rx, ry] = topMid(layout.querySelector('.pw-card--review'));
-      const [px, py] = topMid(layout.querySelector('.pw-card--plan'));
-      const [tx, ty] = topMid(layout.querySelector('.pw-card--train'));
-      const lift = (ry - py) * 0.12;
-      arch.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-      arch.querySelector('.pw-arch-path').setAttribute('d',
-        `M${rx},${ry} C${rx},${py + lift} ${rx + (px - rx) * 0.45},${py} ${px},${py} ` +
-        `C${tx - (tx - px) * 0.45},${py} ${tx},${py + lift} ${tx},${ty}`);
-      [[rx, ry], [px, py], [tx, ty]].forEach(([x, y], i) => {
-        const dot = arch.querySelectorAll('.pw-arch-dot')[i];
-        dot.setAttribute('cx', x); dot.setAttribute('cy', y);
-      });
-    };
-    drawArch();
-    window.addEventListener('resize', drawArch);
-    window.addEventListener('load', drawArch);
-    if (document.fonts) document.fonts.ready.then(drawArch);
-    layout.addEventListener('transitionend', e => { if (e.target.classList.contains('pw-card')) drawArch(); });
-
     // Deep links (#street-fundraising etc., from the homepage and the hero) open that channel
     const openFromHash = () => {
       const id = location.hash.slice(1);

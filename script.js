@@ -1162,7 +1162,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const panels = [...pwLoop.querySelectorAll('.pw-panel')];
     const photos = [...pwLoop.querySelectorAll('.pw-cycle-photo img')];
     const nodes = [...pwLoop.querySelectorAll('.pw-node')];
+    const fulls = [...pwLoop.querySelectorAll('.pw-full-text')];
     panelWrap.classList.add('is-enhanced');
+    pwLoop.classList.add('is-enhanced');
 
     const selectChannel = (id, focusTab) => {
       tabs.forEach(t => {
@@ -1174,6 +1176,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       panels.forEach(p => p.classList.toggle('is-active', p.id === id));
       photos.forEach(img => img.classList.toggle('is-active', img.dataset.channel === id));
+      fulls.forEach(f => f.classList.toggle('is-active', f.dataset.channel === id));
     };
 
     tabs.forEach((tab, i) => {

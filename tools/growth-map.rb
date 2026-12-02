@@ -1,44 +1,91 @@
-# Builds the homepage growth map SVG + timeline from real city coordinates
-LON_MIN, LAT_MAX, K = -127.0, 56.5, 21.1
+# Builds the homepage growth map SVG (dotted North America + offices + arcs).
+# Run: ruby tools/growth-map.rb > /tmp/map.svg, then replace the <svg class="growth-svg"> block in index.html.
+LON_MIN, LAT_MAX, K = -131.0, 61.5, 18.86
 C = Math.cos(45 * Math::PI / 180)
+W = 1000
+H = ((LAT_MAX - 24.0) * K).round
 proj = ->(lat, lon) { [((lon - LON_MIN) * C * K).round(1), ((LAT_MAX - lat) * K).round(1)] }
-# id, name, label, year, lat, lon, label anchor, dx, dy
-cities = [
-  ['ottawa',    'Ottawa',        'Ottawa',        2014, 45.42, -75.70, 'end',   -14, -14],
-  ['toronto',   'Toronto / GTA', 'Toronto / GTA', 2016, 43.65, -79.38, 'end',   -12,   6],
-  ['vancouver', 'Vancouver',     'Vancouver',     2017, 49.28,-123.12, 'start',  14,   5],
-  ['calgary',   'Calgary',       'Calgary',       2018, 51.05,-114.07, 'start',  14,  20],
-  ['edmonton',  'Edmonton',      'Edmonton',      2020, 53.55,-113.49, 'start',  14,  -8],
-  ['halifax',   'Halifax',       'Halifax',       2023, 44.65, -63.57, 'end',   -14,  24],
-  ['windsor',   'Windsor',       'Windsor',       2024, 42.31, -83.04, 'start',  12,  20],
-  ['denver',    'Denver',        'Denver',        2026, 39.74,-104.99, 'start',  14,   5],
-  ['houston',   'Houston',       'Houston',       2026, 29.76, -95.37, 'start',  14,   5],
-  ['montreal',  'Montreal',      'Montreal',      2026, 45.50, -73.57, 'start',  10, -14],
+unproj = ->(x, y) { [LAT_MAX - y / K, x / (C * K) + LON_MIN] }
+
+# Simplified coastline (lon, lat) — continental Canada/US/northern Mexico within the map window
+LAND = [
+  [-140, 60], [-131, 57.5], [-130.5, 55], [-128.5, 52.5], [-127.8, 50.8], [-125.5, 49.5], [-124.6, 48.4],
+  [-124.7, 47], [-124.1, 43.5], [-124.4, 42], [-124.2, 40.4], [-123.4, 38.6], [-122.5, 37.7], [-121.9, 36.6],
+  [-121.3, 35.6], [-120.6, 34.6], [-118.4, 34], [-117.2, 32.7], [-116.6, 31.5], [-115.8, 30.3], [-114.6, 28.6],
+  [-113.5, 26.5], [-112, 24.5], [-110, 23], [-106, 23], [-98, 23], [-97.8, 24.5], [-97.2, 26], [-97.4, 27.8],
+  [-96.5, 28.4], [-95, 29.3], [-93.8, 29.7], [-92, 29.6], [-91, 29.2], [-89.4, 29], [-89.6, 30.2], [-88, 30.4],
+  [-86.5, 30.4], [-85, 29.7], [-84, 30.1], [-82.8, 29], [-82.7, 27.8], [-81.8, 26.1], [-81, 25.2], [-80.4, 25.2],
+  [-80, 26.8], [-80.6, 28.5], [-81.4, 30.4], [-81.1, 32], [-79.9, 32.8], [-78, 33.9], [-76.6, 34.7], [-75.5, 35.2],
+  [-75.9, 36.9], [-75.1, 38.8], [-74, 40.5], [-72, 41], [-70, 41.6], [-70.6, 42.6], [-70.2, 43.7], [-68, 44.4],
+  [-67, 44.8], [-66, 45.2], [-64.8, 45.4], [-64.3, 45.2], [-65.8, 43.8], [-64.4, 44.2], [-63.6, 44.6], [-61.5, 45.1],
+  [-60, 45.9], [-60.4, 47], [-61.5, 45.9], [-62.6, 45.8], [-64.6, 46.4], [-64.8, 47.8], [-64.2, 48.8], [-65.5, 49.2],
+  [-67.2, 49.3], [-68.6, 48.6], [-70, 47.6], [-69, 48.6], [-67, 49.4], [-64.5, 50.2], [-60, 50.2], [-57, 51.5],
+  [-56, 52.8], [-57.5, 54.5], [-59.5, 55.4], [-61.5, 56.5], [-63, 58], [-70, 61], [-78, 62.5], [-77.5, 60],
+  [-77.3, 57.5], [-76.6, 56], [-78.5, 54.8], [-78.9, 52.5], [-79.7, 51.3], [-80.6, 51.6], [-81.2, 52.3],
+  [-82.3, 55.1], [-85, 55.3], [-88, 56.5], [-92.5, 57.2], [-94.5, 58.8], [-95, 62], [-140, 62]
 ]
-w = 1000; h = ((LAT_MAX - 27.0) * K).round
-ox, oy = proj.(cities[0][4], cities[0][5])
+NEWFOUNDLAND = [[-59.3, 47.6], [-59.4, 48.5], [-57.5, 50.6], [-55.6, 51.6], [-55.4, 49.6], [-53.5, 49.3],
+                [-52.7, 47.6], [-53.5, 46.7], [-55.9, 47.1], [-56.2, 47.6]]
+VANCOUVER_ISLAND = [[-128.4, 50.8], [-125.2, 50.3], [-123.3, 48.4], [-124.7, 48.6], [-126.6, 49.6]]
+WATER = [
+  [[-92.1, 46.7], [-90.4, 46.6], [-87.6, 46.5], [-84.7, 46.5], [-84.6, 46.9], [-85, 47.8], [-87.2, 48.8], [-89.3, 48.4], [-90.8, 47.3]],  # Superior
+  [[-87.8, 42], [-87.2, 41.6], [-86.4, 42.4], [-86.2, 44.2], [-85.4, 45.3], [-85, 45.8], [-86.5, 45.8], [-87.6, 44.9], [-87.9, 43.2]],      # Michigan
+  [[-84.7, 45.8], [-83.6, 45.9], [-81.7, 45.9], [-80.2, 45.3], [-80.6, 44.6], [-81.7, 44.8], [-82.4, 43.1], [-82.6, 43.7], [-83.4, 44.4], [-84.2, 45.6]], # Huron
+  [[-83.4, 41.7], [-81.6, 41.5], [-79.8, 42.3], [-79.1, 42.8], [-80.5, 42.6], [-82.5, 42]],                                                # Erie
+  [[-79.8, 43.3], [-79.2, 43.2], [-77.6, 43.3], [-76.2, 43.6], [-76.4, 44.1], [-77.6, 44], [-79.4, 43.7]],                               # Ontario
+  [[-114.8, 31.8], [-113.1, 31.3], [-111.9, 29], [-110.5, 27.3], [-109.5, 25.5], [-110.5, 24.2], [-112, 26], [-113.3, 28.5], [-114.5, 30.6]] # Gulf of California
+]
+
+def inside?(pt, poly)
+  x, y = pt
+  c = false
+  j = poly.size - 1
+  poly.each_with_index do |(xi, yi), i|
+    xj, yj = poly[j]
+    c = !c if ((yi > y) != (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)
+    j = i
+  end
+  c
+end
+land = ->(lat, lon) {
+  p = [lon, lat]
+  (inside?(p, LAND) || inside?(p, NEWFOUNDLAND) || inside?(p, VANCOUVER_ISLAND)) && WATER.none? { |w| inside?(p, w) }
+}
+
+# office cities: id, name, year, lat, lon, label anchor, dx, dy
+cities = [
+  ['ottawa',    'Ottawa',        2014, 45.42, -75.70, 'end',   -14, -14],
+  ['toronto',   'Toronto / GTA', 2016, 43.65, -79.38, 'end',   -12,   6],
+  ['vancouver', 'Vancouver',     2017, 49.28,-123.12, 'start',  14,   5],
+  ['calgary',   'Calgary',       2018, 51.05,-114.07, 'start',  14,  20],
+  ['edmonton',  'Edmonton',      2020, 53.55,-113.49, 'start',  14,  -8],
+  ['halifax',   'Halifax',       2023, 44.65, -63.57, 'end',   -14,  24],
+  ['windsor',   'Windsor',       2024, 42.31, -83.04, 'start',  12,  20],
+  ['denver',    'Denver',        2026, 39.74,-104.99, 'start',  14,   5],
+  ['houston',   'Houston',       2026, 29.76, -95.37, 'start',  14,   5],
+  ['montreal',  'Montreal',      2026, 45.50, -73.57, 'start',  10, -14],
+]
+ox, oy = proj.(cities[0][3], cities[0][4])
+
 out = []
-out << %(<svg class="growth-svg" viewBox="0 0 #{w} #{h}" role="img" aria-label="Map of Envision offices across North America, growing outward from Ottawa since 2014">)
-# graticule: soft curved parallels + meridians
-out << %(  <g class="growth-graticule" aria-hidden="true">)
-[30, 35, 40, 45, 50, 55].each do |lat|
-  y = ((LAT_MAX - lat) * K).round(1)
-  out << %(    <path d="M-40,#{(y + 26).round(1)} Q#{w / 2},#{(y - 26).round(1)} #{w + 40},#{(y + 26).round(1)}"/>)
+out << %(<svg class="growth-svg" viewBox="0 0 #{W} #{H}" role="img" aria-label="Map of Envision offices across North America, growing outward from Ottawa since 2014">)
+# dotted land
+step = 13
+d = +''
+(step / 2).step(H, step) do |y|
+  (step / 2).step(W, step) do |x|
+    lat, lon = unproj.(x, y)
+    d << "M#{x} #{y}h0" if land.(lat, lon)
+  end
 end
-[-120, -110, -100, -90, -80, -70].each do |lon|
-  x = ((lon - LON_MIN) * C * K).round(1)
-  bow = ((x - w / 2.0) * 0.08).round(1)
-  out << %(    <path d="M#{(x - bow).round(1)},-20 Q#{(x + bow).round(1)},#{h / 2} #{(x - bow).round(1)},#{h + 20}"/>)
-end
-out << %(  </g>)
-# arcs from Ottawa, in founding order
+out << %(  <path class="growth-land" aria-hidden="true" d="#{d}"/>)
+# arcs from Ottawa in founding order
 out << %(  <g class="growth-arcs" aria-hidden="true">)
 cities.each_with_index do |c, i|
   next if i.zero?
-  x, y = proj.(c[4], c[5])
+  x, y = proj.(c[3], c[4])
   dx, dy = x - ox, y - oy
   dist = Math.hypot(dx, dy)
-  # bow each arc "north" (perpendicular, towards smaller y)
   nx, ny = -dy / dist, dx / dist
   nx, ny = -nx, -ny if ny > 0
   bow = [dist * 0.22, 16].max
@@ -46,14 +93,13 @@ cities.each_with_index do |c, i|
   out << %(    <path pathLength="1" style="--i:#{i}" d="M#{ox},#{oy} Q#{cx},#{cy} #{x},#{y}"/>)
 end
 out << %(  </g>)
-# city points
 cities.each_with_index do |c, i|
-  x, y = proj.(c[4], c[5])
+  x, y = proj.(c[3], c[4])
   cls = i.zero? ? 'growth-city growth-city--founding' : 'growth-city'
-  out << %(  <a class="#{cls}" href="join.html#city-#{c[0]}" style="--i:#{i}" aria-label="#{c[1]}, since #{c[3]}">)
+  out << %(  <a class="#{cls}" href="join.html#city-#{c[0]}" style="--i:#{i}" aria-label="#{c[1]}, since #{c[2]}">)
   out << %(    <circle class="growth-ring" cx="#{x}" cy="#{y}" r="10"/>) if i.zero?
   out << %(    <circle class="growth-dot" cx="#{x}" cy="#{y}" r="#{i.zero? ? 7 : 5.5}"/>)
-  out << %(    <text x="#{(x + c[7]).round(1)}" y="#{(y + c[8]).round(1)}" text-anchor="#{c[6]}"><tspan class="growth-name">#{c[2]}</tspan><tspan class="growth-year" dx="6">#{c[3]}</tspan></text>)
+  out << %(    <text x="#{(x + c[6]).round(1)}" y="#{(y + c[7]).round(1)}" text-anchor="#{c[5]}"><tspan class="growth-name">#{c[1]}</tspan><tspan class="growth-year" dx="6">#{c[2]}</tspan></text>)
   out << %(  </a>)
 end
 out << %(</svg>)

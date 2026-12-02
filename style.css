@@ -5499,3 +5499,100 @@ body.home-page .hero p { color: rgba(245, 240, 235, 0.72); }
   .growth-city text, .growth-timeline li { opacity: 1; transform: none; }
   .growth-ring { display: none; }
 }
+
+/* --- Growth map v2: dotted North America, slower sequence --- */
+.growth-land {
+  fill: none;
+  stroke: rgba(11, 31, 58, 0.22);
+  stroke-width: 5.6;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.growth-map.visible .growth-land { opacity: 1; }
+.growth-dot { stroke: #F3EAD9; }
+.growth-map.visible .growth-arcs path {
+  animation-duration: 1.6s;
+  animation-delay: calc(0.9s + var(--i) * 0.55s);
+}
+.growth-map.visible .growth-city .growth-dot { transition-delay: calc(2.2s + var(--i) * 0.55s); }
+.growth-map.visible .growth-city--founding .growth-dot { transition-delay: 0.6s; }
+.growth-map.visible .growth-city text { transition-delay: calc(2.4s + var(--i) * 0.55s); }
+.growth-map.visible .growth-city--founding text { transition-delay: 0.9s; }
+.growth-layout.visible .growth-timeline li { transition-delay: calc(0.8s + var(--i) * 0.62s); }
+@media (max-width: 768px) {
+  .growth-land { stroke-width: 5; stroke: rgba(11, 31, 58, 0.2); }
+}
+
+/* --- Closing links: two cards instead of plain text --- */
+.closing-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 26px;
+}
+.closing-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 24px 28px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid var(--light-line);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(11, 31, 58, 0.06);
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--ink);
+  transition: transform 0.4s var(--ease-out-soft), box-shadow 0.4s var(--ease-out-soft), border-color 0.3s ease, background 0.3s ease;
+}
+.closing-links a > span.closing-link-text { font: inherit; color: inherit; margin: 0; }
+.closing-link-text > span {
+  display: block;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  margin: 0 0 4px;
+}
+.closing-link-text { display: block; }
+.closing-link-arrow {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+  color: var(--gold-ink);
+  font-size: 1.1rem;
+  transition: background 0.3s ease, color 0.3s ease, transform 0.4s var(--ease-out-soft);
+}
+.closing-links a:hover {
+  transform: translateY(-4px);
+  background: #fff;
+  border-color: rgba(156, 115, 38, 0.35);
+  box-shadow: 0 18px 44px rgba(11, 31, 58, 0.12);
+  color: var(--ink);
+}
+.closing-links a:hover .closing-link-arrow { background: var(--gold); color: var(--navy); transform: translateX(4px); }
+@media (max-width: 768px) {
+  .closing-links { grid-template-columns: 1fr; gap: 14px; }
+  .closing-links a { padding: 20px 22px; font-size: 1.15rem; }
+  .closing-link-arrow { width: 40px; height: 40px; }
+}
+
+/* --- Gold glow at the bottom of the cream, mirroring the top --- */
+.light-zone::before {
+  background:
+    var(--light-grain),
+    radial-gradient(ellipse 65% 520px at 50% 0, rgba(212, 168, 75, 0.20) 0%, rgba(212, 168, 75, 0.06) 45%, transparent 75%),
+    radial-gradient(ellipse 65% 520px at 50% 100%, rgba(212, 168, 75, 0.20) 0%, rgba(212, 168, 75, 0.06) 45%, transparent 75%),
+    radial-gradient(ellipse 55% 900px at 0% 42%, rgba(212, 168, 75, 0.09), transparent 70%),
+    radial-gradient(ellipse 50% 800px at 100% 68%, rgba(196, 150, 70, 0.08), transparent 70%),
+    radial-gradient(ellipse 45% 700px at 85% 22%, rgba(11, 31, 58, 0.025), transparent 70%),
+    linear-gradient(to top, #EEE2CC 0, rgba(243, 234, 217, 1) 320px, rgba(247, 240, 228, 0) 1000px),
+    linear-gradient(to bottom, #EEE2CC 0, #F3EAD9 320px, var(--light-bg) 1000px),
+    var(--light-bg);
+  background-size: 240px 240px, auto, auto, auto, auto, auto, auto, auto, auto;
+}

@@ -240,7 +240,7 @@ if (growthMap) {
   new MutationObserver((m, obs) => {
     if (growthMap.classList.contains('visible')) {
       obs.disconnect();
-      setTimeout(() => growthMap.classList.add('settled'), 5200);
+      setTimeout(() => growthMap.classList.add('settled'), 8500);
     }
   }).observe(growthMap, { attributes: true, attributeFilter: ['class'] });
 }

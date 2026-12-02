@@ -15,7 +15,7 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
 2. **Do not push until Ollie says "push"** (Ollie often batches several changes first). To push, Ollie pastes a GitHub token in chat; push with it inline and never store it:
    `git -c credential.helper= push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" <branch>:main`
    Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
-3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=51**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
+3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=52**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
 4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
 5. **Shareable preview** (Netlify branch deploys are ON): push to branch `redesign-preview` instead of `main` (`... push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" claude/site-updates:refs/heads/redesign-preview`) and it builds at https://redesign-preview--envisionfundraising.netlify.app within ~30s (first few seconds can 404 while it propagates). The live site is untouched. Ollie uses this to gather feedback on the client-facing redesign.
 
@@ -212,10 +212,10 @@ Meet the Team page with:
 
 ### partner.html (Redesigned 2026-12-02, client-facing; local only)
 Charity-facing campaign approach page. The old director content (hero "Better Pay, More Support, Less Work.", "The deal is simple." grid, What You Get list, Open Positions card, "Not a Director?" CTA) was removed at Ollie's request; it is in git history before this change (commit 61f7982). Director openings still show on the Join page city views (`directorOpenings`).
-- `<body class="partner-page partner-v2">`. Short dark hero (`.pw-hero`): "Three ways to meet **your donors.**", gold CTA + "See how it works" link to `#how-it-works`.
+- `<body class="partner-page partner-v2">`. Dark split hero (`.pw-hero`): left "Face-to-face fundraising for **ongoing giving.**" + one line + gold CTA; right three channel link rows (`.pw-hero-channel`, icon + name + one line + arrow) linking to `#street-fundraising` etc.; faint breathing gold rings (`.pw-hero-arc`) behind.
 - Then one `.light-zone#campaign-approach` straight to the footer (no `.partner-content-wrapper` any more):
-  - `.pw-intro` (`.pw-intro-split`): text left (one-sentence summary; full approach text in a `<details class="pw-more">` "Read our full approach"), right a cluster of 3 overlapping photos (`.pw-ph--a/b/c`, Calgary street selfie, booth, FLARE) with gentle parallax.
-  - `.pw-loop#how-it-works`: channel tabs (Street / Door-to-Door / Retail & Private Sites) + a cycle graphic (`.pw-cycle`: Plan → Train → Review ring with arrows, a gold dot orbiting, the channel photo in the middle) + one `.pw-panel` per channel with 3 condensed steps. Below the loop, `.pw-full` shows the selected channel's full write-up (`.pw-full-text[data-channel]`, switched by the same tabs). Panel ids `street-fundraising`, `door-to-door-fundraising`, `retail-fundraising` are deep-link targets from the homepage cards: script.js opens the matching tab from the hash. Without JS all panels show. Hovering a step lights its node on the ring.
+  - `.pw-intro` (`.pw-intro-split`): "How we run your campaign." text left (one-sentence summary; full approach text in `<details class="pw-more">` "Read our full approach"), right a cluster of 3 overlapping photos (`.pw-ph--a/b/c`) with gentle parallax.
+  - `.pw-loop#how-it-works`: channel tabs, then `.pw-orbit-layout`: the ring graphic (`.pw-cycle`, channel photo in the middle, numbered nodes, orbiting gold dot) with three step cards around it (`.pw-card--plan` above, `--review` lower-left, `--train` lower-right, hairline connectors to the nodes; stacks on phones). Each card holds one `<p data-channel>` per channel, crossfaded. Below, `.pw-full` shows the selected channel's full write-up (`.pw-full-text`, ids `street-fundraising` / `door-to-door-fundraising` / `retail-fundraising` = deep-link targets; script.js opens the matching tab from the hash) with two hand-drawn leafy sprigs (`.pw-sprig`) that grow in at the corners. Every `[data-channel]` element in `.pw-loop` is switched by the tabs.
   - `.pw-promise`: "We never compromise on donor quality or ethical fundraising." + 3 short points.
   - `.pw-closing`: reuses the homepage `.closing-panel` (Gala photo SLA3349) + `.closing-links` (Join a Team, Meet the Team).
 - Old `.partner-details*`, `.partner-spotlight*`, `.channel-detail*` CSS is now unused (left in place).
@@ -258,7 +258,7 @@ Application/contact form page with Netlify form integration:
   - **Submit**: Gold CTA button, client-side validation (required fields + email format)
 - **CTA Section**: "Looking for Something Else?" with Partner With Us + Join a Team links
 - Shared footer + nav with visible nav-links
-- Cache busters: see "Start Here → Workflow" (currently `?v=51` on every page)
+- Cache busters: see "Start Here → Workflow" (currently `?v=52` on every page)
 
 ## Navigation — Unified Across All Pages
 

@@ -1154,16 +1154,13 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // ===== Partner page: channel tabs + the Plan / Train / Review loop =====
+  // ===== Partner page: channel tabs + Plan / Train / Review =====
   const pwLoop = document.querySelector('.pw-loop');
   if (pwLoop) {
     const tabs = [...pwLoop.querySelectorAll('.pw-tab')];
-    const panelWrap = pwLoop.querySelector('.pw-panels');
-    const panels = [...pwLoop.querySelectorAll('.pw-panel')];
-    const photos = [...pwLoop.querySelectorAll('.pw-cycle-photo img')];
-    const nodes = [...pwLoop.querySelectorAll('.pw-node')];
+    const swaps = [...pwLoop.querySelectorAll('[data-channel]:not(.pw-tab)')]; // photos, step text, full write-ups
     const fulls = [...pwLoop.querySelectorAll('.pw-full-text')];
-    panelWrap.classList.add('is-enhanced');
+    const nodes = [...pwLoop.querySelectorAll('.pw-node')];
     pwLoop.classList.add('is-enhanced');
 
     const selectChannel = (id, focusTab) => {
@@ -1174,9 +1171,7 @@ document.addEventListener('DOMContentLoaded', () => {
         t.tabIndex = on ? 0 : -1;
         if (on && focusTab) t.focus();
       });
-      panels.forEach(p => p.classList.toggle('is-active', p.id === id));
-      photos.forEach(img => img.classList.toggle('is-active', img.dataset.channel === id));
-      fulls.forEach(f => f.classList.toggle('is-active', f.dataset.channel === id));
+      swaps.forEach(el => el.classList.toggle('is-active', el.dataset.channel === id));
     };
 
     tabs.forEach((tab, i) => {
@@ -1189,20 +1184,21 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Hovering a step lights its node on the circle (and the other way round)
+    // Hovering a step card lights its node on the circle (and the other way round)
+    const cards = [...pwLoop.querySelectorAll('.pw-card')];
     const setStep = (n, on) => {
       nodes.forEach(el => el.classList.toggle('is-hot', on && el.dataset.step === n));
-      pwLoop.querySelectorAll('.pw-panel.is-active .pw-steps li').forEach(li => li.classList.toggle('is-hot', on && li.dataset.step === n));
+      cards.forEach(el => el.classList.toggle('is-hot', on && el.dataset.step === n));
     };
-    pwLoop.querySelectorAll('.pw-steps li, .pw-node').forEach(el => {
+    [...cards, ...nodes].forEach(el => {
       el.addEventListener('mouseenter', () => setStep(el.dataset.step, true));
       el.addEventListener('mouseleave', () => setStep(el.dataset.step, false));
     });
 
-    // Deep links from the homepage (#street-fundraising etc.) open that channel
+    // Deep links (#street-fundraising etc., from the homepage and the hero) open that channel
     const openFromHash = () => {
       const id = location.hash.slice(1);
-      if (!panels.some(p => p.id === id)) return;
+      if (!fulls.some(f => f.id === id)) return;
       selectChannel(id);
       requestAnimationFrame(() => pwLoop.scrollIntoView({ behavior: 'auto', block: 'start' }));
     };

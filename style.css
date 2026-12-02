@@ -6079,3 +6079,205 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 @media (prefers-reduced-motion: reduce) {
   .pw-loop.is-enhanced .pw-full-text.is-active { animation: none; }
 }
+
+/* Partner v2, round 3: split hero with channel links; step cards around the ring; leafy full-approach card */
+.pw-hero { overflow: hidden; text-align: left; padding: 130px 0 70px; }
+.pw-hero::after { left: 30%; }
+.pw-hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 70px;
+  align-items: center;
+  max-width: 1140px;
+}
+.pw-hero h1 { font-size: clamp(2.1rem, 4.4vw, 3.3rem); line-height: 1.1; text-wrap: balance; }
+.pw-hero p { margin: 0; max-width: 520px; }
+.pw-hero-actions { justify-content: flex-start; }
+.pw-hero-arc {
+  position: absolute;
+  right: -120px;
+  top: 50%;
+  width: 620px;
+  height: 620px;
+  margin-top: -285px;
+  pointer-events: none;
+  opacity: 0.7;
+  animation: halo-breathe 9s ease-in-out infinite;
+}
+.pw-hero-arc svg { width: 100%; height: 100%; fill: none; stroke-width: 1.2; }
+.pw-hero-channels { display: flex; flex-direction: column; gap: 14px; }
+.pw-hero-channel {
+  display: grid;
+  grid-template-columns: 52px 1fr 36px;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(212, 168, 75, 0.18);
+  backdrop-filter: blur(4px);
+  transition: background 0.35s ease, border-color 0.35s ease, transform 0.45s var(--ease-out-soft);
+}
+.pw-hero-channel:hover { background: rgba(255, 255, 255, 0.08); border-color: rgba(212, 168, 75, 0.5); transform: translateX(6px); }
+.pw-hero-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(212, 168, 75, 0.12);
+}
+.pw-hero-icon svg { width: 24px; height: 24px; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pw-hero-channel-text strong { display: block; font-family: var(--font-heading); font-weight: 700; font-size: 1.12rem; color: var(--white); margin-bottom: 2px; }
+.pw-hero-channel-text span { font-size: 0.92rem; color: var(--grey-text); }
+.pw-hero-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(212, 168, 75, 0.45);
+  color: var(--gold);
+  transition: background 0.35s ease, color 0.35s ease;
+}
+.pw-hero-channel:hover .pw-hero-arrow { background: var(--gold); color: var(--navy); }
+
+/* Step cards arranged around the ring: Plan above, Review lower-left, Train lower-right */
+.pw-orbit-layout {
+  --ring: 400px;
+  --gap: 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--ring) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: var(--gap);
+  row-gap: 26px;
+  max-width: 1140px;
+  margin: 0 auto;
+}
+.pw-orbit-layout .pw-cycle { grid-column: 2; grid-row: 2; position: relative; top: 0; width: var(--ring); max-width: none; }
+.pw-cards { display: contents; list-style: none; }
+.pw-card {
+  position: relative;
+  padding: 24px 26px 24px;
+  border-radius: 20px;
+  background: rgba(255, 253, 248, 0.78);
+  border: 1px solid rgba(184, 137, 58, 0.22);
+  box-shadow: 0 18px 40px rgba(11, 31, 58, 0.08);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, translate 0.5s var(--ease-out-soft);
+}
+.pw-card--plan { grid-column: 2; grid-row: 1; width: min(380px, 100%); justify-self: center; }
+.pw-card--review { grid-column: 1; grid-row: 2; align-self: end; margin-bottom: 20px; }
+.pw-card--train { grid-column: 3; grid-row: 2; align-self: end; margin-bottom: 20px; }
+/* hairline connectors from each card to its node */
+.pw-card::after { content: ''; position: absolute; background: rgba(184, 137, 58, 0.5); }
+.pw-card--plan::after { left: 50%; bottom: -26px; width: 1px; height: 26px; }
+.pw-card--review::after { right: calc(-1 * var(--gap) - 26px); top: 50%; height: 1px; width: calc(var(--gap) + 26px); }
+.pw-card--train::after { left: calc(-1 * var(--gap) - 26px); top: 50%; height: 1px; width: calc(var(--gap) + 26px); }
+.pw-card.is-hot { border-color: rgba(184, 137, 58, 0.6); box-shadow: 0 24px 50px rgba(11, 31, 58, 0.13); translate: 0 -4px; }
+.pw-card-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  margin-bottom: 14px;
+  transition: background 0.35s ease;
+}
+.pw-card-icon svg { width: 22px; height: 22px; fill: none; stroke: var(--gold); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.35s ease; }
+.pw-card.is-hot .pw-card-icon { background: var(--gold); }
+.pw-card.is-hot .pw-card-icon svg { stroke: var(--navy); }
+.pw-card-num {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
+  color: var(--gold-ink);
+}
+.pw-card h4 { font-family: var(--font-heading); font-weight: 700; font-size: 1.25rem; color: var(--ink); margin-bottom: 8px; }
+.pw-card-text { display: grid; }
+.pw-card-text p {
+  grid-area: 1 / 1;
+  font-size: 0.97rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.45s ease, transform 0.6s var(--ease-out-soft);
+  pointer-events: none;
+}
+.pw-card-text p.is-active { opacity: 1; transform: none; pointer-events: auto; }
+.pw-node {
+  width: 54px;
+  height: 54px;
+  margin: -27px 0 0 -27px;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+  color: var(--gold-ink);
+}
+.pw-node.is-hot { color: var(--gold); }
+
+/* Full approach card with leafy sprigs growing from two corners */
+.pw-full {
+  position: relative;
+  overflow: visible;
+  background:
+    radial-gradient(ellipse 60% 70% at 0% 100%, rgba(212, 168, 75, 0.10), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 100% 0%, rgba(212, 168, 75, 0.08), transparent 70%),
+    rgba(255, 253, 248, 0.7);
+}
+.pw-full-text { position: relative; z-index: 1; }
+.pw-full-body { padding-right: 56px; }
+.pw-sprig {
+  position: absolute;
+  width: 360px;
+  height: auto;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 0;
+}
+.pw-sprig--bl { left: -54px; bottom: -44px; }
+.pw-sprig--tr { right: -92px; top: -112px; width: 250px; transform: rotate(160deg); }
+.pw-stem { fill: none; stroke: rgba(156, 115, 38, 0.7); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.pw-leaf path { fill: rgba(196, 150, 70, 0.3); stroke: rgba(156, 115, 38, 0.7); stroke-width: 1; transform: scale(0); transition: transform 0.9s var(--ease-out-soft); transition-delay: calc(0.5s + var(--l) * 0.14s); }
+.pw-leaf .pw-leaf-rib { fill: none; stroke-width: 0.8; }
+.pw-full.visible .pw-stem { animation: pw-arc-draw 1.8s var(--ease-out-soft) 0.2s forwards; }
+.pw-full.visible .pw-tendril { animation-delay: 1.2s; }
+.pw-full.visible .pw-leaf path { transform: scale(1); }
+.pw-full.visible .pw-sprig--bl { animation: pw-sway 9s ease-in-out 2.5s infinite; transform-origin: 2% 97%; }
+@keyframes pw-sway { 0%, 100% { rotate: 0deg; } 50% { rotate: 1.6deg; } }
+
+@media (max-width: 1100px) {
+  .pw-orbit-layout { --ring: 340px; --gap: 28px; }
+}
+@media (max-width: 900px) {
+  .pw-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .pw-hero-arc { right: -260px; opacity: 0.45; }
+  .pw-orbit-layout { display: flex; flex-direction: column; gap: 18px; }
+  .pw-orbit-layout .pw-cycle { width: 100%; max-width: 340px; margin: 0 auto 18px; order: -1; }
+  .pw-cards { display: flex; flex-direction: column; gap: 16px; padding: 0; }
+  .pw-card { width: 100% !important; margin: 0 !important; }
+  .pw-card::after { display: none; }
+}
+@media (max-width: 768px) {
+  .pw-hero { padding: 104px 0 50px; }
+  .pw-hero-channel { grid-template-columns: 44px 1fr 32px; gap: 14px; padding: 14px 16px; }
+  .pw-hero-icon { width: 44px; height: 44px; }
+  .pw-hero-arrow { width: 32px; height: 32px; }
+  .pw-orbit-layout .pw-cycle { max-width: 290px; }
+  .pw-full-body { padding-right: 0; }
+  .pw-sprig { width: 170px; }
+  .pw-sprig--tr { width: 150px; }
+  .pw-sprig--bl { left: -18px; bottom: -22px; }
+  .pw-sprig--tr { right: -18px; top: -22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pw-hero-arc, .pw-full.visible .pw-sprig--bl { animation: none; }
+  .pw-stem { stroke-dashoffset: 0; animation: none !important; }
+  .pw-leaf path { transform: scale(1); transition: none; }
+}

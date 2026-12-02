@@ -6663,3 +6663,56 @@ body.partner-v2 .light-zone { margin-top: 90px; }
   .pw-closing .closing-panel { min-height: 420px; }
   .pw-closing .closing-content { padding: 32px 26px; }
 }
+
+/* Partner v2, round 8: tidy chip grid; open (box-free) promise */
+.pw-track { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pw-track li { text-align: center; }
+.pw-track li.pw-track-more { text-align: center; padding: 7px 0; }
+.pw-full-side h3 { margin-bottom: 26px; }
+
+.pw-promise { padding: 110px 0 100px; }
+.pw-promise-open { max-width: 860px; margin: 0 auto; text-align: center; }
+.pw-promise-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.pw-promise-mark::before,
+.pw-promise-mark::after { content: ''; width: 70px; height: 1px; }
+.pw-promise-mark::before { background: linear-gradient(to right, transparent, rgba(184, 137, 58, 0.7)); }
+.pw-promise-mark::after { background: linear-gradient(to left, transparent, rgba(184, 137, 58, 0.7)); }
+.pw-promise-open .pw-promise-mark { position: relative; }
+.pw-promise-open .pw-promise-mark { background: radial-gradient(circle, var(--gold) 0 4px, transparent 4.5px) center / 10px 10px no-repeat; height: 10px; }
+.pw-promise-open h2 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 3.2vw, 2.45rem);
+  line-height: 1.22;
+  color: var(--ink);
+  margin-bottom: 22px;
+  text-wrap: balance;
+}
+.pw-promise-open h2 .highlight { font-weight: 700; }
+.pw-promise-open p { max-width: 680px; margin: 0 auto; font-size: 1.1rem; line-height: 1.75; color: var(--ink-soft); }
+
+@media (max-width: 768px) {
+  .pw-promise { padding: 70px 0 60px; }
+}
+.pw-track { display: block; }
+.pw-track li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border: none;
+  border-bottom: 1px solid rgba(212, 168, 75, 0.16);
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  font-size: 0.95rem;
+}
+.pw-track li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 4px rgba(212, 168, 75, 0.15); flex: none; }
+.pw-track li.pw-track-more { border-bottom: none; padding: 10px 0 0 18px; text-align: left; }
+.pw-track li.pw-track-more::before { display: none; }

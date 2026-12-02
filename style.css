@@ -5114,3 +5114,74 @@ body.home-page .hero p { color: rgba(245, 240, 235, 0.72); }
 @media (prefers-reduced-motion: reduce) {
   .standards-item::before { transform: none; transition: none; }
 }
+
+/* ============================================
+   LIGHT ZONE TEXTURE — warmer parchment, soft tone, faint grain.
+   The whole background lives on ::before and is masked to the curved
+   top/bottom edges, so the glow and grain run right into the curves.
+   ============================================ */
+:root {
+  --light-bg: #F7F0E4;   /* warmer parchment (was #F6F2EC) */
+  --light-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.27 0 0 0 0 0.14 0.42 0 0 0 -0.17'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --curve-mask-top: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath d='M0,70 L0,62 C360,6 1080,6 1440,62 L1440,70 Z'/%3E%3C/svg%3E");
+  --curve-mask-bottom: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 70' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L0,8 C360,64 1080,64 1440,8 L1440,0 Z'/%3E%3C/svg%3E");
+  --curve-h: 70px;
+  --curve-off: 68px;
+}
+
+.light-zone { background: none; }
+.light-zone::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--curve-off) * -1);
+  bottom: calc(var(--curve-off) * -1);
+  z-index: 0;
+  pointer-events: none;
+  background:
+    var(--light-grain),
+    /* warm "sunrise" under the curve */
+    radial-gradient(ellipse 65% 520px at 50% 0, rgba(212, 168, 75, 0.20) 0%, rgba(212, 168, 75, 0.06) 45%, transparent 75%),
+    /* soft washes so the cream isn't one flat colour */
+    radial-gradient(ellipse 55% 900px at 0% 42%, rgba(212, 168, 75, 0.09), transparent 70%),
+    radial-gradient(ellipse 50% 800px at 100% 68%, rgba(196, 150, 70, 0.08), transparent 70%),
+    radial-gradient(ellipse 45% 700px at 85% 22%, rgba(11, 31, 58, 0.025), transparent 70%),
+    /* deeper, warmer at the top, easing into the lighter cream */
+    linear-gradient(to bottom, #EEE2CC 0, #F3EAD9 320px, var(--light-bg) 1000px),
+    var(--light-bg);
+  background-size: 240px 240px, auto, auto, auto, auto, auto, auto;
+  -webkit-mask:
+    var(--curve-mask-top) top / 100% var(--curve-h) no-repeat,
+    linear-gradient(#000, #000) center / 100% calc(100% - var(--curve-off) * 2 + 4px) no-repeat,
+    var(--curve-mask-bottom) bottom / 100% var(--curve-h) no-repeat;
+          mask:
+    var(--curve-mask-top) top / 100% var(--curve-h) no-repeat,
+    linear-gradient(#000, #000) center / 100% calc(100% - var(--curve-off) * 2 + 4px) no-repeat,
+    var(--curve-mask-bottom) bottom / 100% var(--curve-h) no-repeat;
+}
+/* The curve SVGs now only draw the gold line; the fill comes from ::before */
+.light-curve svg > path:first-of-type { fill: transparent; }
+.light-zone > section,
+.light-zone > .approach-cta { position: relative; z-index: 1; }
+
+/* One faint gold line drifting at the left edge */
+.light-edge-line {
+  position: absolute;
+  left: 0;
+  top: 30%;
+  width: max(56px, calc(50% - 610px));
+  height: 900px;
+  z-index: 0;
+  pointer-events: none;
+}
+.light-edge-line svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.light-edge-line path { fill: none; stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+
+@media (max-width: 1024px) {
+  .light-edge-line { display: none; }
+}
+@media (max-width: 768px) {
+  :root { --curve-h: 40px; --curve-off: 38px; }
+}
+.photo-frame--inset { border-color: #FBF6EC; }

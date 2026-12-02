@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Envision Fundraising Inc. — Fundraising That Moves People</title>
   <meta name="description" content="Envision Fundraising runs face-to-face donor fundraising campaigns on behalf of major charities across Canada and the United States.">
-  <link rel="stylesheet" href="style.css?v=42">
+  <link rel="stylesheet" href="style.css?v=44">
 </head>
 <body class="home-page">
 
@@ -147,6 +147,18 @@
         </defs>
         <path d="M0,70 L0,62 C360,6 1080,6 1440,62 L1440,70 Z" fill="var(--light-bg)"/>
         <path d="M0,62 C360,6 1080,6 1440,62" stroke="url(#light-edge-top)" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+
+    <!-- One faint gold line at the left edge (drifts on scroll) -->
+    <div class="light-edge-line" aria-hidden="true" data-parallax="-0.08">
+      <svg viewBox="0 0 160 900" preserveAspectRatio="none">
+        <defs><linearGradient id="edge-line-fade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C49646" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#C49646" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#C49646" stop-opacity="0"/>
+        </linearGradient></defs>
+        <path d="M0,0 C150,220 150,680 0,900" stroke="url(#edge-line-fade)"/>
       </svg>
     </div>
 
@@ -366,6 +378,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=42"></script>
+  <script src="script.js?v=44"></script>
 </body>
 </html>

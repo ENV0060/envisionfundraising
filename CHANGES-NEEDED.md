@@ -136,4 +136,3 @@ Proposed fix: add a `netlify.toml` whose build command deletes those files from 
 - Door-to-door photo needed (the homepage Door-to-Door card uses a street photo as a placeholder).
 - Partner page `#campaign-approach` is still text-heavy: break it up with photos.
 - Launch a Campaign (charities.html) not yet redesigned.
-- Confirm OK to show all 8 charity logos.

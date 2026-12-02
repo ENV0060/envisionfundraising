@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Envision Fundraising Inc. — Fundraising That Moves People</title>
   <meta name="description" content="Envision Fundraising runs face-to-face donor fundraising campaigns on behalf of major charities across Canada and the United States.">
-  <link rel="stylesheet" href="style.css?v=40">
+  <link rel="stylesheet" href="style.css?v=41">
 </head>
-<body>
+<body class="home-page">
 
 
   <!-- ========== NAVIGATION ========== -->
@@ -45,6 +45,36 @@
   <section class="hero">
 
     <div class="hero-content">
+      <!-- Halo: gold oval drawn around the headline, echoing the curved edge below -->
+      <div class="hero-halo" aria-hidden="true">
+        <svg viewBox="0 0 1000 500" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="halo-line" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#D4A84B" stop-opacity="0"/>
+              <stop offset="18%" stop-color="#D4A84B" stop-opacity="0.35"/>
+              <stop offset="50%" stop-color="#E0BC6A" stop-opacity="0.85"/>
+              <stop offset="82%" stop-color="#D4A84B" stop-opacity="0.35"/>
+              <stop offset="100%" stop-color="#D4A84B" stop-opacity="0"/>
+            </linearGradient>
+            <radialGradient id="halo-fill" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#F6F2EC" stop-opacity="0.07"/>
+              <stop offset="60%" stop-color="#D4A84B" stop-opacity="0.035"/>
+              <stop offset="100%" stop-color="#D4A84B" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <g class="halo-breathe">
+            <ellipse class="halo-glow" cx="500" cy="250" rx="500" ry="250" fill="url(#halo-fill)"/>
+            <path class="halo-arc" pathLength="1" stroke="url(#halo-line)" d="M500,10 A490,240 0 0 0 10,250"/>
+            <path class="halo-arc" pathLength="1" stroke="url(#halo-line)" d="M500,10 A490,240 0 0 1 990,250"/>
+            <path class="halo-arc" pathLength="1" stroke="url(#halo-line)" d="M500,490 A490,240 0 0 1 10,250"/>
+            <path class="halo-arc" pathLength="1" stroke="url(#halo-line)" d="M500,490 A490,240 0 0 0 990,250"/>
+            <path class="halo-arc halo-arc--outer" pathLength="1" stroke="url(#halo-line)" d="M500,-14 A514,264 0 0 0 -14,250"/>
+            <path class="halo-arc halo-arc--outer" pathLength="1" stroke="url(#halo-line)" d="M500,-14 A514,264 0 0 1 1014,250"/>
+            <path class="halo-arc halo-arc--outer" pathLength="1" stroke="url(#halo-line)" d="M500,514 A514,264 0 0 1 -14,250"/>
+            <path class="halo-arc halo-arc--outer" pathLength="1" stroke="url(#halo-line)" d="M500,514 A514,264 0 0 0 1014,250"/>
+          </g>
+        </svg>
+      </div>
       <h1 class="hero-intro-text">Fundraising That<br><span class="highlight">Inspires Change.</span></h1>
       <p class="hero-intro-text hero-intro-delay-1">We power face-to-face fundraising campaigns for leading charities across Canada and the United States — connecting causes with the people who care most.</p>
       <div class="hero-buttons hero-intro-text hero-intro-delay-2">
@@ -141,37 +171,6 @@
       </div>
     </section>
 
-    <!-- ========== OUR STANDARDS (navy panel) ========== -->
-    <section class="standards-section">
-      <div class="container">
-        <div class="standards-panel reveal">
-          <span class="light-eyebrow light-eyebrow--gold">Every campaign, every shift</span>
-          <div class="standards-grid">
-            <div class="standards-item">
-              <span class="standards-num">01</span>
-              <h3>Data-led locations</h3>
-              <p>Campaign data and local knowledge decide where and when we fundraise.</p>
-            </div>
-            <div class="standards-item">
-              <span class="standards-num">02</span>
-              <h3>Trained on your cause</h3>
-              <p>We agree on messaging and standards with you, then train our fundraisers to match.</p>
-            </div>
-            <div class="standards-item">
-              <span class="standards-num">03</span>
-              <h3>No pressure</h3>
-              <p>Every donor gets a clear explanation of your work and the freedom to decide.</p>
-            </div>
-            <div class="standards-item">
-              <span class="standards-num">04</span>
-              <h3>Clear reporting</h3>
-              <p>Field conduct, sign-ups, first payments and early retention, reported back to you.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- ========== FUNDRAISING CHANNELS (photo cards) ========== -->
     <section class="channels-section">
       <div class="container">
@@ -211,19 +210,33 @@
       </div>
     </section>
 
-    <!-- ========== CHARITY PARTNERS ========== -->
-    <section class="partners-strip">
+    <!-- ========== OUR STANDARDS (navy panel) ========== -->
+    <section class="standards-section">
       <div class="container">
-        <p class="light-eyebrow light-eyebrow--center reveal">Trusted by charities across Canada and the United States</p>
-        <div class="logo-row reveal-children">
-          <div class="logo-tile"><img src="Charity Logos/web/save-the-children.png" alt="Save the Children" loading="lazy"></div>
-          <div class="logo-tile"><img src="Charity Logos/web/amnesty.png" alt="Amnesty International" loading="lazy"></div>
-          <div class="logo-tile"><img src="Charity Logos/web/oxfam.png" alt="Oxfam" loading="lazy"></div>
-          <div class="logo-tile"><img src="Charity Logos/web/care.png" alt="CARE" loading="lazy"></div>
-          <div class="logo-tile"><img src="Charity Logos/web/children-believe.png" alt="Children Believe" loading="lazy"></div>
-          <div class="logo-tile"><img src="Charity Logos/web/hope-and-healing.png" alt="Hope and Healing International" loading="lazy"></div>
-          <div class="logo-tile"><img src="Charity Logos/web/sos-childrens-villages.png" alt="SOS Children's Villages" loading="lazy"></div>
-          <div class="logo-tile"><img src="Charity Logos/web/trillium.png" alt="Trillium Health Partners" loading="lazy"></div>
+        <div class="standards-panel reveal">
+          <span class="light-eyebrow light-eyebrow--gold">Every campaign, every shift</span>
+          <div class="standards-grid">
+            <div class="standards-item">
+              <span class="standards-num">01</span>
+              <h3>Data-led locations</h3>
+              <p>Campaign data and local knowledge decide where and when we fundraise.</p>
+            </div>
+            <div class="standards-item">
+              <span class="standards-num">02</span>
+              <h3>Trained on your cause</h3>
+              <p>We agree on messaging and standards with you, then train our fundraisers to match.</p>
+            </div>
+            <div class="standards-item">
+              <span class="standards-num">03</span>
+              <h3>No pressure</h3>
+              <p>Every donor gets a clear explanation of your work and the freedom to decide.</p>
+            </div>
+            <div class="standards-item">
+              <span class="standards-num">04</span>
+              <h3>Clear reporting</h3>
+              <p>Field conduct, sign-ups, first payments and early retention, reported back to you.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -331,6 +344,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=40"></script>
+  <script src="script.js?v=41"></script>
 </body>
 </html>

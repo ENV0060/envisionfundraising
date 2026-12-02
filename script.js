@@ -36,8 +36,15 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     // Pick gradient stops based on page
+    const isHome = document.body.classList.contains('home-page');
     const isNavyPage = document.body.classList.contains('team-page') || document.body.classList.contains('partner-page') || document.body.classList.contains('about-page') || document.body.classList.contains('join-page');
-    const gradientStops = isNavyPage
+    const gradientStops = isHome
+      ? [ /* Homepage navy family — matches body.home-page gradient */
+          [[14, 36, 66], 0],    [[13, 33, 64], 0.18],
+          [[11, 29, 56], 0.40], [[10, 24, 48], 0.65],
+          [[8, 19, 42], 0.85],  [[7, 15, 34], 1.0]
+        ]
+      : isNavyPage
       ? [ /* Navy-based — team page body gradient */
           [[11, 31, 58], 0],    [[15, 28, 53], 0.15],
           [[13, 25, 48], 0.30], [[11, 22, 40], 0.50],

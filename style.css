@@ -6717,3 +6717,9 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 .pw-track li.pw-track-more { border-bottom: none; padding: 10px 0 0 18px; text-align: left; }
 .pw-track li.pw-track-more::before { display: none; }
 .pw-promise-open p strong { font-weight: 700; color: var(--ink); }
+/* Equal-width channel tabs */
+@media (min-width: 769px) {
+  .pw-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 296px)); justify-content: center; }
+  .pw-tab-text span { white-space: nowrap; }
+  .pw-tab { width: 100%; }
+}

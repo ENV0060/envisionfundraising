@@ -17,6 +17,7 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
    Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
 3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=49**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
 4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
+5. **Shareable preview** (Netlify branch deploys are ON): push to branch `redesign-preview` instead of `main` (`... push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" claude/site-updates:refs/heads/redesign-preview`) and it builds at https://redesign-preview--envisionfundraising.netlify.app within ~30s (first few seconds can 404 while it propagates). The live site is untouched. Ollie uses this to gather feedback on the client-facing redesign.
 
 ### Photos
 - Ollie drops originals in the main folder (e.g. `/Users/ollie/Envision - Website/Photos/...`). Copy **web-sized** versions into the worktree: `sips -Z 1600 -s format jpeg -s formatOptions 80 <src> --out <dst>` (team headshots ~800px). Never commit the 5–17 MB camera originals.

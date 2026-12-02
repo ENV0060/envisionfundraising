@@ -6423,3 +6423,90 @@ body.partner-v2 .light-zone { margin-top: 90px; }
   .pw-full-side h3 { margin-bottom: 22px; }
   .pw-full-body { padding: 28px 22px 30px; }
 }
+
+/* Partner v2, round 5: ripple rings fill the space around the ring; curved seam on the full approach card */
+.pw-loop-head { margin-bottom: 34px; }
+.pw-ripples {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  pointer-events: none;
+  z-index: 0;
+}
+.pw-ripples svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 250%;
+  height: auto;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  fill: none;
+  stroke: url(#pw-ripple-g);
+  stroke-width: 1.2;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 1.6s ease 0.8s;
+}
+.pw-loop.is-enhanced .pw-orbit-layout:has(.pw-cycle.visible) .pw-ripples svg,
+.pw-loop:not(.is-enhanced) .pw-ripples svg { opacity: 1; }
+.pw-ripple-dash { stroke-dasharray: 2 10; stroke-linecap: round; transform-origin: 500px 500px; animation: pw-orbit 90s linear infinite; }
+.pw-orbit-layout .pw-cycle { z-index: 1; }
+.pw-card { z-index: 1; }
+
+/* Full approach: the navy panel meets the text on a soft curve with a gold hairline */
+.pw-full-side {
+  z-index: 1;
+  background:
+    radial-gradient(ellipse 90% 60% at 0% 0%, rgba(212, 168, 75, 0.16), transparent 70%),
+    var(--navy);
+}
+.pw-full-side::after {
+  content: '';
+  right: -46px;
+  left: auto;
+  top: 0;
+  bottom: 0;
+  width: 52px;
+  height: auto;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 100' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L2,0 C44,24 44,76 2,100 L0,100 Z' fill='%230B1F3A'/%3E%3Cpath d='M2,0 C44,24 44,76 2,100' fill='none' stroke='%23D4A84B' stroke-opacity='0.75' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  filter: drop-shadow(10px 0 22px rgba(212, 168, 75, 0.18));
+}
+.pw-full-body { padding-left: 92px; }
+.pw-track { margin-bottom: 0; }
+
+/* "Read our full approach" as a clear pill button */
+.pw-more--big summary {
+  padding: 13px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(156, 115, 38, 0.45);
+  background: rgba(255, 253, 248, 0.75);
+  box-shadow: 0 8px 22px rgba(11, 31, 58, 0.06);
+  font-size: 1.02rem;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.4s var(--ease-out-soft);
+}
+.pw-more--big summary span { border-bottom: none; padding-bottom: 0; }
+.pw-more--big summary:hover { background: #FFFDF8; border-color: var(--gold-ink); transform: translateY(-2px); }
+.pw-more--big { margin-top: 28px; }
+
+@media (max-width: 900px) {
+  .pw-ripples { display: none; }
+  .pw-full-side::after {
+    right: 0;
+    left: 0;
+    top: auto;
+    bottom: -34px;
+    width: auto;
+    height: 35px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 36' preserveAspectRatio='none'%3E%3Cpath d='M0,0 L0,2 C24,34 76,34 100,2 L100,0 Z' fill='%230B1F3A'/%3E%3Cpath d='M0,2 C24,34 76,34 100,2' fill='none' stroke='%23D4A84B' stroke-opacity='0.75' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+    filter: drop-shadow(0 10px 18px rgba(212, 168, 75, 0.18));
+  }
+  .pw-full-body { padding-left: 54px; padding-top: 70px; }
+}
+@media (max-width: 768px) {
+  .pw-full-body { padding: 60px 22px 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .pw-ripple-dash { animation: none; } }

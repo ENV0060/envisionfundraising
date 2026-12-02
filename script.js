@@ -216,7 +216,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const r = el.getBoundingClientRect();
         if (r.bottom < -200 || r.top > vh + 200) return;
         const offset = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.parallax);
-        el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+        el.style.translate = `0 ${offset.toFixed(1)}px`;
       });
       parallaxImgs.forEach(img => {
         const frame = img.parentElement.getBoundingClientRect();

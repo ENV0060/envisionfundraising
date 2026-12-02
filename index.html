@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Envision Fundraising Inc. — Fundraising That Moves People</title>
   <meta name="description" content="Envision Fundraising runs face-to-face donor fundraising campaigns on behalf of major charities across Canada and the United States.">
-  <link rel="stylesheet" href="style.css?v=41">
+  <link rel="stylesheet" href="style.css?v=42">
 </head>
 <body class="home-page">
 
@@ -154,9 +154,8 @@
     <section class="intro-split">
       <div class="container intro-split-grid">
         <div class="intro-split-text reveal">
-          <span class="light-eyebrow">For charities</span>
-          <h2>Monthly giving, built <span class="highlight">face to face.</span></h2>
-          <p class="approach-lead">From busy streets and neighbourhood doorsteps to shopping centres and other private venues, Envision helps charities grow their monthly giving programs through face-to-face fundraising.</p>
+          <h2>Ongoing giving, built <span class="highlight">face to face.</span></h2>
+          <p class="approach-lead">From busy streets and neighbourhood doorsteps to shopping centres and other private venues, Envision helps charities grow through face-to-face fundraising.</p>
           <p class="approach-stance">We never compromise on donor quality or ethical fundraising.</p>
           <a href="partner.html#campaign-approach" class="light-link">Explore our campaign approach <span aria-hidden="true">&rarr;</span></a>
         </div>
@@ -179,7 +178,7 @@
           <p>Three face-to-face channels, each planned around your goals and the communities you want to reach.</p>
         </div>
         <div class="channel-photo-grid">
-          <a href="partner.html#street-fundraising" class="channel-photo-card reveal">
+          <a href="partner.html#street-fundraising" class="channel-photo-card reveal" data-parallax="0.07">
             <div class="channel-photo"><img src="Photos/Working Photos/street-calgary-sunset.jpg" alt="Envision street fundraising team in downtown Calgary" loading="lazy" data-parallax-img></div>
             <div class="channel-photo-body">
               <span class="channel-num">01</span>
@@ -188,7 +187,7 @@
               <span class="channel-cta">How it works <span aria-hidden="true">&rarr;</span></span>
             </div>
           </a>
-          <a href="partner.html#door-to-door-fundraising" class="channel-photo-card reveal">
+          <a href="partner.html#door-to-door-fundraising" class="channel-photo-card reveal" data-parallax="-0.09">
             <div class="channel-photo"><img src="Photos/Working Photos/street-red-cross-snow.jpg" alt="Envision fundraisers for the Red Cross in the snow" loading="lazy" data-parallax-img></div>
             <div class="channel-photo-body">
               <span class="channel-num">02</span>
@@ -197,7 +196,7 @@
               <span class="channel-cta">How it works <span aria-hidden="true">&rarr;</span></span>
             </div>
           </a>
-          <a href="partner.html#retail-fundraising" class="channel-photo-card reveal">
+          <a href="partner.html#retail-fundraising" class="channel-photo-card reveal" data-parallax="0.045">
             <div class="channel-photo"><img src="Photos/Working Photos/mall-children-believe.jpg" alt="Envision fundraisers at a Children Believe booth in a shopping centre" loading="lazy" data-parallax-img></div>
             <div class="channel-photo-body">
               <span class="channel-num">03</span>
@@ -214,8 +213,31 @@
     <section class="standards-section">
       <div class="container">
         <div class="standards-panel reveal">
+          <!-- Curved gold lines in the corners, echoing the light-zone edge and hero halo -->
+          <div class="standards-arc standards-arc--tl" aria-hidden="true" data-parallax="-0.06">
+            <svg viewBox="0 0 400 260" preserveAspectRatio="none">
+              <defs><linearGradient id="arc-fade-tl" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#D4A84B" stop-opacity="0"/>
+                <stop offset="45%" stop-color="#E0BC6A" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#D4A84B" stop-opacity="0"/>
+              </linearGradient></defs>
+              <path d="M0,240 C40,110 170,25 400,0" stroke="url(#arc-fade-tl)"/>
+              <path d="M0,200 C30,95 140,22 330,0" stroke="url(#arc-fade-tl)" opacity="0.45"/>
+            </svg>
+          </div>
+          <div class="standards-arc standards-arc--br" aria-hidden="true" data-parallax="0.06">
+            <svg viewBox="0 0 400 260" preserveAspectRatio="none">
+              <defs><linearGradient id="arc-fade-br" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0%" stop-color="#D4A84B" stop-opacity="0"/>
+                <stop offset="55%" stop-color="#E0BC6A" stop-opacity="0.7"/>
+                <stop offset="100%" stop-color="#D4A84B" stop-opacity="0"/>
+              </linearGradient></defs>
+              <path d="M0,260 C230,235 360,150 400,20" stroke="url(#arc-fade-br)"/>
+              <path d="M70,260 C260,238 375,165 400,60" stroke="url(#arc-fade-br)" opacity="0.45"/>
+            </svg>
+          </div>
           <span class="light-eyebrow light-eyebrow--gold">Every campaign, every shift</span>
-          <div class="standards-grid">
+          <div class="standards-grid reveal-children">
             <div class="standards-item">
               <span class="standards-num">01</span>
               <h3>Data-led locations</h3>
@@ -344,6 +366,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=41"></script>
+  <script src="script.js?v=42"></script>
 </body>
 </html>

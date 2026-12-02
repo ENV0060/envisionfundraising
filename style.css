@@ -5596,3 +5596,92 @@ body.home-page .hero p { color: rgba(245, 240, 235, 0.72); }
     var(--light-bg);
   background-size: 240px 240px, auto, auto, auto, auto, auto, auto, auto, auto;
 }
+
+/* --- Growth map v3: smooth silhouette, larger labels, hover draws the route from Ottawa --- */
+.growth-land {
+  fill: rgba(11, 31, 58, 0.065);
+  stroke: rgba(156, 115, 38, 0.38);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+@media (max-width: 768px) {
+  .growth-land { stroke-width: 1; stroke: rgba(156, 115, 38, 0.38); }
+}
+.growth-city text {
+  font-size: 20px;
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: opacity 0.6s ease, transform 0.45s var(--ease-out-soft);
+}
+.growth-city text[text-anchor="end"] { transform-origin: right center; }
+.growth-arcs path { transition: opacity 0.35s ease; }
+.growth-map.has-hot .growth-arcs path:not(.is-hot) { opacity: 0.28; }
+.growth-arc-hl {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.3s ease-in;
+  filter: drop-shadow(0 0 4px rgba(212, 168, 75, 0.45));
+}
+.growth-arc-hl.is-hot {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.75s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.growth-map.settled .growth-city.is-hot text,
+.growth-city.is-hot text { transform: scale(1.22); transition-delay: 0s; }
+.growth-city.is-hot .growth-dot { fill: var(--gold); transform: scale(1.5); transition-delay: 0s; }
+
+.growth-t-year { font-size: 0.95rem; min-width: 44px; }
+.growth-t-cities { font-size: 1.12rem; }
+.growth-t-cities a {
+  display: inline-block;
+  transform-origin: left center;
+  transition: color 0.3s ease, transform 0.4s var(--ease-out-soft);
+}
+.growth-t-cities a.is-hot { color: var(--gold-ink); transform: scale(1.1); }
+.growth-timeline li { padding-top: 10px; padding-bottom: 10px; }
+
+/* --- Closing link cards: navy, like the standards panel --- */
+.closing-links a {
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(4, 10, 22, 0.5) 100%),
+    radial-gradient(ellipse 80% 90% at 30% 50%, rgba(52, 86, 130, 0.35) 0%, transparent 75%),
+    var(--navy);
+  border: 1px solid rgba(212, 168, 75, 0.18);
+  color: var(--white);
+  box-shadow: 0 18px 40px rgba(11, 31, 58, 0.18);
+  position: relative;
+  overflow: hidden;
+}
+.closing-links a::before {
+  content: '';
+  position: absolute;
+  right: -30px;
+  bottom: -60px;
+  width: 220px;
+  height: 140px;
+  border-top: 1.2px solid rgba(212, 168, 75, 0.35);
+  border-radius: 50%;
+  transform: rotate(-12deg);
+  pointer-events: none;
+  transition: transform 0.6s var(--ease-out-soft), border-color 0.4s ease;
+}
+.closing-links a:hover::before { transform: rotate(-12deg) translateY(-8px); border-color: rgba(212, 168, 75, 0.6); }
+.closing-link-text > span { color: rgba(245, 240, 235, 0.78) !important; }
+.closing-link-arrow { color: var(--gold); position: relative; z-index: 1; }
+.closing-links a:hover {
+  background:
+    radial-gradient(ellipse at 50% 50%, transparent 40%, rgba(4, 10, 22, 0.5) 100%),
+    radial-gradient(ellipse 80% 90% at 30% 50%, rgba(52, 86, 130, 0.45) 0%, transparent 75%),
+    var(--navy);
+  border-color: rgba(212, 168, 75, 0.45);
+  color: var(--white);
+  box-shadow: 0 24px 50px rgba(11, 31, 58, 0.26);
+}
+.growth-land { fill: rgba(196, 150, 70, 0.13); stroke: rgba(156, 115, 38, 0.45); }
+.growth-t-cities a { transform: none !important; transition: color 0.3s ease, font-size 0.35s var(--ease-out-soft); }
+.growth-t-cities a.is-hot { font-size: 1.22rem; }

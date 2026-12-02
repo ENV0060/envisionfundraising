@@ -234,56 +234,72 @@ document.addEventListener('DOMContentLoaded', () => {
     updateParallax();
   }
 
-/* ---------- GROWTH MAP: allow instant hover once the intro has played ---------- */
-const growthMap = document.querySelector('.growth-map');
-if (growthMap) {
-  new MutationObserver((m, obs) => {
-    if (growthMap.classList.contains('visible')) {
-      obs.disconnect();
-      setTimeout(() => growthMap.classList.add('settled'), 8500);
-    }
-  }).observe(growthMap, { attributes: true, attributeFilter: ['class'] });
-}
+  /* ---------- GROWTH MAP: allow instant hover once the intro has played ---------- */
+  const growthMap = document.querySelector('.growth-map');
+  if (growthMap) {
+    new MutationObserver((m, obs) => {
+      if (growthMap.classList.contains('visible')) {
+        obs.disconnect();
+        setTimeout(() => growthMap.classList.add('settled'), 8500);
+      }
+    }).observe(growthMap, { attributes: true, attributeFilter: ['class'] });
+  }
 
-/* ---------- SECTION RAIL (homepage left margin) ---------- */
-// One marker per [data-rail] section; fills in gold as you scroll, click to jump.
-const railSections = [...document.querySelectorAll('[data-rail]')];
-if (railSections.length > 1) {
-  const rail = document.createElement('nav');
-  rail.className = 'section-rail';
-  rail.setAttribute('aria-label', 'Page sections');
-  railSections.forEach(sec => {
-    const a = document.createElement('a');
-    a.href = '#' + sec.id;
-    a.innerHTML = '<span>' + sec.dataset.rail + '</span>';
-    a.setAttribute('aria-label', sec.dataset.rail);
-    rail.appendChild(a);
-  });
-  document.body.appendChild(rail);
-  const dots = [...rail.querySelectorAll('a')];
-  const zone = railSections[0].closest('.light-zone') || railSections[0].parentElement;
-  let railTicking = false;
-  const updateRail = () => {
-    railTicking = false;
-    const mid = window.innerHeight * 0.45;
-    const zr = zone.getBoundingClientRect();
-    rail.classList.toggle('show', zr.top < window.innerHeight * 0.5 && zr.bottom > window.innerHeight * 0.5);
-    let active = 0;
-    railSections.forEach((sec, i) => { if (sec.getBoundingClientRect().top < mid) active = i; });
-    dots.forEach((d, i) => {
-      d.classList.toggle('active', i === active);
-      d.classList.toggle('passed', i < active);
+  /* ---------- GROWTH MAP HOVER: draw the route from Ottawa to the city ---------- */
+  if (growthMap) {
+    const hotEls = id => document.querySelectorAll(`.growth-section [data-city="${id}"]`);
+    const setHot = (id, on) => {
+      hotEls(id).forEach(el => el.classList.toggle('is-hot', on));
+      growthMap.classList.toggle('has-hot', on && id !== 'ottawa');
+    };
+    document.querySelectorAll('.growth-city[data-city], .growth-timeline a[data-city]').forEach(el => {
+      const id = el.dataset.city;
+      el.addEventListener('mouseenter', () => setHot(id, true));
+      el.addEventListener('mouseleave', () => setHot(id, false));
+      el.addEventListener('focus', () => setHot(id, true));
+      el.addEventListener('blur', () => setHot(id, false));
     });
-    const railTop = rail.getBoundingClientRect().top;
-    const dr = dots[active].getBoundingClientRect();
-    rail.style.setProperty('--rail-fill', Math.max(0, dr.top + dr.height / 2 - railTop - 6) + 'px');
-  };
-  window.addEventListener('scroll', () => {
-    if (!railTicking) { railTicking = true; requestAnimationFrame(updateRail); }
-  }, { passive: true });
-  window.addEventListener('resize', updateRail);
-  updateRail();
-}
+  }
+
+  /* ---------- SECTION RAIL (homepage left margin) ---------- */
+  // One marker per [data-rail] section; fills in gold as you scroll, click to jump.
+  const railSections = [...document.querySelectorAll('[data-rail]')];
+  if (railSections.length > 1) {
+    const rail = document.createElement('nav');
+    rail.className = 'section-rail';
+    rail.setAttribute('aria-label', 'Page sections');
+    railSections.forEach(sec => {
+      const a = document.createElement('a');
+      a.href = '#' + sec.id;
+      a.innerHTML = '<span>' + sec.dataset.rail + '</span>';
+      a.setAttribute('aria-label', sec.dataset.rail);
+      rail.appendChild(a);
+    });
+    document.body.appendChild(rail);
+    const dots = [...rail.querySelectorAll('a')];
+    const zone = railSections[0].closest('.light-zone') || railSections[0].parentElement;
+    let railTicking = false;
+    const updateRail = () => {
+      railTicking = false;
+      const mid = window.innerHeight * 0.45;
+      const zr = zone.getBoundingClientRect();
+      rail.classList.toggle('show', zr.top < window.innerHeight * 0.5 && zr.bottom > window.innerHeight * 0.5);
+      let active = 0;
+      railSections.forEach((sec, i) => { if (sec.getBoundingClientRect().top < mid) active = i; });
+      dots.forEach((d, i) => {
+        d.classList.toggle('active', i === active);
+        d.classList.toggle('passed', i < active);
+      });
+      const railTop = rail.getBoundingClientRect().top;
+      const dr = dots[active].getBoundingClientRect();
+      rail.style.setProperty('--rail-fill', Math.max(0, dr.top + dr.height / 2 - railTop - 6) + 'px');
+    };
+    window.addEventListener('scroll', () => {
+      if (!railTicking) { railTicking = true; requestAnimationFrame(updateRail); }
+    }, { passive: true });
+    window.addEventListener('resize', updateRail);
+    updateRail();
+  }
 
   /* ---------- SCROLL-TRIGGERED REVEAL ANIMATIONS ---------- */
   const revealElements = document.querySelectorAll('.reveal, .reveal-children, .reveal-photo, .growth-map, .growth-layout');

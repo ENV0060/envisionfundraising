@@ -54,12 +54,12 @@ land = ->(lat, lon) {
 
 # office cities: id, name, year, lat, lon, label anchor, dx, dy
 cities = [
-  ['ottawa',    'Ottawa',        2014, 45.42, -75.70, 'end',   -14, -14],
+  ['ottawa',    'Ottawa',        2014, 45.42, -75.70, 'end',   -15, -16],
   ['toronto',   'Toronto / GTA', 2016, 43.65, -79.38, 'end',   -12,   6],
   ['vancouver', 'Vancouver',     2017, 49.28,-123.12, 'start',  14,   5],
   ['calgary',   'Calgary',       2018, 51.05,-114.07, 'start',  14,  20],
   ['edmonton',  'Edmonton',      2020, 53.55,-113.49, 'start',  14,  -8],
-  ['halifax',   'Halifax',       2023, 44.65, -63.57, 'end',   -14,  24],
+  ['halifax',   'Halifax',       2023, 44.65, -63.57, 'end',   -14,  27],
   ['windsor',   'Windsor',       2024, 42.31, -83.04, 'start',  12,  20],
   ['denver',    'Denver',        2026, 39.74,-104.99, 'start',  14,   5],
   ['houston',   'Houston',       2026, 29.76, -95.37, 'start',  14,   5],
@@ -69,17 +69,26 @@ ox, oy = proj.(cities[0][3], cities[0][4])
 
 out = []
 out << %(<svg class="growth-svg" viewBox="0 0 #{W} #{H}" role="img" aria-label="Map of Envision offices across North America, growing outward from Ottawa since 2014">)
-# dotted land
-step = 13
-d = +''
-(step / 2).step(H, step) do |y|
-  (step / 2).step(W, step) do |x|
-    lat, lon = unproj.(x, y)
-    d << "M#{x} #{y}h0" if land.(lat, lon)
+# smooth land silhouette: Catmull-Rom curve through the coastline points; lakes cut out (evenodd)
+smooth = lambda do |poly|
+  pts = poly.map { |lon, lat| proj.(lat, lon) }
+  n = pts.size
+  d = +"M#{pts[0][0]},#{pts[0][1]}"
+  n.times do |i|
+    p0, p1, p2, p3 = pts[(i - 1) % n], pts[i], pts[(i + 1) % n], pts[(i + 2) % n]
+    c1 = [(p1[0] + (p2[0] - p0[0]) / 6.0).round(1), (p1[1] + (p2[1] - p0[1]) / 6.0).round(1)]
+    c2 = [(p2[0] - (p3[0] - p1[0]) / 6.0).round(1), (p2[1] - (p3[1] - p1[1]) / 6.0).round(1)]
+    d << "C#{c1[0]},#{c1[1]} #{c2[0]},#{c2[1]} #{p2[0]},#{p2[1]}"
   end
+  d << 'Z'
 end
-out << %(  <path class="growth-land" aria-hidden="true" d="#{d}"/>)
-# arcs from Ottawa in founding order
+land_d = ([LAND, NEWFOUNDLAND, VANCOUVER_ISLAND] + WATER).map { |p| smooth.(p) }.join
+# soft edge: the land fades out towards the map borders instead of ending in straight cut lines
+out << %(  <defs><radialGradient id="growth-fade" cx="0.5" cy="0.5" r="0.62"><stop offset="0.62" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>)
+out << %(    <mask id="growth-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="#{W}" height="#{H}"><rect width="#{W}" height="#{H}" fill="url(#growth-fade)"/></mask></defs>)
+out << %(  <path class="growth-land" aria-hidden="true" mask="url(#growth-mask)" fill-rule="evenodd" d="#{land_d}"/>)
+# arcs from Ottawa in founding order (+ a highlight copy of each, drawn on hover)
+arcs_hl = []
 out << %(  <g class="growth-arcs" aria-hidden="true">)
 cities.each_with_index do |c, i|
   next if i.zero?
@@ -90,13 +99,17 @@ cities.each_with_index do |c, i|
   nx, ny = -nx, -ny if ny > 0
   bow = [dist * 0.22, 16].max
   cx = ((ox + x) / 2 + nx * bow).round(1); cy = ((oy + y) / 2 + ny * bow).round(1)
-  out << %(    <path pathLength="1" style="--i:#{i}" d="M#{ox},#{oy} Q#{cx},#{cy} #{x},#{y}"/>)
+  out << %(    <path data-city="#{c[0]}" pathLength="1" style="--i:#{i}" d="M#{ox},#{oy} Q#{cx},#{cy} #{x},#{y}"/>)
+  arcs_hl << %(    <path class="growth-arc-hl" data-city="#{c[0]}" pathLength="1" d="M#{ox},#{oy} Q#{cx},#{cy} #{x},#{y}"/>)
 end
+out << %(  </g>)
+out << %(  <g class="growth-arcs-hl" aria-hidden="true">)
+out.concat(arcs_hl)
 out << %(  </g>)
 cities.each_with_index do |c, i|
   x, y = proj.(c[3], c[4])
   cls = i.zero? ? 'growth-city growth-city--founding' : 'growth-city'
-  out << %(  <a class="#{cls}" href="join.html#city-#{c[0]}" style="--i:#{i}" aria-label="#{c[1]}, since #{c[2]}">)
+  out << %(  <a class="#{cls}" data-city="#{c[0]}" href="join.html#city-#{c[0]}" style="--i:#{i}" aria-label="#{c[1]}, since #{c[2]}">)
   out << %(    <circle class="growth-ring" cx="#{x}" cy="#{y}" r="10"/>) if i.zero?
   out << %(    <circle class="growth-dot" cx="#{x}" cy="#{y}" r="#{i.zero? ? 7 : 5.5}"/>)
   out << %(    <text x="#{(x + c[6]).round(1)}" y="#{(y + c[7]).round(1)}" text-anchor="#{c[5]}"><tspan class="growth-name">#{c[1]}</tspan><tspan class="growth-year" dx="6">#{c[2]}</tspan></text>)

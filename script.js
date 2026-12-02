@@ -51,10 +51,22 @@ document.addEventListener('DOMContentLoaded', () => {
           [[7, 7, 15], 1.0]
         ];
 
+    // Over a light section the fade-to-transparent nav would smudge the content,
+    // so it switches to a solid navy bar with a crisp edge (see .site-nav.over-light)
+    const lightZones = document.querySelectorAll('.light-zone');
+
     window.addEventListener('scroll', () => {
       const scrollY = window.scrollY;
       nav.classList.toggle('scrolled', scrollY > 60);
-      if (scrollY > 60) {
+      const navBottom = nav.getBoundingClientRect().bottom;
+      const overLight = scrollY > 60 && [...lightZones].some(z => {
+        const r = z.getBoundingClientRect();
+        return r.top < navBottom && r.bottom > 0;
+      });
+      nav.classList.toggle('over-light', overLight);
+      if (overLight) {
+        nav.style.background = 'rgba(11, 31, 58, 0.97)';
+      } else if (scrollY > 60) {
         const ratio = scrollY / (document.documentElement.scrollHeight - window.innerHeight);
         const color = sampleGradient(ratio, gradientStops);
         const rgb = `${color[0]}, ${color[1]}, ${color[2]}`;

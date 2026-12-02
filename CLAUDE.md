@@ -351,7 +351,7 @@ The locations grid converts to a 3D horizontal auto-scrolling carousel on mobile
 | SOS Children's Villages     | https://www.soschildrensvillages.ca/      | SOS Children's Villages Logo.png   |
 | Trillium Health Partners    | https://trilliumhealthpartners.ca/        | Trillium Health Partners Logo.jpg  |
 
-**Note:** Charity logos are NOT currently displayed on any page. The logo wall was removed from the homepage. Logos remain in `Charity Logos/` folder for potential future use.
+**Note:** Charity logos are shown on the homepage logo wall (light redesign) using trimmed copies in `Charity Logos/web/`; originals stay in `Charity Logos/`.
 
 ## Pending / In Progress
 
@@ -375,3 +375,11 @@ The locations grid converts to a 3D horizontal auto-scrolling carousel on mobile
 - **Partner page**: "Open Positions · Director" card (`.partner-spotlight-card`) with city tiles (`.partner-spotlight-cities`, auto-fit grid) linking to `join.html#city-...`. Keep this list in sync with `directorOpenings`.
 - No hourly pay is shown anymore (pay chips removed 2026-10-05); "What You'll Get" says "Competitive pay that rewards performance". The old `.partner-spotlight-pay` / `.join-city-spotlight-pay` CSS is unused.
 - Ottawa has no active office right now but stays listed (founding city, Director opening to relaunch it).
+
+## Client-Facing Light Redesign (in progress, started 2026-12-02 — local only, not yet pushed)
+Goal from client feedback: make the landing page (and Partner / Launch a Campaign) more client-facing, using a lighter look while keeping Meet the Team, Join a Team and the city pages exactly as they are.
+- **Pattern — "dark frame, light content"**: nav, hero and footer stay dark; client content sits in a `.light-zone` wrapper (`--light-bg #F6F2EC`, navy `--ink` headings, `--ink-soft` body, `--gold-ink #9C7326` for gold text on light). Curved gold edges (`.light-curve--top/--bottom`, inline SVG filled with `var(--light-bg)`) join the zone to the dark sections. A dark section right after a zone needs extra top padding for the bottom curve (`.light-zone + .site-footer`, `.light-zone + .paths-section`).
+- **Nav over light**: script.js adds `.over-light` to the scrolled nav when it overlaps a `.light-zone` → solid navy bar + shadow instead of the fade-to-transparent.
+- **Homepage**: hero + stats (dark, unchanged) → light zone: Campaign Approach (intro + 4 principles, wording from the strategic partnerships manager's copy), "Where We Meet Your Donors" (Street / Door-to-Door / Retail & Private Sites cards linking to partner.html anchors), charity logo wall ("Trusted by…", trimmed logos in `Charity Logos/web/`, greyscale → colour on hover), Locations, How Can We Help You → dark footer.
+- **Partner page**: new light zone `#campaign-approach` after the Open Positions card with the full approach text and the three full channel write-ups (`#street-fundraising`, `#door-to-door-fundraising`, `#retail-fundraising`), plus a "Talk to us about a campaign" CTA.
+- Launch a Campaign (charities.html) not yet touched.

@@ -64,6 +64,7 @@ cities = [
   ['denver',    'Denver',        2026, 39.74,-104.99, 'start',  14,   5],
   ['houston',   'Houston',       2026, 29.76, -95.37, 'start',  14,   5],
   ['montreal',  'Montreal',      2026, 45.50, -73.57, 'start',  10, -14],
+  ['tampa',     'Tampa',         2026, 27.95, -82.46, 'start',  14,   5],
 ]
 ox, oy = proj.(cities[0][3], cities[0][4])
 

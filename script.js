@@ -670,6 +670,14 @@ document.addEventListener('DOMContentLoaded', () => {
         heading: 'The Montreal Team',
         description: 'Our newest Canadian office. Montreal brings culture, character, and a whole lot of heart — and now it\'s got an Envision team to match. Bilingual? Even better. Get in on the ground floor of something brand new.',
         established: '2026'
+      },
+      tampa: {
+        name: 'Tampa',
+        photo: 'Location Photos/Tampa, FL.jpg', // photo still to come; .no-photo fallback shows until then
+        tagline: 'Sunshine State, brand-new team.',
+        heading: 'The Tampa Team',
+        description: 'Our first office in Florida. Tampa is a brand-new team on the Gulf Coast, so the ground floor is wide open. Get in early and help build it from day one.',
+        established: '2026'
       }
     };
 
@@ -683,7 +691,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    const cityOrder = ['ottawa', 'toronto', 'vancouver', 'calgary', 'edmonton', 'halifax', 'windsor', 'denver', 'houston', 'montreal'];
+    const cityOrder = ['ottawa', 'toronto', 'vancouver', 'calgary', 'edmonton', 'halifax', 'windsor', 'denver', 'houston', 'montreal', 'tampa'];
 
     let selectedCity = null;
 
@@ -1144,6 +1152,59 @@ document.addEventListener('DOMContentLoaded', () => {
         if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }
     });
+  }
+
+  // ===== Partner page: channel tabs + the Plan / Train / Review loop =====
+  const pwLoop = document.querySelector('.pw-loop');
+  if (pwLoop) {
+    const tabs = [...pwLoop.querySelectorAll('.pw-tab')];
+    const panelWrap = pwLoop.querySelector('.pw-panels');
+    const panels = [...pwLoop.querySelectorAll('.pw-panel')];
+    const photos = [...pwLoop.querySelectorAll('.pw-cycle-photo img')];
+    const nodes = [...pwLoop.querySelectorAll('.pw-node')];
+    panelWrap.classList.add('is-enhanced');
+
+    const selectChannel = (id, focusTab) => {
+      tabs.forEach(t => {
+        const on = t.dataset.channel === id;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on);
+        t.tabIndex = on ? 0 : -1;
+        if (on && focusTab) t.focus();
+      });
+      panels.forEach(p => p.classList.toggle('is-active', p.id === id));
+      photos.forEach(img => img.classList.toggle('is-active', img.dataset.channel === id));
+    };
+
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => selectChannel(tab.dataset.channel));
+      tab.addEventListener('keydown', e => {
+        const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!step) return;
+        e.preventDefault();
+        selectChannel(tabs[(i + step + tabs.length) % tabs.length].dataset.channel, true);
+      });
+    });
+
+    // Hovering a step lights its node on the circle (and the other way round)
+    const setStep = (n, on) => {
+      nodes.forEach(el => el.classList.toggle('is-hot', on && el.dataset.step === n));
+      pwLoop.querySelectorAll('.pw-panel.is-active .pw-steps li').forEach(li => li.classList.toggle('is-hot', on && li.dataset.step === n));
+    };
+    pwLoop.querySelectorAll('.pw-steps li, .pw-node').forEach(el => {
+      el.addEventListener('mouseenter', () => setStep(el.dataset.step, true));
+      el.addEventListener('mouseleave', () => setStep(el.dataset.step, false));
+    });
+
+    // Deep links from the homepage (#street-fundraising etc.) open that channel
+    const openFromHash = () => {
+      const id = location.hash.slice(1);
+      if (!panels.some(p => p.id === id)) return;
+      selectChannel(id);
+      requestAnimationFrame(() => pwLoop.scrollIntoView({ behavior: 'auto', block: 'start' }));
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
   }
 
 });

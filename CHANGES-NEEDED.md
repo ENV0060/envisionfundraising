@@ -134,5 +134,13 @@ Proposed fix: add a `netlify.toml` whose build command deletes those files from 
 **Priority:** Medium
 
 - Door-to-door photo needed (the homepage Door-to-Door card uses a street photo as a placeholder).
-- Partner page `#campaign-approach` is still text-heavy: break it up with photos.
+- Partner page redesigned (2026-12-02): waiting on Ollie's feedback.
+- Homepage closing link "Run a team? Partner With Us" (and the homepage dropdown/path labels "For Directors") no longer match the Partner page, which is now for charities. Decide what director recruiting links to.
 - Launch a Campaign (charities.html) not yet redesigned.
+
+## 11. Tampa office (added 2026-12-02)
+**Priority:** Medium
+
+- Tampa photo needed: save it as `Location Photos/Tampa, FL.jpg` (the Join page shows a navy placeholder until then).
+- Tampa copy in `script.js` (`cityData.tampa`) is draft: check it with Ollie.
+- Office count: the homepage says "16 Offices" and "From one office to sixteen." Confirm whether Tampa makes it 17.

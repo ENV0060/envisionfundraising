@@ -129,3 +129,11 @@ Change the `@` TXT record to `v=spf1 include:spf.protection.outlook.com -all` â€
 Netlify publishes every file in the repo, so these are publicly downloadable from envisionfundraising.ca: `CLAUDE.md`, `CHANGES-NEEDED.md`, `Considerations and To-Do's.docx`, `Charity Websites List.docx`, the save-state pages (`index-new-logo.html`, `style-new-logo.css`, `join-cramped-save.html`, `style-cramped-save.css`) and `tools/`.
 
 Proposed fix: add a `netlify.toml` whose build command deletes those files from the deploy only (they stay in the repo and in Ollie's folder), then confirm each URL returns 404. Until then, keep sensitive details out of CLAUDE.md and CHANGES-NEEDED.md.
+
+## 10. Client-facing redesign: next steps
+**Priority:** Medium
+
+- Door-to-door photo needed (the homepage Door-to-Door card uses a street photo as a placeholder).
+- Partner page `#campaign-approach` is still text-heavy: break it up with photos.
+- Launch a Campaign (charities.html) not yet redesigned.
+- Confirm OK to show all 8 charity logos.

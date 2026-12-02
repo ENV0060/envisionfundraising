@@ -51,30 +51,73 @@ document.addEventListener('DOMContentLoaded', () => {
           [[7, 7, 15], 1.0]
         ];
 
-    // Over a light section the fade-to-transparent nav would smudge the content,
-    // so it switches to a solid navy bar with a crisp edge (see .site-nav.over-light)
-    const lightZones = document.querySelectorAll('.light-zone');
+    // Over a light section the light zone's curved top edge "docks" into the nav:
+    // the nav's bottom strip becomes an arch the same shape as .light-curve--top
+    // (with its gold line). The nav never changes height here, so there's no jitter.
+    const lightZones = [...document.querySelectorAll('.light-zone')];
+    let arch = null;
+    let archFill = null;
+    if (lightZones.length) {
+      arch = document.createElement('div');
+      arch.className = 'nav-arch';
+      arch.setAttribute('aria-hidden', 'true');
+      // Same curve as the light zone's top edge: edges at the bottom, peak at the top
+      arch.innerHTML =
+        '<svg viewBox="0 0 1440 42" preserveAspectRatio="none">' +
+          '<defs><linearGradient id="nav-arch-line" x1="0" y1="0" x2="1" y2="0">' +
+            '<stop offset="0%" stop-color="#D4A84B" stop-opacity="0"/>' +
+            '<stop offset="20%" stop-color="#D4A84B" stop-opacity="0.6"/>' +
+            '<stop offset="50%" stop-color="#D4A84B" stop-opacity="0.9"/>' +
+            '<stop offset="80%" stop-color="#D4A84B" stop-opacity="0.6"/>' +
+            '<stop offset="100%" stop-color="#D4A84B" stop-opacity="0"/>' +
+          '</linearGradient></defs>' +
+          '<path class="nav-arch-fill" d="M0,-1 L1440,-1 L1440,42 C1080,-14 360,-14 0,42 Z"/>' +
+          '<path d="M0,42 C360,-14 1080,-14 1440,42" stroke="url(#nav-arch-line)" stroke-width="1.5" fill="none" vector-effect="non-scaling-stroke"/>' +
+        '</svg>';
+      nav.appendChild(arch);
+      archFill = arch.querySelector('.nav-arch-fill');
+    }
 
-    window.addEventListener('scroll', () => {
+    // Where each zone's curved edges sit on screen (proportions match the SVG paths in the HTML)
+    const isOverLight = (navH, archH) => lightZones.some(z => {
+      const top = z.querySelector('.light-curve--top');
+      const bottom = z.querySelector('.light-curve--bottom');
+      const zr = z.getBoundingClientRect();
+      // Docks the moment the curve's outer edges reach the bottom of the nav
+      const startY = top ? top.getBoundingClientRect().top + top.offsetHeight * (62 / 70) : zr.top;
+      // Releases once the deepest point of the bottom curve has passed under the bar
+      const endY = bottom ? bottom.getBoundingClientRect().top + bottom.offsetHeight * (50 / 70) : zr.bottom;
+      return startY <= navH && endY > navH - archH;
+    });
+
+    let ticking = false;
+    const updateNav = () => {
+      ticking = false;
       const scrollY = window.scrollY;
       nav.classList.toggle('scrolled', scrollY > 60);
-      const navBottom = nav.getBoundingClientRect().bottom;
-      const overLight = scrollY > 60 && [...lightZones].some(z => {
-        const r = z.getBoundingClientRect();
-        return r.top < navBottom && r.bottom > 0;
-      });
-      nav.classList.toggle('over-light', overLight);
-      if (overLight) {
-        nav.style.background = 'rgba(11, 31, 58, 0.97)';
-      } else if (scrollY > 60) {
-        const ratio = scrollY / (document.documentElement.scrollHeight - window.innerHeight);
-        const color = sampleGradient(ratio, gradientStops);
-        const rgb = `${color[0]}, ${color[1]}, ${color[2]}`;
-        nav.style.background = `linear-gradient(to bottom, rgb(${rgb}) 0%, rgb(${rgb}) 50%, rgba(${rgb}, 0) 100%)`;
-      } else {
+      if (scrollY <= 60) {
+        nav.classList.remove('over-light');
         nav.style.background = '';
+        return;
       }
-    });
+      const ratio = scrollY / (document.documentElement.scrollHeight - window.innerHeight);
+      const color = sampleGradient(ratio, gradientStops);
+      const rgb = `${color[0]}, ${color[1]}, ${color[2]}`;
+      const archH = arch ? arch.offsetHeight : 0;
+      const overLight = arch && isOverLight(nav.offsetHeight, archH);
+      nav.classList.toggle('over-light', !!overLight);
+      if (overLight) {
+        archFill.setAttribute('fill', `rgb(${rgb})`);
+        nav.style.background = `linear-gradient(to bottom, rgb(${rgb}) 0, rgb(${rgb}) calc(100% - ${archH}px), transparent calc(100% - ${archH}px))`;
+      } else {
+        nav.style.background = `linear-gradient(to bottom, rgb(${rgb}) 0%, rgb(${rgb}) 50%, rgba(${rgb}, 0) 100%)`;
+      }
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(updateNav); }
+    }, { passive: true });
+    window.addEventListener('resize', updateNav);
+    updateNav();
   }
 
 
@@ -151,8 +194,41 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* ---------- GENTLE PARALLAX (homepage photos) ---------- */
+  // [data-parallax="0.05"] drifts the element by a fraction of its distance from screen centre;
+  // [data-parallax-img] slides an over-tall image inside its rounded frame.
+  const parallaxEls = [...document.querySelectorAll('[data-parallax]')];
+  const parallaxImgs = [...document.querySelectorAll('[data-parallax-img]')];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if ((parallaxEls.length || parallaxImgs.length) && !reduceMotion) {
+    let parTicking = false;
+    const updateParallax = () => {
+      parTicking = false;
+      const vh = window.innerHeight;
+      parallaxEls.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const offset = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.parallax);
+        el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      });
+      parallaxImgs.forEach(img => {
+        const frame = img.parentElement.getBoundingClientRect();
+        if (frame.bottom < 0 || frame.top > vh) return;
+        // 0 when the frame enters at the bottom, 1 when it leaves at the top
+        const p = Math.min(1, Math.max(0, (vh - frame.top) / (vh + frame.height)));
+        const travel = img.offsetHeight - frame.height;
+        img.style.transform = `translate3d(0, ${(-travel * p).toFixed(1)}px, 0)`;
+      });
+    };
+    window.addEventListener('scroll', () => {
+      if (!parTicking) { parTicking = true; requestAnimationFrame(updateParallax); }
+    }, { passive: true });
+    window.addEventListener('resize', updateParallax);
+    updateParallax();
+  }
+
   /* ---------- SCROLL-TRIGGERED REVEAL ANIMATIONS ---------- */
-  const revealElements = document.querySelectorAll('.reveal, .reveal-children');
+  const revealElements = document.querySelectorAll('.reveal, .reveal-children, .reveal-photo');
 
   if (revealElements.length > 0) {
     const revealObserver = new IntersectionObserver((entries) => {

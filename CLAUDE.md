@@ -15,7 +15,7 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
 2. **Do not push until Ollie says "push"** (Ollie often batches several changes first). To push, Ollie pastes a GitHub token in chat; push with it inline and never store it:
    `git -c credential.helper= push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" <branch>:main`
    Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
-3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=36**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
+3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=40**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
 4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
 
 ### Photos
@@ -261,7 +261,7 @@ Application/contact form page with Netlify form integration:
   - **Submit**: Gold CTA button, client-side validation (required fields + email format)
 - **CTA Section**: "Looking for Something Else?" with Partner With Us + Join a Team links
 - Shared footer + nav with visible nav-links
-- Cache busters: see "Start Here → Workflow" (currently `?v=36` on every page)
+- Cache busters: see "Start Here → Workflow" (currently `?v=40` on every page)
 
 ## Navigation — Unified Across All Pages
 
@@ -379,7 +379,7 @@ The locations grid converts to a 3D horizontal auto-scrolling carousel on mobile
 ## Client-Facing Light Redesign (in progress, started 2026-12-02 — local only, not yet pushed)
 Goal from client feedback: make the landing page (and Partner / Launch a Campaign) more client-facing, using a lighter look while keeping Meet the Team, Join a Team and the city pages exactly as they are.
 - **Pattern — "dark frame, light content"**: nav, hero and footer stay dark; client content sits in a `.light-zone` wrapper (`--light-bg #F6F2EC`, navy `--ink` headings, `--ink-soft` body, `--gold-ink #9C7326` for gold text on light). Curved gold edges (`.light-curve--top/--bottom`, inline SVG filled with `var(--light-bg)`) join the zone to the dark sections. A dark section right after a zone needs extra top padding for the bottom curve (`.light-zone + .site-footer`, `.light-zone + .paths-section`).
-- **Nav over light**: script.js adds `.over-light` to the scrolled nav when it overlaps a `.light-zone` → solid navy bar + shadow instead of the fade-to-transparent.
-- **Homepage**: hero + stats (dark, unchanged) → light zone: Campaign Approach (intro + 4 principles, wording from the strategic partnerships manager's copy), "Where We Meet Your Donors" (Street / Door-to-Door / Retail & Private Sites cards linking to partner.html anchors), charity logo wall ("Trusted by…", trimmed logos in `Charity Logos/web/`, greyscale → colour on hover), Locations, How Can We Help You → dark footer.
+- **Nav over light (docking arch)**: script.js adds a `.nav-arch` SVG to the nav on pages with a `.light-zone`. When the zone top curve outer edges reach the nav bottom, `.over-light` is set: the nav bottom strip (`--arch-h` 42px / 24px mobile) becomes an arch the same shape as `.light-curve--top`, filled with the sampled page colour, with the gold line. It releases once the bottom curve passes. The nav never changes height (an earlier padding change caused a jitter loop). The 62/70 and 50/70 ratios in `isOverLight` match the curve SVG paths; change them together.
+- **Homepage** (photo-led, Dec 2026): hero + stats (dark, unchanged) then light zone: `.intro-split` (text + big rounded photo with an overlapping inset, `data-parallax`), `.standards-panel` (navy rounded panel, 4 short standards), `.channel-photo-grid` (Street / Door-to-Door / Retail & Private Sites photo cards linking to partner.html anchors; middle card offset; images slide inside frames via `data-parallax-img`), open logo row, Locations, How Can We Help You, then dark footer. Photos come from `Photos/Working Photos/` (Envision own field photos; the Door-to-Door card uses a street photo as a placeholder until a real door-to-door photo arrives). Motion: `.reveal-photo` unmask, softer `.light-zone .reveal` easing, parallax loop in script.js; all respect prefers-reduced-motion. Never use stock images.
 - **Partner page**: new light zone `#campaign-approach` after the Open Positions card with the full approach text and the three full channel write-ups (`#street-fundraising`, `#door-to-door-fundraising`, `#retail-fundraising`), plus a "Talk to us about a campaign" CTA.
 - Launch a Campaign (charities.html) not yet touched.

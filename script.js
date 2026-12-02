@@ -234,49 +234,59 @@ document.addEventListener('DOMContentLoaded', () => {
     updateParallax();
   }
 
-  /* ---------- GOLD VINES (homepage light zone margins) ---------- */
-  // A gentle wave drawn the full height of the zone. It drifts slower than the page
-  // (looping seamlessly every wave period) under a fixed fade mask, so sections of
-  // the line fade in and out as you scroll.
-  const vines = [...document.querySelectorAll('.light-vine')];
-  if (vines.length) {
-    const PERIOD = 640;
-    const drawVine = (vine, phase) => {
-      const w = vine.offsetWidth;
-      const h = vine.offsetHeight + PERIOD;
-      if (!w || !h) return;
-      const amp = Math.min(w * 0.3, 70);
-      const svg = vine.querySelector('svg');
-      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-      svg.style.height = `${h}px`;
-      let d = '';
-      for (let y = 0; y <= h; y += 8) {
-        const x = w / 2 + amp * Math.sin((y / PERIOD) * Math.PI * 2 + phase);
-        d += `${y ? 'L' : 'M'}${x.toFixed(1)},${y}`;
-      }
-      vine.querySelector('path').setAttribute('d', d);
-    };
-    const drawAll = () => vines.forEach((v, i) => drawVine(v, i * Math.PI));
-    drawAll();
-    if ('ResizeObserver' in window) new ResizeObserver(drawAll).observe(vines[0].parentElement);
-    else window.addEventListener('resize', drawAll);
-
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      let vineTicking = false;
-      const driftVines = () => {
-        vineTicking = false;
-        const shift = (window.scrollY * 0.3) % PERIOD;
-        vines.forEach(v => { v.querySelector('svg').style.transform = `translate3d(0, ${(shift - PERIOD).toFixed(1)}px, 0)`; });
-      };
-      window.addEventListener('scroll', () => {
-        if (!vineTicking) { vineTicking = true; requestAnimationFrame(driftVines); }
-      }, { passive: true });
-      driftVines();
+/* ---------- GROWTH MAP: allow instant hover once the intro has played ---------- */
+const growthMap = document.querySelector('.growth-map');
+if (growthMap) {
+  new MutationObserver((m, obs) => {
+    if (growthMap.classList.contains('visible')) {
+      obs.disconnect();
+      setTimeout(() => growthMap.classList.add('settled'), 5200);
     }
-  }
+  }).observe(growthMap, { attributes: true, attributeFilter: ['class'] });
+}
+
+/* ---------- SECTION RAIL (homepage left margin) ---------- */
+// One marker per [data-rail] section; fills in gold as you scroll, click to jump.
+const railSections = [...document.querySelectorAll('[data-rail]')];
+if (railSections.length > 1) {
+  const rail = document.createElement('nav');
+  rail.className = 'section-rail';
+  rail.setAttribute('aria-label', 'Page sections');
+  railSections.forEach(sec => {
+    const a = document.createElement('a');
+    a.href = '#' + sec.id;
+    a.innerHTML = '<span>' + sec.dataset.rail + '</span>';
+    a.setAttribute('aria-label', sec.dataset.rail);
+    rail.appendChild(a);
+  });
+  document.body.appendChild(rail);
+  const dots = [...rail.querySelectorAll('a')];
+  const zone = railSections[0].closest('.light-zone') || railSections[0].parentElement;
+  let railTicking = false;
+  const updateRail = () => {
+    railTicking = false;
+    const mid = window.innerHeight * 0.45;
+    const zr = zone.getBoundingClientRect();
+    rail.classList.toggle('show', zr.top < window.innerHeight * 0.5 && zr.bottom > window.innerHeight * 0.5);
+    let active = 0;
+    railSections.forEach((sec, i) => { if (sec.getBoundingClientRect().top < mid) active = i; });
+    dots.forEach((d, i) => {
+      d.classList.toggle('active', i === active);
+      d.classList.toggle('passed', i < active);
+    });
+    const railTop = rail.getBoundingClientRect().top;
+    const dr = dots[active].getBoundingClientRect();
+    rail.style.setProperty('--rail-fill', Math.max(0, dr.top + dr.height / 2 - railTop - 6) + 'px');
+  };
+  window.addEventListener('scroll', () => {
+    if (!railTicking) { railTicking = true; requestAnimationFrame(updateRail); }
+  }, { passive: true });
+  window.addEventListener('resize', updateRail);
+  updateRail();
+}
 
   /* ---------- SCROLL-TRIGGERED REVEAL ANIMATIONS ---------- */
-  const revealElements = document.querySelectorAll('.reveal, .reveal-children, .reveal-photo');
+  const revealElements = document.querySelectorAll('.reveal, .reveal-children, .reveal-photo, .growth-map, .growth-layout');
 
   if (revealElements.length > 0) {
     const revealObserver = new IntersectionObserver((entries) => {

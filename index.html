@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Envision Fundraising Inc. — Fundraising That Moves People</title>
   <meta name="description" content="Envision Fundraising runs face-to-face donor fundraising campaigns on behalf of major charities across Canada and the United States.">
-  <link rel="stylesheet" href="style.css?v=45">
+  <link rel="stylesheet" href="style.css?v=46">
 </head>
 <body class="home-page">
 
@@ -150,12 +150,9 @@
       </svg>
     </div>
 
-    <!-- Two faint gold vines in the side margins; script.js draws the wave and lets it drift -->
-    <div class="light-vine light-vine--left" aria-hidden="true"><svg><path/></svg></div>
-    <div class="light-vine light-vine--right" aria-hidden="true"><svg><path/></svg></div>
 
     <!-- ========== INTRO: WHAT WE DO FOR CHARITIES ========== -->
-    <section class="intro-split">
+    <section class="intro-split" id="approach" data-rail="Ongoing giving">
       <div class="container intro-split-grid">
         <div class="intro-split-text reveal">
           <h2>Ongoing giving, built <span class="highlight">face to face.</span></h2>
@@ -175,7 +172,7 @@
     </section>
 
     <!-- ========== FUNDRAISING CHANNELS (photo cards) ========== -->
-    <section class="channels-section">
+    <section class="channels-section" id="channels" data-rail="Where we meet donors">
       <div class="container">
         <div class="section-heading reveal">
           <h2>Where We Meet Your <span class="highlight">Donors</span></h2>
@@ -214,7 +211,7 @@
     </section>
 
     <!-- ========== OUR STANDARDS (navy panel) ========== -->
-    <section class="standards-section">
+    <section class="standards-section" id="standards" data-rail="Our standards">
       <div class="container">
         <div class="standards-panel reveal">
           <!-- Curved gold lines in the corners, echoing the light-zone edge and hero halo -->
@@ -267,58 +264,120 @@
       </div>
     </section>
 
-    <!-- ========== LOCATIONS NEAR YOU ========== -->
-    <section class="locations-section">
+    <!-- ========== GROWTH MAP (replaces the city photo grid) ========== -->
+    <section class="growth-section" id="growth" data-rail="Our growth">
       <div class="container">
-        <div class="section-heading reveal">
-          <h2>Locations Near You</h2>
-          <p>Active campaigns across Canada and the United States.</p>
+        <div class="growth-heading reveal">
+          <span class="light-eyebrow">Locations</span>
+          <h2>From one office to <span class="highlight">sixteen.</span></h2>
+          <p>Founded in Ottawa in 2014. Today we run campaigns across Canada and the United States.</p>
         </div>
-        <div class="locations-grid reveal-children">
-          <a href="join.html#city-ottawa" class="location-card location-card--founding"><img src="Location Photos/Ottawa, ON.jpg" alt="Ottawa"><span class="founding-badge">Founding Office</span><span class="location-name">Ottawa</span></a>
-          <a href="join.html#city-toronto" class="location-card"><img src="Location Photos/Toronto, ON.jpg" alt="Toronto"><span class="location-name">Toronto / GTA</span></a>
-          <a href="join.html#city-vancouver" class="location-card"><img src="Location Photos/Vancouver, BC.jpg" alt="Vancouver"><span class="location-name">Vancouver</span></a>
-          <a href="join.html#city-calgary" class="location-card"><img src="Location Photos/Calgary, AB.jpg" alt="Calgary"><span class="location-name">Calgary</span></a>
-          <a href="join.html#city-edmonton" class="location-card"><img src="Location Photos/Edmonton, AB.webp" alt="Edmonton"><span class="location-name">Edmonton</span></a>
-          <a href="join.html#city-halifax" class="location-card"><img src="Location Photos/Halifax, NS.jpg" alt="Halifax"><span class="location-name">Halifax</span></a>
-          <a href="join.html#city-windsor" class="location-card"><img src="Location Photos/Windsor, ON.jpg" alt="Windsor"><span class="location-name">Windsor</span></a>
-          <a href="join.html#city-denver" class="location-card"><img src="Location Photos/Denver, CO.jpg" alt="Denver"><span class="location-name">Denver</span></a>
-          <a href="join.html#city-houston" class="location-card"><img src="Location Photos/Houston, TX.jpg" alt="Houston"><span class="location-name">Houston</span></a>
-          <a href="join.html#city-montreal" class="location-card"><img src="Location Photos/Montreal, QC.jpg" alt="Montreal"><span class="location-name">Montreal</span></a>
+        <div class="growth-layout">
+          <div class="growth-map">
+            <svg class="growth-svg" viewBox="0 0 1000 622" role="img" aria-label="Map of Envision offices across North America, growing outward from Ottawa since 2014">
+              <g class="growth-graticule" aria-hidden="true">
+                <path d="M-40,585.2 Q500,533.2 1040,585.2"/>
+                <path d="M-40,479.7 Q500,427.7 1040,479.7"/>
+                <path d="M-40,374.2 Q500,322.2 1040,374.2"/>
+                <path d="M-40,268.7 Q500,216.7 1040,268.7"/>
+                <path d="M-40,163.2 Q500,111.2 1040,163.2"/>
+                <path d="M-40,57.7 Q500,5.7 1040,57.7"/>
+                <path d="M136.0,-20 Q72.8,311 136.0,642"/>
+                <path d="M273.3,-20 Q233.9,311 273.3,642"/>
+                <path d="M410.6,-20 Q395.0,311 410.6,642"/>
+                <path d="M547.8,-20 Q556.2,311 547.8,642"/>
+                <path d="M685.1,-20 Q717.3,311 685.1,642"/>
+                <path d="M822.4,-20 Q878.4,311 822.4,642"/>
+              </g>
+              <g class="growth-arcs" aria-hidden="true">
+                <path pathLength="1" style="--i:1" d="M765.4,233.8 Q729.0,239.2 710.5,271.1"/>
+                <path pathLength="1" style="--i:2" d="M765.4,233.8 Q429.6,37.4 57.9,152.3"/>
+                <path pathLength="1" style="--i:3" d="M765.4,233.8 Q505.3,48.5 192.9,115.0"/>
+                <path pathLength="1" style="--i:4" d="M765.4,233.8 Q521.3,24.0 201.6,62.2"/>
+                <path pathLength="1" style="--i:5" d="M765.4,233.8 Q859.5,202.1 946.4,250.0"/>
+                <path pathLength="1" style="--i:6" d="M765.4,233.8 Q696.2,242.5 655.9,299.4"/>
+                <path pathLength="1" style="--i:7" d="M765.4,233.8 Q520.5,197.6 328.4,353.6"/>
+                <path pathLength="1" style="--i:8" d="M765.4,233.8 Q546.0,334.4 471.9,564.2"/>
+                <path pathLength="1" style="--i:9" d="M765.4,233.8 Q780.4,217.0 797.2,232.1"/>
+              </g>
+              <a class="growth-city growth-city--founding" href="join.html#city-ottawa" style="--i:0" aria-label="Ottawa, since 2014">
+                <circle class="growth-ring" cx="765.4" cy="233.8" r="10"/>
+                <circle class="growth-dot" cx="765.4" cy="233.8" r="7"/>
+                <text x="751.4" y="219.8" text-anchor="end"><tspan class="growth-name">Ottawa</tspan><tspan class="growth-year" dx="6">2014</tspan></text>
+              </a>
+              <a class="growth-city" href="join.html#city-toronto" style="--i:1" aria-label="Toronto / GTA, since 2016">
+                <circle class="growth-dot" cx="710.5" cy="271.1" r="5.5"/>
+                <text x="698.5" y="277.1" text-anchor="end"><tspan class="growth-name">Toronto / GTA</tspan><tspan class="growth-year" dx="6">2016</tspan></text>
+              </a>
+              <a class="growth-city" href="join.html#city-vancouver" style="--i:2" aria-label="Vancouver, since 2017">
+                <circle class="growth-dot" cx="57.9" cy="152.3" r="5.5"/>
+                <text x="71.9" y="157.3" text-anchor="start"><tspan class="growth-name">Vancouver</tspan><tspan class="growth-year" dx="6">2017</tspan></text>
+              </a>
+              <a class="growth-city" href="join.html#city-calgary" style="--i:3" aria-label="Calgary, since 2018">
+                <circle class="growth-dot" cx="192.9" cy="115.0" r="5.5"/>
+                <text x="206.9" y="135.0" text-anchor="start"><tspan class="growth-name">Calgary</tspan><tspan class="growth-year" dx="6">2018</tspan></text>
+              </a>
+              <a class="growth-city" href="join.html#city-edmonton" style="--i:4" aria-label="Edmonton, since 2020">
+                <circle class="growth-dot" cx="201.6" cy="62.2" r="5.5"/>
+                <text x="215.6" y="54.2" text-anchor="start"><tspan class="growth-name">Edmonton</tspan><tspan class="growth-year" dx="6">2020</tspan></text>
+              </a>
+              <a class="growth-city" href="join.html#city-halifax" style="--i:5" aria-label="Halifax, since 2023">
+                <circle class="growth-dot" cx="946.4" cy="250.0" r="5.5"/>
+                <text x="932.4" y="274.0" text-anchor="end"><tspan class="growth-name">Halifax</tspan><tspan class="growth-year" dx="6">2023</tspan></text>
+              </a>
+              <a class="growth-city" href="join.html#city-windsor" style="--i:6" aria-label="Windsor, since 2024">
+                <circle class="growth-dot" cx="655.9" cy="299.4" r="5.5"/>
+                <text x="667.9" y="319.4" text-anchor="start"><tspan class="growth-name">Windsor</tspan><tspan class="growth-year" dx="6">2024</tspan></text>
+              </a>
+              <a class="growth-city" href="join.html#city-denver" style="--i:7" aria-label="Denver, since 2026">
+                <circle class="growth-dot" cx="328.4" cy="353.6" r="5.5"/>
+                <text x="342.4" y="358.6" text-anchor="start"><tspan class="growth-name">Denver</tspan><tspan class="growth-year" dx="6">2026</tspan></text>
+              </a>
+              <a class="growth-city" href="join.html#city-houston" style="--i:8" aria-label="Houston, since 2026">
+                <circle class="growth-dot" cx="471.9" cy="564.2" r="5.5"/>
+                <text x="485.9" y="569.2" text-anchor="start"><tspan class="growth-name">Houston</tspan><tspan class="growth-year" dx="6">2026</tspan></text>
+              </a>
+              <a class="growth-city" href="join.html#city-montreal" style="--i:9" aria-label="Montreal, since 2026">
+                <circle class="growth-dot" cx="797.2" cy="232.1" r="5.5"/>
+                <text x="807.2" y="218.1" text-anchor="start"><tspan class="growth-name">Montreal</tspan><tspan class="growth-year" dx="6">2026</tspan></text>
+              </a>
+            </svg>
+          </div>
+          <ol class="growth-timeline">
+            <li style="--i:0"><span class="growth-t-year">2014</span><span class="growth-t-cities"><a href="join.html#city-ottawa">Ottawa</a> <span class="growth-t-note">Founding office</span></span></li>
+            <li style="--i:1"><span class="growth-t-year">2016</span><span class="growth-t-cities"><a href="join.html#city-toronto">Toronto / GTA</a></span></li>
+            <li style="--i:2"><span class="growth-t-year">2017</span><span class="growth-t-cities"><a href="join.html#city-vancouver">Vancouver</a></span></li>
+            <li style="--i:3"><span class="growth-t-year">2018</span><span class="growth-t-cities"><a href="join.html#city-calgary">Calgary</a></span></li>
+            <li style="--i:4"><span class="growth-t-year">2020</span><span class="growth-t-cities"><a href="join.html#city-edmonton">Edmonton</a></span></li>
+            <li style="--i:5"><span class="growth-t-year">2023</span><span class="growth-t-cities"><a href="join.html#city-halifax">Halifax</a></span></li>
+            <li style="--i:6"><span class="growth-t-year">2024</span><span class="growth-t-cities"><a href="join.html#city-windsor">Windsor</a></span></li>
+            <li style="--i:7"><span class="growth-t-year">2026</span><span class="growth-t-cities"><a href="join.html#city-denver">Denver</a> <span class="growth-t-dot" aria-hidden="true"></span> <a href="join.html#city-houston">Houston</a> <span class="growth-t-dot" aria-hidden="true"></span> <a href="join.html#city-montreal">Montreal</a></span></li>
+          </ol>
         </div>
-
       </div>
     </section>
 
-    <!-- ========== AUDIENCE PATH CARDS ========== -->
-    <section class="paths-section">
+    <!-- ========== CLOSING: LET'S TALK ========== -->
+    <section class="closing-section" id="talk" data-rail="Let&rsquo;s talk">
       <div class="container">
-        <div class="section-heading paths-glow reveal">
-          <h2>How Can We Help You?</h2>
+        <div class="closing-panel reveal-photo">
+          <img src="Photos/Company Team Photos/2026 Gala/SLA3347.jpg" alt="The Envision team together at the 2026 Gala" loading="lazy" data-parallax-img>
+          <div class="closing-content">
+            <span class="light-eyebrow light-eyebrow--gold">For charities</span>
+            <h2>Let&rsquo;s talk about <span class="highlight">your campaign.</span></h2>
+            <p>Tell us about your cause and the donors you want to reach.</p>
+            <div class="closing-actions">
+              <a href="contact.html?reason=charity" class="btn btn-gold">Get in Touch</a>
+              <a href="charities.html" class="closing-text-link">Launch a Campaign <span aria-hidden="true">&rarr;</span></a>
+            </div>
+          </div>
         </div>
-        <div class="paths-grid reveal-children">
-          <a href="partner.html" class="path-card">
-            <span class="path-label">For Directors</span>
-            <h3>Partner With Us</h3>
-            <p>You run fundraising teams. We provide the infrastructure, contracts, and support to help you scale.</p>
-            <span class="path-cta">Learn More <span class="path-arrow">&rarr;</span></span>
-          </a>
-          <a href="charities.html" class="path-card">
-            <span class="path-label">For Charities</span>
-            <h3>Launch Your Campaign</h3>
-            <p>Your cause deserves the right representation and real support. We run your campaign like it's our own — because to us, it is.</p>
-            <span class="path-cta">Get Started <span class="path-arrow">&rarr;</span></span>
-          </a>
-          <a href="join.html" class="path-card">
-            <span class="path-label">For Individuals</span>
-            <h3>Join a Team Near You</h3>
-            <p>High-energy teams, real friendships, and work that actually matters. Build your skills while building support for causes all over the world.</p>
-            <span class="path-cta">View Opportunities <span class="path-arrow">&rarr;</span></span>
-          </a>
+        <div class="closing-links reveal">
+          <a href="partner.html"><span>Run a team?</span> Partner With Us <span aria-hidden="true">&rarr;</span></a>
+          <a href="join.html"><span>Looking for work?</span> Join a Team Near You <span aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </section>
-
 
     <!-- Curved edge: light → dark (footer) -->
     <div class="light-curve light-curve--bottom" aria-hidden="true">
@@ -370,6 +429,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=45"></script>
+  <script src="script.js?v=46"></script>
 </body>
 </html>

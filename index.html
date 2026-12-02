@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Envision Fundraising Inc. — Fundraising That Moves People</title>
   <meta name="description" content="Envision Fundraising runs face-to-face donor fundraising campaigns on behalf of major charities across Canada and the United States.">
-  <link rel="stylesheet" href="style.css?v=44">
+  <link rel="stylesheet" href="style.css?v=45">
 </head>
 <body class="home-page">
 
@@ -150,17 +150,9 @@
       </svg>
     </div>
 
-    <!-- One faint gold line at the left edge (drifts on scroll) -->
-    <div class="light-edge-line" aria-hidden="true" data-parallax="-0.08">
-      <svg viewBox="0 0 160 900" preserveAspectRatio="none">
-        <defs><linearGradient id="edge-line-fade" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#C49646" stop-opacity="0"/>
-          <stop offset="50%" stop-color="#C49646" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="#C49646" stop-opacity="0"/>
-        </linearGradient></defs>
-        <path d="M0,0 C150,220 150,680 0,900" stroke="url(#edge-line-fade)"/>
-      </svg>
-    </div>
+    <!-- Two faint gold vines in the side margins; script.js draws the wave and lets it drift -->
+    <div class="light-vine light-vine--left" aria-hidden="true"><svg><path/></svg></div>
+    <div class="light-vine light-vine--right" aria-hidden="true"><svg><path/></svg></div>
 
     <!-- ========== INTRO: WHAT WE DO FOR CHARITIES ========== -->
     <section class="intro-split">
@@ -173,7 +165,7 @@
         </div>
         <div class="intro-split-media">
           <figure class="photo-frame photo-frame--main reveal-photo" data-parallax="0.05">
-            <img src="Photos/Working Photos/mall-hope-and-healing.jpg" alt="Envision fundraisers with a donor at a Hope and Healing International mall booth" loading="lazy">
+            <img src="Photos/Working Photos/mall-children-believe.jpg" alt="Envision fundraisers at a Children Believe booth in a shopping centre" loading="lazy">
           </figure>
           <figure class="photo-frame photo-frame--inset reveal-photo" data-parallax="-0.09">
             <img src="Photos/Working Photos/booth-save-the-children.jpg" alt="Envision team at a Save the Children booth" loading="lazy">
@@ -209,7 +201,7 @@
             </div>
           </a>
           <a href="partner.html#retail-fundraising" class="channel-photo-card reveal" data-parallax="0.045">
-            <div class="channel-photo"><img src="Photos/Working Photos/mall-children-believe.jpg" alt="Envision fundraisers at a Children Believe booth in a shopping centre" loading="lazy" data-parallax-img></div>
+            <div class="channel-photo"><img src="Photos/Working Photos/mall-hope-and-healing.jpg" alt="Envision fundraisers with a donor at a Hope and Healing International mall booth" loading="lazy" data-parallax-img></div>
             <div class="channel-photo-body">
               <span class="channel-num">03</span>
               <h3>Retail &amp; Private Sites</h3>
@@ -378,6 +370,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=44"></script>
+  <script src="script.js?v=45"></script>
 </body>
 </html>

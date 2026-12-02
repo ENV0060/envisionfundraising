@@ -5165,23 +5165,59 @@ body.home-page .hero p { color: rgba(245, 240, 235, 0.72); }
 .light-zone > section,
 .light-zone > .approach-cta { position: relative; z-index: 1; }
 
-/* One faint gold line drifting at the left edge */
-.light-edge-line {
-  position: absolute;
-  left: 0;
-  top: 30%;
-  width: max(56px, calc(50% - 610px));
-  height: 900px;
-  z-index: 0;
-  pointer-events: none;
-}
-.light-edge-line svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.light-edge-line path { fill: none; stroke-width: 1.3; vector-effect: non-scaling-stroke; }
 
 @media (max-width: 1024px) {
-  .light-edge-line { display: none; }
+  .light-vine { display: none; }
 }
 @media (max-width: 768px) {
   :root { --curve-h: 40px; --curve-off: 38px; }
 }
 .photo-frame--inset { border-color: #FBF6EC; }
+
+/* Gold vines in the side margins (homepage light zone).
+   script.js draws a wave the full height of the zone and drifts it on scroll;
+   the repeating mask makes it fade in and out along its length. */
+.light-vine {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: max(44px, calc(50% - 616px));
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask: repeating-linear-gradient(to bottom, transparent 0, #000 240px, #000 330px, transparent 560px, transparent 760px);
+          mask: repeating-linear-gradient(to bottom, transparent 0, #000 240px, #000 330px, transparent 560px, transparent 760px);
+}
+.light-vine--left { left: 0; }
+.light-vine--right {
+  right: 0;
+  -webkit-mask-position: 0 380px;
+          mask-position: 0 380px;
+}
+.light-vine svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  overflow: visible;
+  will-change: transform;
+}
+.light-vine path {
+  fill: none;
+  stroke: #C49646;
+  stroke-opacity: 0.75;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* Phones: fade the top of the hero halo so it never crosses the logo/top bar */
+@media (max-width: 768px) {
+  .hero-halo {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, transparent 90px, #000 190px);
+            mask-image: linear-gradient(to bottom, transparent 0, transparent 90px, #000 190px);
+  }
+}
+
+/* Swapped intro/retail photos */
+.photo-frame--main img { object-position: center 38%; }
+.channel-photo-card:nth-child(3) .channel-photo img { object-position: 58% center; }

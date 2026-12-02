@@ -234,6 +234,47 @@ document.addEventListener('DOMContentLoaded', () => {
     updateParallax();
   }
 
+  /* ---------- GOLD VINES (homepage light zone margins) ---------- */
+  // A gentle wave drawn the full height of the zone. It drifts slower than the page
+  // (looping seamlessly every wave period) under a fixed fade mask, so sections of
+  // the line fade in and out as you scroll.
+  const vines = [...document.querySelectorAll('.light-vine')];
+  if (vines.length) {
+    const PERIOD = 640;
+    const drawVine = (vine, phase) => {
+      const w = vine.offsetWidth;
+      const h = vine.offsetHeight + PERIOD;
+      if (!w || !h) return;
+      const amp = Math.min(w * 0.3, 70);
+      const svg = vine.querySelector('svg');
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.style.height = `${h}px`;
+      let d = '';
+      for (let y = 0; y <= h; y += 8) {
+        const x = w / 2 + amp * Math.sin((y / PERIOD) * Math.PI * 2 + phase);
+        d += `${y ? 'L' : 'M'}${x.toFixed(1)},${y}`;
+      }
+      vine.querySelector('path').setAttribute('d', d);
+    };
+    const drawAll = () => vines.forEach((v, i) => drawVine(v, i * Math.PI));
+    drawAll();
+    if ('ResizeObserver' in window) new ResizeObserver(drawAll).observe(vines[0].parentElement);
+    else window.addEventListener('resize', drawAll);
+
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let vineTicking = false;
+      const driftVines = () => {
+        vineTicking = false;
+        const shift = (window.scrollY * 0.3) % PERIOD;
+        vines.forEach(v => { v.querySelector('svg').style.transform = `translate3d(0, ${(shift - PERIOD).toFixed(1)}px, 0)`; });
+      };
+      window.addEventListener('scroll', () => {
+        if (!vineTicking) { vineTicking = true; requestAnimationFrame(driftVines); }
+      }, { passive: true });
+      driftVines();
+    }
+  }
+
   /* ---------- SCROLL-TRIGGERED REVEAL ANIMATIONS ---------- */
   const revealElements = document.querySelectorAll('.reveal, .reveal-children, .reveal-photo');
 

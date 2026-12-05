@@ -141,6 +141,9 @@ Proposed fix: add a `netlify.toml` whose build command deletes those files from 
 ## 11. Tampa office (added 2026-12-02)
 **Priority:** Medium
 
-- Tampa photo needed: save it as `Location Photos/Tampa, FL.jpg` (the Join page shows a navy placeholder until then).
+- Done 2026-12-05: Tampa photo added. It is small (612px wide, looks like a stock-site preview), so a larger licensed or own photo would look sharper on the city banner.
 - Tampa copy in `script.js` (`cityData.tampa`) is draft: check it with Ollie.
 - Office count: the homepage says "16 Offices" and "From one office to sixteen." Confirm whether Tampa makes it 17.
+
+## 12. Featured Photos folder (2026-12-05)
+- `Photos/Company Team Photos/Featured Photos/STC - Streets.JPG` (1280×960) is waiting to be placed. Ollie will say where.

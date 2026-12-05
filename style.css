@@ -4837,7 +4837,7 @@ body.join-city-active .site-nav .menu-toggle {
   object-fit: cover;
   will-change: transform;
 }
-.channel-photo-card:nth-child(1) .channel-photo img { object-position: center 60%; }
+.channel-photo-card:nth-child(1) .channel-photo img { object-position: 60% 60%; }
 .channel-photo-card:nth-child(2) .channel-photo img { object-position: center 45%; }
 .channel-photo-card:hover .channel-photo,
 .channel-photo-card:focus-visible .channel-photo {

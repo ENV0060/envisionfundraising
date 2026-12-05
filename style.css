@@ -6892,3 +6892,5 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 .intro-split .reveal-photo.visible img { transform: none; }
 .photo-frame img { image-rendering: -webkit-optimize-contrast; }
 .pw-ph--b img { object-position: 39% center; }
+/* Partner intro: top-left photo shown mirrored (display only). Delete to undo. */
+.pw-ph--a img { scale: -1 1; }

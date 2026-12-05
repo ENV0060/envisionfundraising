@@ -6907,3 +6907,12 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 .pw-ph--c { left: 33%; top: auto; bottom: 0; width: 44%; }
 /* Keep the outer ripple ring clear of the channel tabs (Plan card got shorter when cards started sizing to their text) */
 @media (min-width: 901px) { .pw-tabs { margin-bottom: 112px; } }
+
+/* ===== PHONE ONLY (desktop untouched) ===== */
+/* Homepage stats: 2 x 2 compact grid on phones */
+@media (max-width: 768px) {
+  .home-page .stats-section .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .home-page .stats-section .stat-item { padding: 20px 10px 18px; border-radius: 12px; }
+  .home-page .stats-section .stat-number { font-size: 1.55rem; margin-bottom: 4px; }
+  .home-page .stats-section .stat-label { font-size: 0.78rem; line-height: 1.3; }
+}

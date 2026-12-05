@@ -15,7 +15,7 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
 2. **Do not push until Ollie says "push"** (Ollie often batches several changes first). To push, Ollie pastes a GitHub token in chat; push with it inline and never store it:
    `git -c credential.helper= push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" <branch>:main`
    Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
-3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=86**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
+3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=87**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
 4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
 5. **Shareable preview** (Netlify branch deploys are ON): push to branch `redesign-preview` instead of `main` (`... push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" claude/site-updates:refs/heads/redesign-preview`) and it builds at https://redesign-preview--envisionfundraising.netlify.app within ~30s (first few seconds can 404 while it propagates). The live site is untouched. Ollie uses this to gather feedback on the client-facing redesign.
 
@@ -148,7 +148,7 @@ To view on phone: same Wi-Fi network, navigate to `http://<laptop-ip>:8080`.
    - **City ticker** at bottom of hero (not a separate section): gold gradient bar with scrolling city names + year labels (Ottawa 2014, Toronto 2016, Vancouver 2017, Mississauga 2018, Calgary 2018, Edmonton 2020, Halifax 2023, Windsor 2024, Denver 2026, Houston 2026, Montreal 2026, Tampa 2026). Ottawa uses `.ticker-item--highlight` (navy pill) as the founding office. Mississauga keeps its own ticker entry (2018) but shares the Toronto / GTA card everywhere else. Bar has `box-shadow` glow for softened edges.
    - **Save states**: `index-new-logo.html` + `style-new-logo.css` preserve the previous [ENVISION] CSS text logo version
 
-3. **Impact Stats** — 4-column grid (12+ Years, 500K+ Donors, 16 Offices, 10+ Partners). Count-up animation via IntersectionObserver + requestAnimationFrame with ease-out cubic. Full-width curved gold glow bleed from ticker above via `::before` pseudo-element using `radial-gradient(ellipse)`.
+3. **Impact Stats** — 4-column grid (12+ Years, 500K+ Donors, 16 Offices, 10+ Partners); 2 × 2 compact grid on phones. Count-up animation via IntersectionObserver + requestAnimationFrame with ease-out cubic. Full-width curved gold glow bleed from ticker above via `::before` pseudo-element using `radial-gradient(ellipse)`.
 
 4. **Curved Divider: Stats → Locations** — Gold SVG stroke curve (concave up) with horizontal `linearGradient` fading to transparent at edges. Frames the top of the locations section.
 
@@ -249,7 +249,7 @@ Application/contact form page with Netlify form integration:
   - **Submit**: Gold CTA button, client-side validation (required fields + email format)
 - **CTA Section**: "Looking for Something Else?" with Partner With Us + Join a Team links
 - Shared footer + nav with visible nav-links
-- Cache busters: see "Start Here → Workflow" (currently `?v=86` on every page)
+- Cache busters: see "Start Here → Workflow" (currently `?v=87` on every page)
 
 ## Navigation — Unified Across All Pages
 
@@ -364,6 +364,9 @@ The locations grid converts to a 3D horizontal auto-scrolling carousel on mobile
 - **Partner page**: no longer lists openings (director content removed 2026-12-02).
 - No hourly pay is shown anymore (pay chips removed 2026-10-05); "What You'll Get" says "Competitive pay that rewards performance". The old `.partner-spotlight-pay` / `.join-city-spotlight-pay` CSS is unused.
 - Ottawa has no active office right now but stays listed (founding city, Director opening to relaunch it).
+
+## Phone-only edits (from 2026-12-05)
+Desktop is approved and locked. All further layout changes go inside phone media queries (see the "PHONE ONLY" blocks at the end of style.css) and must leave desktop unchanged.
 
 ## Client-Facing Light Redesign (in progress, started 2026-12-02 — local only, not yet pushed)
 Goal from client feedback: make the landing page (and Partner / Launch a Campaign) more client-facing, using a lighter look while keeping Meet the Team, Join a Team and the city pages exactly as they are.

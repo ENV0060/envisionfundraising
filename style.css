@@ -6746,3 +6746,49 @@ body.partner-v2 .light-zone { margin-top: 90px; }
   .standards-cta { justify-content: flex-start; margin-top: 26px; }
   .standards-cta .btn { padding: 12px 20px; font-size: 0.86rem; white-space: nowrap; }
 }
+
+/* ============================================
+   GOLD BUTTON v2 (trial, 2026-12-05): softer burnished gradient instead of flat #D4A84B.
+   To revert, delete this block.
+   ============================================ */
+.btn-gold {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  color: #13233D;
+  background: linear-gradient(135deg, #EACB86 0%, #D9B060 42%, #C1913E 100%);
+  background-size: 140% 140%;
+  background-position: 0% 0%;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 228, 0.55),
+    inset 0 -1px 0 rgba(120, 84, 24, 0.25),
+    0 6px 18px rgba(184, 137, 58, 0.22);
+  transition: background-position 0.6s var(--ease-out-soft, ease), transform 0.35s var(--ease-out-soft, ease), box-shadow 0.35s ease;
+}
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 250, 235, 0.45), transparent);
+  transform: skewX(-18deg);
+  transition: left 0.8s var(--ease-out-soft, ease);
+  pointer-events: none;
+}
+.btn-gold:hover {
+  background: linear-gradient(135deg, #EACB86 0%, #D9B060 42%, #C1913E 100%);
+  background-size: 140% 140%;
+  background-position: 100% 100%;
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 228, 0.6),
+    inset 0 -1px 0 rgba(120, 84, 24, 0.25),
+    0 10px 26px rgba(184, 137, 58, 0.3);
+}
+.btn-gold:hover::after { left: 120%; }
+.btn-outline { border-radius: 999px; }
+@media (prefers-reduced-motion: reduce) {
+  .btn-gold::after { display: none; }
+}

@@ -6803,3 +6803,42 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 @media (max-width: 900px) {
   .pw-full-side h3 + .pw-side-cta { margin: 0; top: 0; }
 }
+
+/* Partner hero: proof numbers (moved over from the old Launch a Campaign page) */
+.pw-hero-stats {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 1140px;
+  margin-top: 56px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(212, 168, 75, 0.18);
+}
+.pw-stat { display: flex; align-items: baseline; gap: 14px; padding: 0 28px; }
+.pw-stat:first-child { padding-left: 0; }
+.pw-stat + .pw-stat { border-left: 1px solid rgba(212, 168, 75, 0.18); }
+.pw-hero-stats .stat-number {
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1;
+  margin: 0;
+  color: var(--gold);
+  white-space: nowrap;
+}
+.pw-stat-label { font-size: 0.9rem; line-height: 1.35; color: var(--grey-text); }
+@media (max-width: 900px) {
+  .pw-stat { flex-direction: column; gap: 6px; padding: 0 16px; }
+}
+@media (max-width: 768px) {
+  .pw-hero-stats { margin-top: 40px; padding-top: 24px; }
+  .pw-stat { padding: 0 10px; text-align: center; align-items: center; }
+  .pw-stat:first-child { padding-left: 0; }
+  .pw-hero-stats .stat-number { font-size: 1.45rem; }
+  .pw-stat-label { font-size: 0.76rem; }
+}
+/* Phone/tablet: hero stacks (re-asserted after the later desktop column override) */
+@media (max-width: 900px) {
+  .pw-hero-grid { grid-template-columns: 1fr; gap: 36px; }
+}
+@media (max-width: 768px) { .pw-hero h1 br { display: none; } }

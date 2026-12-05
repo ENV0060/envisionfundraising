@@ -135,8 +135,8 @@ Proposed fix: add a `netlify.toml` whose build command deletes those files from 
 
 - Door-to-door photo needed (the homepage Door-to-Door card uses a street photo as a placeholder).
 - Partner page redesigned (2026-12-02): waiting on Ollie's feedback.
-- Homepage closing link "Run a team? Partner With Us" (and the homepage dropdown/path labels "For Directors") no longer match the Partner page, which is now for charities. Decide what director recruiting links to.
-- Launch a Campaign (charities.html) not yet redesigned.
+- Done 2026-12-05: director links now go to the contact form (reason=partner); Launch a Campaign merged into Partner With Us.
+- Ask the Director of Strategic Partnerships whether the merged page should stay "Partner With Us" (or e.g. "Partner & Launch").
 
 ## 11. Tampa office (added 2026-12-02)
 **Priority:** Medium

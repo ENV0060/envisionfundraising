@@ -15,7 +15,7 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
 2. **Do not push until Ollie says "push"** (Ollie often batches several changes first). To push, Ollie pastes a GitHub token in chat; push with it inline and never store it:
    `git -c credential.helper= push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" <branch>:main`
    Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
-3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=67**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
+3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=70**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
 4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
 5. **Shareable preview** (Netlify branch deploys are ON): push to branch `redesign-preview` instead of `main` (`... push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" claude/site-updates:refs/heads/redesign-preview`) and it builds at https://redesign-preview--envisionfundraising.netlify.app within ~30s (first few seconds can 404 while it propagates). The live site is untouched. Ollie uses this to gather feedback on the client-facing redesign.
 
@@ -158,8 +158,7 @@ To view on phone: same Wi-Fi network, navigate to `http://<laptop-ip>:8080`.
 
 7. **Audience Path Cards** — "How Can We Help You?" heading with stationary gold radial glow behind it (`.paths-glow` class, `mix-blend-mode: screen`, 1000x250px ellipse). 3 cards with updated labels and brightened backgrounds (`rgba(255,255,255,0.055)`, border `rgba(255,255,255,0.09)`):
    - For Directors → Partner With Us → `partner.html`
-   - For Charities → Launch Your Campaign → `charities.html`
-   - For Individuals → Join a Team Near You → `join.html`
+    - For Individuals → Join a Team Near You → `join.html`
 
 8. **Footer** — 4-column grid (footer-bottom: "© 2026 Envision Fundraising Inc." + "Website by Oliver Beatty") (`1.4fr 2fr 1fr 0.8fr`): brand/tagline (Inspire Change logo image), Pages (`.footer-pages` — centered rows of links with gold dot `.footer-sep` separators: sub-pages show Home · Partner With Us · Launch a Campaign / Join a Team · Contact; homepage shows one row of Partner With Us · Launch a Campaign · Join a Team), Contact (email only), Follow Us (LinkedIn only). Background `transparent` to show body gradient. Gold `border-top` at `rgba(212,168,75,0.15)` for separation. Contact column shows only `info@envisionfundraising.ca` (no phone/address). Homepage footer omits "Home" and "Contact" links. Pages-row links hover with a gentle `scale(1.08)` + gold underline.
 
@@ -212,7 +211,7 @@ Meet the Team page with:
 
 ### partner.html (Redesigned 2026-12-02, client-facing; local only)
 Charity-facing campaign approach page. The old director content (hero "Better Pay, More Support, Less Work.", "The deal is simple." grid, What You Get list, Open Positions card, "Not a Director?" CTA) was removed at Ollie's request; it is in git history before this change (commit 61f7982). Director openings still show on the Join page city views (`directorOpenings`).
-- `<body class="partner-page partner-v2">`. Dark split hero (`.pw-hero`): left "Face-to-face fundraising / for **ongoing giving.**" (two lines, highlight at 700 weight) + one line + gold CTA; right three channel link rows (`.pw-hero-channel`, icon + name + one line + arrow) linking to `#street-fundraising` etc.; faint breathing gold rings (`.pw-hero-arc`) behind.
+- `<body class="partner-page partner-v2">`. Nav is now just Partner With Us · Join a Team on every page. Dark split hero (`.pw-hero`): left "Face-to-face fundraising / for **ongoing giving.**" (two lines, highlight at 700 weight) + one line + gold CTA; right three channel link rows (`.pw-hero-channel`, icon + name + one line + arrow) linking to `#street-fundraising` etc.; faint breathing gold rings (`.pw-hero-arc`) behind; under it a full-width numbers strip (`.pw-hero-stats`).
 - Then one `.light-zone#campaign-approach` straight to the footer (no `.partner-content-wrapper` any more):
   - `.pw-intro` (`.pw-intro-split`): "How we run your campaign." text left (one-sentence summary; full approach text in `<details class="pw-more pw-more--big">`, a pill button "Read our full approach"), right a cluster of 3 overlapping photos (`.pw-ph--a/b/c`) with gentle parallax.
   - `.pw-loop#how-it-works`: heading "Our channels and how they work.", equal-width photo tabs (`.pw-tab-thumb` + name + one line; 3 × 296px grid on desktop), then `.pw-orbit-layout`: the ring graphic (`.pw-cycle`, channel photo in the middle, numbered nodes, orbiting gold dot) with three step cards around it (`.pw-card--plan` above, `--review` lower-left, `--train` lower-right, hairline connectors to the nodes; stacks on phones). Faint gold ripple rings (`.pw-ripples`, fading out downward) sit behind the ring with a slowly turning dotted ring between the inner and outer rings (own gradient `#pw-ripple-dash-g`, ~15% stronger than the solid rings) (Ollie prefers it there; a script-drawn arch through the cards was tried and rejected); hidden on phones. (Corner text notes were tried and removed.) Each card holds one `<p data-channel>` per channel, crossfaded. Below, `.pw-full` shows the selected channel's full write-up (`.pw-full-text`, ids `street-fundraising` / `door-to-door-fundraising` / `retail-fundraising` = deep-link targets; script.js opens the matching tab from the hash): each has a navy side panel (`.pw-full-side`: channel name, then a call-to-action box `.pw-side-cta` (vertically centred in the space under the name) "Planning a street / door-to-door / retail or private-site campaign?" + "Let's talk" button; the "What we track" list was removed 2026-12-05). The panel is masked so the cream text side curves into it (concave), with the gold hairline drawn by `.pw-full-body::before`; on phones the curve is on the panel's bottom edge) and the text with a gold drop cap. (The leafy `.pw-sprig` vines were tried and removed; their CSS is unused.) Every `[data-channel]` element in `.pw-loop` is switched by the tabs.
@@ -220,16 +219,8 @@ Charity-facing campaign approach page. The old director content (hero "Better Pa
   - `.pw-closing`: reuses the homepage `.closing-panel` (smaller here: 960px wide, 360px tall) (Gala photo SLA3349) + `.closing-links` (Join a Team, Meet the Team).
 - Old `.partner-details*`, `.partner-spotlight*`, `.channel-detail*` CSS is now unused (left in place).
 
-### charities.html (Complete — Charity Portal)
-Sleek, simple portal page for charities:
-- `<body class="partner-page charity-page">` — reuses dark navy theme + `.partner-content-wrapper` overlays
-- **Page Hero** (`.hero-mixed`): "You've got the cause. **We've got the voice.**" + subtitle + Launch Your Campaign button
-- **Intro** (reuses `.partner-details-grid`): "Your mission, in person." copy left, "What We Handle" 6-item checklist panel right
-- **How It Works** (`.charity-steps`): 3 cards (01 We Listen / 02 We Train / 03 We Launch) with gold top accent that extends on hover
-- **Stats** (`.charity-stats`): reuses homepage `.stats-grid` counter, 3 items (12+ Years, 500,000+ Donors, 16 Offices)
-- **Final CTA** (`.charity-final-card`): "Let's get your cause in front of people."
-- **Not a Charity?**: `.team-cta-row` → Partner With Us / Join Our Team
-- All CTAs link to `contact.html?reason=charity`, which preselects the "Charity looking to launch a campaign" radio (also supports `?reason=team` / `?reason=partner`)
+### charities.html (merged into partner.html, 2026-12-05)
+Launch a Campaign was merged into Partner With Us. `charities.html` is now a tiny redirect page (meta refresh + `location.replace`, noindex), and `_redirects` (Netlify, repo root) 301s `/charities.html` and `/charities` to `/partner.html`. Its numbers (12+ years, 500,000+ donors, 16 offices) moved into the Partner hero (`.pw-hero-stats`, count-up via the shared `.stat-number` counter). The old charity-page CSS (`.charity-*`) is unused. The page name "Partner With Us" may change after Ollie checks with the Director of Strategic Partnerships.
 
 ### join.html (Complete)
 Interactive city explorer page for team recruitment:
@@ -258,7 +249,7 @@ Application/contact form page with Netlify form integration:
   - **Submit**: Gold CTA button, client-side validation (required fields + email format)
 - **CTA Section**: "Looking for Something Else?" with Partner With Us + Join a Team links
 - Shared footer + nav with visible nav-links
-- Cache busters: see "Start Here → Workflow" (currently `?v=67` on every page)
+- Cache busters: see "Start Here → Workflow" (currently `?v=70` on every page)
 
 ## Navigation — Unified Across All Pages
 
@@ -381,3 +372,6 @@ Goal from client feedback: make the landing page (and Partner / Launch a Campaig
 - **Homepage** (photo-led, Dec 2026): `<body class="home-page">` puts the hero + stats in the navy family (lighter navy centre, own nav colour stops in script.js) instead of charcoal. The hero has a `.hero-halo` (gold oval drawn around the headline after the logo intro, echoing the curved edge; gently breathes), and a cream glow rises from the stats band into the curve. Then light zone: `.intro-split` (text + big rounded photo [Children Believe table] with an overlapping inset [Save the Children booth], `data-parallax`), `.channel-photo-grid` (Street / Door-to-Door / Retail & Private Sites photo cards linking to partner.html anchors; middle card offset; images slide inside frames via `data-parallax-img`), `.standards-panel` (navy rounded panel with corner vignette + curved gold `.standards-arc`s that drift on scroll; 4 short standards with light gold numbers and divider lines that draw in, plus a gold "Start a campaign" button (contact form) in the lower-right corner, `.standards-cta`), `#growth` growth map (smooth, softly filled North America silhouette drawn from a simplified coastline in tools/growth-map.rb, fading out at the edges; hovering a city on the map or in the timeline draws a bold gold route from Ottawa (`.growth-arc-hl`, linked by `data-city`) and enlarges the name; city points placed by real lat/long, gold arcs from Ottawa drawn in founding order, timeline list beside it; regenerate the SVG with `ruby tools/growth-map.rb` and paste it into index.html when cities change), `#talk` closing panel (2026 Gala photo, shown mirrored via `scale: -1 1`, "Let us talk about your campaign" → contact.html?reason=charity, plus two navy Partner / Join link cards with gold arrow circles), then dark footer. The old Locations photo grid and How Can We Help You cards are no longer on the homepage (city photos remain on join.html; the mobile locations carousel code is now unused). Photos come from `Photos/Working Photos/` (Envision own field photos; the Door-to-Door card uses a street photo as a placeholder until a real door-to-door photo arrives). Intro headline is "Ongoing giving, built face to face." (Envision says ongoing, not monthly, giving). Channel cards float at different parallax speeds. Parallax uses the CSS `translate` property (not `transform`) so it stacks with reveal/hover transforms. Motion: `.reveal-photo` unmask, softer `.light-zone .reveal` easing, parallax loop in script.js; all respect prefers-reduced-motion. Never use stock images.
 - **Partner page**: fully redesigned (2026-12-02): see the partner.html section above.
 - Launch a Campaign (charities.html) not yet touched.
+
+## Director links (2026-12-05)
+Partner With Us is now charity-facing, so links aimed at directors ("Launch an Office" on About, Join, Team, and the homepage "Run a team?" card) go to `contact.html?reason=partner`, which preselects "Established Office(s) considering partnership". Charity links ("For Charities") go to `partner.html`.

@@ -1206,4 +1206,28 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('hashchange', openFromHash);
   }
 
+  // ===== Homepage channels: dots for the phone swipe row (hidden on desktop by CSS) =====
+  const chGrid = document.querySelector(".channel-photo-grid");
+  if (chGrid) {
+    const cards = [...chGrid.querySelectorAll(".channel-photo-card")];
+    const dots = document.createElement("div");
+    dots.className = "channel-dots";
+    dots.setAttribute("aria-label", "Channels");
+    cards.forEach((card, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", `Show channel ${i + 1}`);
+      b.addEventListener("click", () => chGrid.scrollTo({ left: card.offsetLeft - cards[0].offsetLeft, behavior: "smooth" }));
+      dots.appendChild(b);
+    });
+    chGrid.after(dots);
+    const setDot = () => {
+      const step = cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : 1;
+      const i = Math.max(0, Math.min(cards.length - 1, Math.round(chGrid.scrollLeft / step)));
+      [...dots.children].forEach((d, j) => d.classList.toggle("is-active", j === i));
+    };
+    chGrid.addEventListener("scroll", () => requestAnimationFrame(setDot), { passive: true });
+    setDot();
+  }
+
 });

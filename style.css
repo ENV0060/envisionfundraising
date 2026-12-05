@@ -6916,3 +6916,71 @@ body.partner-v2 .light-zone { margin-top: 90px; }
   .home-page .stats-section .stat-number { font-size: 1.55rem; margin-bottom: 4px; }
   .home-page .stats-section .stat-label { font-size: 0.78rem; line-height: 1.3; }
 }
+
+/* ===== PHONE ONLY: homepage middle sections condensed (2026-12-05) ===== */
+.channel-dots { display: none; }
+@media (max-width: 768px) {
+  /* 1. Channels: swipeable row, next card peeking in, dots underneath */
+  .channel-photo-grid {
+    display: flex;
+    gap: 14px;
+    max-width: none;
+    margin: 0 -5.56%;
+    padding: 4px 5.56% 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 5.56%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .channel-photo-grid::-webkit-scrollbar { display: none; }
+  .channel-photo-card { flex: 0 0 80%; scroll-snap-align: start; translate: none !important; margin-top: 0 !important; }
+  .channel-photo { aspect-ratio: 4 / 3.3; }
+  .channel-photo-body { padding-top: 18px; }
+  .channel-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+  .channel-dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: rgba(156, 115, 38, 0.3);
+    cursor: pointer;
+    transition: width 0.35s var(--ease-out-soft), background 0.35s ease;
+  }
+  .channel-dots button.is-active { width: 22px; background: var(--gold-ink); }
+
+  /* 2. Every campaign, every shift: 2 x 2 */
+  .standards-panel { padding: 32px 20px 30px; }
+  .standards-grid { grid-template-columns: 1fr 1fr; gap: 0; }
+  .standards-item,
+  .standards-item:nth-child(3),
+  .standards-item:first-child,
+  .standards-item:last-child {
+    display: block;
+    border-top: none;
+    border-left: none;
+    padding: 18px 12px 18px 0;
+  }
+  .standards-item:nth-child(even) { padding: 18px 0 18px 14px; border-left: 1px solid rgba(212, 168, 75, 0.22); }
+  .standards-item:nth-child(n+3) { border-top: 1px solid rgba(212, 168, 75, 0.22); }
+  .standards-num { display: block; font-size: 1.45rem; margin: 0 0 8px; }
+  .standards-item h3 { font-size: 0.98rem; line-height: 1.25; margin-bottom: 6px; }
+  .standards-item p { font-size: 0.84rem; line-height: 1.5; }
+
+  /* 3. Growth: compact two-column year list under the map */
+  .growth-layout { gap: 22px; }
+  .growth-timeline {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 14px;
+    max-width: none;
+    border-left: none;
+  }
+  .growth-timeline li { padding: 7px 0 7px 14px; gap: 8px; flex-wrap: wrap; }
+  .growth-timeline li::before { left: 0; top: 17px; }
+  .growth-timeline li:last-child { grid-column: 1 / -1; }
+  .growth-t-year { font-size: 0.8rem; min-width: 0; }
+  .growth-t-cities { font-size: 0.98rem; }
+  .growth-t-note { display: none; }
+}

@@ -6797,3 +6797,9 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 #talk .closing-panel img { scale: -1 1; }
 /* Dotted ring a touch stronger than the solid ripple rings */
 .pw-ripples svg .pw-ripple-dash { stroke: url(#pw-ripple-dash-g); }
+/* Centre the side-panel call to action in the space under the channel name */
+.pw-full-side h3 + .pw-side-cta { margin: auto 0; position: relative; top: -10px; }
+.pw-full-side h3 { margin-bottom: 24px; }
+@media (max-width: 900px) {
+  .pw-full-side h3 + .pw-side-cta { margin: 0; top: 0; }
+}

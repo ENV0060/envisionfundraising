@@ -6905,3 +6905,5 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 .pw-ph--a { left: 0; top: 4%; width: 64%; }
 .pw-ph--b { right: 0; left: auto; top: 0; width: 38%; }
 .pw-ph--c { left: 33%; top: auto; bottom: 0; width: 44%; }
+/* Keep the outer ripple ring clear of the channel tabs (Plan card got shorter when cards started sizing to their text) */
+@media (min-width: 901px) { .pw-tabs { margin-bottom: 112px; } }

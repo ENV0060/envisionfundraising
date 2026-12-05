@@ -6792,3 +6792,6 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 @media (prefers-reduced-motion: reduce) {
   .btn-gold::after { display: none; }
 }
+
+/* Homepage closing photo shown mirrored (display only; the file is unchanged). Delete to undo. */
+#talk .closing-panel img { scale: -1 1; }

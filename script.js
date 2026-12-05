@@ -1230,4 +1230,20 @@ document.addEventListener('DOMContentLoaded', () => {
     setDot();
   }
 
+  // ===== Partner full write-ups: "Read more" on phones (button hidden on desktop by CSS) =====
+  document.querySelectorAll(".pw-full-body").forEach(body => {
+    if (body.querySelectorAll("p").length < 2) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pw-readmore";
+    btn.textContent = "Read more";
+    btn.setAttribute("aria-expanded", "false");
+    btn.addEventListener("click", () => {
+      const open = body.classList.toggle("is-open");
+      btn.textContent = open ? "Show less" : "Read more";
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    body.appendChild(btn);
+  });
+
 });

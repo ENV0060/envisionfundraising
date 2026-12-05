@@ -6984,3 +6984,78 @@ body.partner-v2 .light-zone { margin-top: 90px; }
   .growth-t-cities { font-size: 0.98rem; }
   .growth-t-note { display: none; }
 }
+
+/* ===== PHONE ONLY: Partner "Our channels" condensed (2026-12-05) ===== */
+.pw-readmore { display: none; }
+@media (max-width: 768px) {
+  /* tabs: three across, photo + name */
+  .pw-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 26px; }
+  .pw-tab { flex-direction: column; justify-content: center; gap: 7px; padding: 10px 4px 12px; border-radius: 16px; text-align: center; }
+  .pw-tab-thumb { width: 46px; height: 46px; }
+  .pw-tab-text strong { font-size: 0.8rem; line-height: 1.2; }
+  .pw-tab-text span { display: none; }
+
+  /* smaller ring */
+  .pw-orbit-layout { gap: 14px; }
+  .pw-orbit-layout .pw-cycle { max-width: 220px; margin: 0 auto 8px; }
+  .pw-node { width: 50px; height: 50px; margin: -25px 0 0 -25px; font-size: 0.8rem; }
+
+  /* the three steps share one card, separated by hairlines */
+  .pw-cards {
+    gap: 0 !important;
+    padding: 2px 18px;
+    border-radius: 18px;
+    background: rgba(255, 253, 248, 0.8);
+    border: 1px solid rgba(184, 137, 58, 0.22);
+    box-shadow: 0 14px 34px rgba(11, 31, 58, 0.07);
+  }
+  .pw-card {
+    grid-template-columns: 36px 1fr;
+    column-gap: 12px;
+    padding: 16px 0;
+    background: none;
+    border: none;
+    border-top: 1px solid rgba(11, 31, 58, 0.08);
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .pw-card:first-child { border-top: none; }
+  .pw-card::before { display: none; }
+  .pw-card.is-hot { translate: none; box-shadow: none; }
+  .pw-card-icon { width: 36px; height: 36px; }
+  .pw-card-icon svg { width: 18px; height: 18px; }
+  .pw-card h4 { font-size: 1.05rem; }
+  .pw-card-num { top: 26px; right: 0; font-size: 0.78rem; }
+  .pw-card-text { margin-top: 8px; }
+  .pw-card-text p { font-size: 0.9rem; line-height: 1.55; }
+
+  /* full write-up: first paragraph, then Read more */
+  .pw-full-body p:not(:first-of-type) { display: none; }
+  .pw-full-body.is-open p { display: block; }
+  .pw-readmore {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(156, 115, 38, 0.45);
+    background: rgba(255, 253, 248, 0.8);
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--gold-ink);
+    cursor: pointer;
+  }
+  .pw-readmore::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-right: 1.6px solid currentColor;
+    border-bottom: 1.6px solid currentColor;
+    transform: translateY(-2px) rotate(45deg);
+  }
+  .pw-full-body.is-open .pw-readmore::after { transform: translateY(2px) rotate(-135deg); }
+}
+/* Partner closing now uses the homepage photo (SLA3347), framed and mirrored the same way */
+.pw-closing .closing-panel img { object-position: center 40%; }

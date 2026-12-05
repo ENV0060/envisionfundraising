@@ -6853,3 +6853,5 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 .photo-frame--inset img { object-position: 55% 50%; }
 /* Partner ring: centre the street group (and the archway behind it) in the circle */
 .pw-cycle-photo img[data-channel="street-fundraising"] { object-position: 60% 55%; }
+/* Partner page closing photo shown mirrored (display only). Delete to undo. */
+.pw-closing .closing-panel img { scale: -1 1; }

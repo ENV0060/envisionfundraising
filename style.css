@@ -6855,3 +6855,35 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 .pw-cycle-photo img[data-channel="street-fundraising"] { object-position: 60% 55%; }
 /* Partner page closing photo shown mirrored (display only). Delete to undo. */
 .pw-closing .closing-panel img { scale: -1 1; }
+
+/* Plan / Train / Review cards: size to the text showing, icon beside the title, soft gold top edge */
+.pw-card-text { display: block; }
+.pw-card-text p { display: none; opacity: 1; transform: none; }
+.pw-card-text p.is-active { display: block; animation: pw-card-text-in 0.5s var(--ease-out-soft) both; }
+@keyframes pw-card-text-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.pw-card {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  column-gap: 14px;
+  align-items: center;
+  padding: 22px 24px 22px;
+  overflow: hidden;
+}
+.pw-card::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(to right, rgba(212, 168, 75, 0.85), rgba(212, 168, 75, 0));
+  transition: right 0.5s var(--ease-out-soft);
+}
+.pw-card.is-hot::before { right: 0; }
+.pw-card-icon { grid-column: 1; grid-row: 1; margin: 0; }
+.pw-card h4 { grid-column: 2; grid-row: 1; margin: 0; }
+.pw-card-num { top: 50%; right: 24px; top: 33px; }
+.pw-card-text { grid-column: 1 / -1; grid-row: 2; margin-top: 14px; }
+.pw-card { overflow: visible; }
+@media (prefers-reduced-motion: reduce) { .pw-card-text p.is-active { animation: none; } }

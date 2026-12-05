@@ -6851,3 +6851,5 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 /* Intro photos: Calgary streets large (portrait photo, framed on the group), STC streets inset */
 .photo-frame--main img { object-position: center 62%; }
 .photo-frame--inset img { object-position: 55% 50%; }
+/* Partner ring: centre the street group (and the archway behind it) in the circle */
+.pw-cycle-photo img[data-channel="street-fundraising"] { object-position: 60% 55%; }

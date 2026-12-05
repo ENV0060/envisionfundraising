@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us — Envision Fundraising Inc.</title>
   <meta name="description" content="Learn about Envision Fundraising — our story, our mission, and why leading charities trust us to power their face-to-face fundraising campaigns across North America.">
-  <link rel="stylesheet" href="style.css?v=96">
+  <link rel="stylesheet" href="style.css?v=98">
 </head>
-<body class="about-page">
+<body class="about-page about-v2">
 
   <!-- ========== NAVIGATION ========== -->
   <nav class="site-nav">
@@ -42,91 +42,111 @@
     </div>
   </div>
 
-  <!-- ========== CONTENT WRAPPER (overlays span hero + content, no seam) ========== -->
-  <div class="about-content-wrapper">
-
-  <!-- ========== PAGE HERO + OUR STORY ========== -->
-  <section class="page-hero about-hero">
-    <div class="container">
-      <img class="about-hero-logo reveal" src="Photos/Envision Logo - Inspire Change.png" alt="Envision Fundraising">
-      <h1 class="reveal hero-mixed">Built on conversations. <br><span class="highlight">Driven by causes.</span></h1>
-      <p class="reveal">Envision was founded on a simple principle: fundraising done right means bringing donors, fundraisers and charities together through equal respect. Through hard work and dedicated teams, we've grown from a startup in Ottawa to an established company with more than 500,000 donors behind us and our sights set on a million. We've battled through everything from bad weather to a pandemic, and now we're crossing borders to bring Envision to a city near you. Every conversation is a chance to inspire change, and <strong>we're just getting started.</strong></p>
+  <!-- ========== HERO + OUR STORY (dark) ========== -->
+  <section class="page-hero about-hero ab-hero">
+    <div class="container ab-hero-grid">
+      <div class="ab-hero-text">
+        <img class="about-hero-logo reveal" src="Photos/Envision Logo - Inspire Change.png" alt="Envision Fundraising">
+        <h1 class="reveal hero-mixed">Built on conversations. <br><span class="highlight">Driven by causes.</span></h1>
+        <p class="reveal">Envision was founded on a simple principle: fundraising done right means bringing donors, fundraisers and charities together through equal respect. Through hard work and dedicated teams, we've grown from a startup in Ottawa to an established company with more than 500,000 donors behind us and our sights set on a million. We've battled through everything from bad weather to a pandemic, and now we're crossing borders to bring Envision to a city near you. Every conversation is a chance to inspire change, and <strong>we're just getting started.</strong></p>
+      </div>
+      <div class="ab-hero-media" aria-hidden="false">
+        <figure class="ab-ph ab-ph--main reveal-photo" data-parallax="0.04"><img src="Photos/Company Team Photos/2026 Gala/SLA3342.jpg" alt="The Envision team together outside the 2026 Gala"></figure>
+        <figure class="ab-ph ab-ph--inset reveal-photo" data-parallax="-0.05"><img src="Photos/Company Team Photos/2026 Gala/SLA3497.jpg" alt="An award presented at the 2026 Envision Gala" loading="lazy"></figure>
+      </div>
     </div>
   </section>
 
+  <!-- ========== LIGHT ZONE ========== -->
+  <div class="light-zone" id="about-content">
+    <div class="light-curve light-curve--top" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="about-edge-top" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#D4A84B" stop-opacity="0"/>
+            <stop offset="20%" stop-color="#D4A84B" stop-opacity="0.6"/>
+            <stop offset="50%" stop-color="#D4A84B" stop-opacity="0.9"/>
+            <stop offset="80%" stop-color="#D4A84B" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#D4A84B" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,70 L0,62 C360,6 1080,6 1440,62 L1440,70 Z" fill="var(--light-bg)"/>
+        <path d="M0,62 C360,6 1080,6 1440,62" stroke="url(#about-edge-top)" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
 
-    <!-- ========== WHAT WE STAND FOR ========== -->
-    <section class="about-values reveal">
+    <!-- What we stand for -->
+    <section class="ab-values">
       <div class="container">
-        <div class="about-values-grid">
-          <div class="about-values-intro">
-            <h2 class="hero-mixed">What we <span class="highlight">stand for.</span></h2>
-            <p>The principles behind every conversation, every campaign, and every hire.</p>
+        <div class="ab-values-head reveal">
+          <span class="light-eyebrow light-eyebrow--center">Our values</span>
+          <h2>What we <span class="highlight">stand for.</span></h2>
+          <p>The principles behind every conversation, every campaign, and every hire.</p>
+        </div>
+        <div class="ab-values-grid reveal-children">
+          <div class="ab-value">
+            <span class="ab-value-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5l10 4v8c0 6.5-4.3 11-10 13-5.7-2-10-6.5-10-13v-8z"/><path d="M11.5 16l3.2 3.2 6-6.4"/></svg></span>
+            <h3>Integrity</h3>
+            <p>We do what we say we'll do. Our charity partners trust us with their brand, and we take that responsibility seriously — no exceptions, no shortcuts.</p>
           </div>
-          <div class="about-values-list">
-            <div class="about-value">
-              <h3>Integrity</h3>
-              <p>We do what we say we'll do. Our charity partners trust us with their brand, and we take that responsibility seriously — no exceptions, no shortcuts.</p>
-            </div>
-            <div class="about-value">
-              <h3>People First</h3>
-              <p>Behind every number is a person — a donor, a fundraiser, a charity worker. We build relationships, not transactions.</p>
-            </div>
-            <div class="about-value">
-              <h3>Excellence</h3>
-              <p>Every interaction reflects on the causes we represent. Excellence is our aim, whether it's in how we train our teams, reach our donors, or report and coordinate with our partners.</p>
-            </div>
-            <div class="about-value">
-              <h3>Always Growing</h3>
-              <p>Whether it's growing our teams or growing with the times, we're always looking for ways to improve. We listen, we adapt, and we keep getting better.</p>
-            </div>
+          <div class="ab-value">
+            <span class="ab-value-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11.5" cy="11" r="4"/><circle cx="22" cy="12.5" r="3.2"/><path d="M4 26c0-4.4 3.4-7.5 7.5-7.5s7.5 3.1 7.5 7.5"/><path d="M19.5 19.2c.8-.4 1.6-.6 2.5-.6 3.4 0 6 2.6 6 6.4"/></svg></span>
+            <h3>People First</h3>
+            <p>Behind every number is a person — a donor, a fundraiser, a charity worker. We build relationships, not transactions.</p>
+          </div>
+          <div class="ab-value">
+            <span class="ab-value-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l3.6 7.4 8.1 1.1-5.9 5.7 1.4 8L16 22.4l-7.2 3.8 1.4-8-5.9-5.7 8.1-1.1z"/></svg></span>
+            <h3>Excellence</h3>
+            <p>Every interaction reflects on the causes we represent. Excellence is our aim, whether it's in how we train our teams, reach our donors, or report and coordinate with our partners.</p>
+          </div>
+          <div class="ab-value">
+            <span class="ab-value-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V14"/><path d="M16 17c0-5 3.5-8.5 9-8.5 0 5.5-3.5 8.5-9 8.5z"/><path d="M16 21c0-4.4-3-7.5-8-7.5 0 4.8 3 7.5 8 7.5z"/></svg></span>
+            <h3>Always Growing</h3>
+            <p>Whether it's growing our teams or growing with the times, we're always looking for ways to improve. We listen, we adapt, and we keep getting better.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========== MEET THE TEAM ========== -->
-    <section class="charity-final reveal">
+    <!-- Meet the team + ways to work together -->
+    <section class="closing-section ab-closing">
       <div class="container">
-        <div class="charity-final-card">
-          <h2 class="hero-mixed">The people behind <span class="highlight">the conversations.</span></h2>
-          <p>Meet the leadership team building Envision, one city at a time.</p>
-          <a href="team.html" class="btn btn-gold">Meet the Team</a>
+        <div class="closing-panel reveal-photo">
+          <img src="Photos/Company Team Photos/2026 Gala/SLA3437.jpg" alt="The Envision team at the 2026 Gala" loading="lazy" data-parallax-img>
+          <div class="closing-content">
+            <span class="light-eyebrow light-eyebrow--gold">Our team</span>
+            <h2>The people behind <span class="highlight">the conversations.</span></h2>
+            <p>Meet the leadership team building Envision, one city at a time.</p>
+            <div class="closing-actions">
+              <a href="team.html" class="btn btn-gold">Meet the Team</a>
+            </div>
+          </div>
+        </div>
+        <h2 class="ab-together reveal">Ready to work <span class="highlight">together?</span></h2>
+        <div class="closing-links ab-links reveal">
+          <a href="contact.html?reason=partner"><span class="closing-link-text"><span>For directors</span>Launch an Office</span><span class="closing-link-arrow" aria-hidden="true">&rarr;</span></a>
+          <a href="partner.html"><span class="closing-link-text"><span>For charities</span>Partner With Us</span><span class="closing-link-arrow" aria-hidden="true">&rarr;</span></a>
+          <a href="join.html"><span class="closing-link-text"><span>For individuals</span>Join a Team</span><span class="closing-link-arrow" aria-hidden="true">&rarr;</span></a>
         </div>
       </div>
     </section>
 
-    <!-- ========== CTA SECTION ========== -->
-    <section class="paths-section">
-      <div class="container">
-        <div class="section-heading section-heading--light reveal">
-          <h2>Ready to Work <span class="highlight">Together</span>?</h2>
-          <p>Whether you lead a team, represent a charity, or want a career with purpose.</p>
-        </div>
-        <div class="team-cta-row team-cta-row--three reveal-children">
-          <a href="contact.html?reason=partner" class="team-cta-block">
-            <span class="team-cta-label">For Directors</span>
-            <h3>Launch an Office</h3>
-            <p>Established teams or those looking to launch something new.</p>
-            <span class="team-cta-arrow">&rarr;</span>
-          </a>
-          <a href="partner.html" class="team-cta-block">
-            <span class="team-cta-label">For Charities</span>
-            <h3>Partner With Us</h3>
-            <p>You want a fundraising partner that treats your cause like their own.</p>
-            <span class="team-cta-arrow">&rarr;</span>
-          </a>
-          <a href="join.html" class="team-cta-block">
-            <span class="team-cta-label">For Individuals</span>
-            <h3>Join a Team</h3>
-            <p>You're ready for a career with purpose, great people, and real growth.</p>
-            <span class="team-cta-arrow">&rarr;</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-  </div><!-- /.about-content-wrapper -->
+    <div class="light-curve light-curve--bottom" aria-hidden="true">
+      <svg viewBox="0 0 1440 70" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="about-edge-bottom" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#D4A84B" stop-opacity="0"/>
+            <stop offset="20%" stop-color="#D4A84B" stop-opacity="0.6"/>
+            <stop offset="50%" stop-color="#D4A84B" stop-opacity="0.9"/>
+            <stop offset="80%" stop-color="#D4A84B" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#D4A84B" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M0,0 L0,8 C360,64 1080,64 1440,8 L1440,0 Z" fill="var(--light-bg)"/>
+        <path d="M0,8 C360,64 1080,64 1440,8" stroke="url(#about-edge-bottom)" stroke-width="1.5" fill="none"/>
+      </svg>
+    </div>
+  </div><!-- /.light-zone -->
 
   <!-- ========== FOOTER ========== -->
   <footer class="site-footer">
@@ -163,6 +183,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=96"></script>
+  <script src="script.js?v=98"></script>
 </body>
 </html>

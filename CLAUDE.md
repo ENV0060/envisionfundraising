@@ -15,7 +15,7 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
 2. **Do not push until Ollie says "push"** (Ollie often batches several changes first). To push, Ollie pastes a GitHub token in chat; push with it inline and never store it:
    `git -c credential.helper= push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" <branch>:main`
    Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
-3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=96**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
+3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=98**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
 4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
 5. **Shareable preview** (Netlify branch deploys are ON): push to branch `redesign-preview` instead of `main` (`... push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" claude/site-updates:refs/heads/redesign-preview`) and it builds at https://redesign-preview--envisionfundraising.netlify.app within ~30s (first few seconds can 404 while it propagates). The live site is untouched. Ollie uses this to gather feedback on the client-facing redesign.
 
@@ -178,14 +178,13 @@ The homepage uses several layered techniques to create a sense of scroll progres
 
 ## Sub-Pages
 
-### about.html (Complete — redesigned 2026-10-01)
-About Us page, rebuilt to match the newer pages (no emoji icons, no testimonials):
-- `<body class="about-page">` — navy gradient. The hero sits INSIDE `.about-content-wrapper` so the overlays span hero + content with no seam (the old `::before` navy veil was removed)
-- **Hero + Our Story merged** (`.page-hero.about-hero`): large Envision logo (`.about-hero-logo`, 84px / 60px mobile, `filter: invert(1)`), `.hero-mixed` h1 "Built on conversations. **Driven by causes.**", and the Our Story paragraph as the hero text (500,000+ donors, sights set on a million)
-- **What We Stand For** (`.about-values`): two-column editorial layout — sticky intro left, four values right (Integrity, People First, Excellence, Always Growing) as `.about-value` rows with gold dot markers and hairline dividers
-- **Meet the Team card**: reuses `.charity-final-card` — "The people behind the conversations." → `team.html`
-- **Ready to Work Together?**: `.team-cta-row.team-cta-row--three` (3-column variant) → Partner With Us / Launch a Campaign / Join a Team; stacks in order on mobile
-- Old `.about-card`, `.values-grid`, `.testimonial-*` CSS is now unused (left in place)
+### about.html (redesigned 2026-12-05 to match the client-facing pages)
+- `<body class="about-page about-v2">`; no `.about-content-wrapper` any more.
+- Dark hero (`.ab-hero`, `.ab-hero-grid`): left logo + "Built on conversations. **Driven by causes.**" + the Our Story paragraph; right two overlapping Gala photos (`.ab-ph--main` SLA3342 outdoor group, `.ab-ph--inset` SLA3497 award), gentle parallax.
+- `.light-zone#about-content` with the curved gold edges:
+  - `.ab-values`: "What we **stand for.**" + four value cards 2 × 2 (`.ab-value`, navy icon circle, gold top edge that extends on hover): Integrity, People First, Excellence, Always Growing (2 × 2 on phones too, smaller text).
+  - `.ab-closing`: photo panel (reuses `.closing-panel`, Gala SLA3437) "The people behind **the conversations.**" → Meet the Team; then "Ready to work **together?**" and three navy link cards (`.ab-links`, 3 across, stacked on phones): Launch an Office → contact.html?reason=partner, Partner With Us, Join a Team.
+- Old `.about-values*`, `.about-value`, `.charity-final*` usage on this page is gone (CSS left in place).
 
 ### team.html (Complete)
 Meet the Team page with:
@@ -249,7 +248,7 @@ Application/contact form page with Netlify form integration:
   - **Submit**: Gold CTA button, client-side validation (required fields + email format)
 - **CTA Section**: "Looking for Something Else?" with Partner With Us + Join a Team links
 - Shared footer + nav with visible nav-links
-- Cache busters: see "Start Here → Workflow" (currently `?v=96` on every page)
+- Cache busters: see "Start Here → Workflow" (currently `?v=98` on every page)
 
 ## Navigation — Unified Across All Pages
 

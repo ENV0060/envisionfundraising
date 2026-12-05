@@ -6899,8 +6899,9 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 /* Partner intro bottom photo: STC peace photo (landscape group), so the frame is landscape too */
 .pw-ph--c { aspect-ratio: 4 / 3; width: 46%; left: 24%; }
 .pw-ph--c img { object-position: 40% 40%; }
-/* Partner intro photo cluster: tidier stagger, only one light overlap (c under a) */
-.pw-intro-photos { aspect-ratio: 1 / 0.84; }
-.pw-ph--a { left: 0; top: 0; width: 60%; }
-.pw-ph--b { right: 0; left: auto; top: 8%; width: 36%; }
-.pw-ph--c { left: 15%; top: 52%; bottom: auto; width: 46%; }
+
+/* Partner intro photo cluster: overlapping, with the landscape bottom photo bridging the two above */
+.pw-intro-photos { aspect-ratio: 1 / 0.77; }
+.pw-ph--a { left: 0; top: 4%; width: 64%; }
+.pw-ph--b { right: 0; left: auto; top: 0; width: 38%; }
+.pw-ph--c { left: 33%; top: auto; bottom: 0; width: 44%; }

@@ -6848,3 +6848,6 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 /* Intro photos swapped (trial): STC streets large, Children Believe inset */
 .photo-frame--main img { object-position: center 50%; }
 .photo-frame--inset img { object-position: center 35%; }
+/* Intro photos: Calgary streets large (portrait photo, framed on the group), STC streets inset */
+.photo-frame--main img { object-position: center 62%; }
+.photo-frame--inset img { object-position: 55% 50%; }

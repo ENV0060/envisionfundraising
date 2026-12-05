@@ -4837,8 +4837,8 @@ body.join-city-active .site-nav .menu-toggle {
   object-fit: cover;
   will-change: transform;
 }
-.channel-photo-card:nth-child(1) .channel-photo img { object-position: 60% 60%; }
-.channel-photo-card:nth-child(2) .channel-photo img { object-position: center 45%; }
+.channel-photo-card[href$="#street-fundraising"] .channel-photo img { object-position: 60% 60%; }
+.channel-photo-card[href$="#door-to-door-fundraising"] .channel-photo img { object-position: center 45%; }
 .channel-photo-card:hover .channel-photo,
 .channel-photo-card:focus-visible .channel-photo {
   transform: translateY(-6px);
@@ -6844,7 +6844,7 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 @media (max-width: 768px) { .pw-hero h1 br { display: none; } }
 /* Homepage photo framing (2026-12-05) */
 .photo-frame--inset img { object-position: 55% 50%; }
-.channel-photo-card:nth-child(1) .channel-photo img { height: 104%; object-position: 70% 60%; }
+.channel-photo-card[href$="#street-fundraising"] .channel-photo img { height: 104%; object-position: 70% 60%; }
 /* Intro photos swapped (trial): STC streets large, Children Believe inset */
 .photo-frame--main img { object-position: center 50%; }
 .photo-frame--inset img { object-position: center 35%; }
@@ -7059,3 +7059,50 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 }
 /* Partner closing now uses the homepage photo (SLA3347), framed and mirrored the same way */
 .pw-closing .closing-panel img { object-position: center 40%; }
+
+/* ===== PHONE ONLY: Partner round 2 (2026-12-05) ===== */
+@media (max-width: 768px) {
+  /* Hero: tighter, channel rows become three small tiles */
+  .pw-hero { padding: 96px 0 34px; }
+  .pw-hero-grid { gap: 26px; }
+  .pw-hero p { font-size: 0.98rem; }
+  .pw-hero-actions { margin-top: 22px; }
+  .pw-hero-channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .pw-hero-channel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 6px 12px;
+    text-align: center;
+  }
+  .pw-hero-channel:hover { transform: none; }
+  .pw-hero-icon { width: 40px; height: 40px; }
+  .pw-hero-icon svg { width: 20px; height: 20px; }
+  .pw-hero-channel-text strong { font-size: 0.8rem; line-height: 1.2; margin: 0; }
+  .pw-hero-channel-text span,
+  .pw-hero-arrow { display: none; }
+  .pw-hero-stats { margin-top: 30px; padding-top: 20px; }
+
+  /* Ring becomes a simple photo banner; the steps read as a numbered timeline */
+  .pw-orbit-layout .pw-cycle { max-width: none; width: 100%; aspect-ratio: 16 / 9; margin: 0 0 4px; }
+  .pw-cycle-ring, .pw-node, .pw-ripples { display: none; }
+  .pw-cycle-photo { left: 0; top: 0; width: 100%; height: 100%; border-radius: 18px; box-shadow: 0 16px 36px rgba(11, 31, 58, 0.16); }
+  .pw-card { position: relative; }
+  .pw-card:not(:last-child)::after {
+    display: block;
+    content: '';
+    position: absolute;
+    left: 17.5px;
+    right: auto;
+    top: 52px;
+    bottom: -16px;
+    width: 1px;
+    height: auto;
+    background: linear-gradient(to bottom, rgba(184, 137, 58, 0.7), rgba(184, 137, 58, 0.25));
+  }
+  .pw-card-icon { position: relative; z-index: 1; }
+}
+@media (max-width: 768px) {
+  .pw-card-text { grid-column: 2; margin-top: 6px; }
+}

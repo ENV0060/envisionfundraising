@@ -1242,6 +1242,12 @@ document.addEventListener('DOMContentLoaded', () => {
       const open = body.classList.toggle("is-open");
       btn.textContent = open ? "Show less" : "Read more";
       btn.setAttribute("aria-expanded", String(open));
+      // After collapsing, scroll so "Read more" sits just under the nav, with the promise section below it
+      if (!open) {
+        const nav = document.querySelector(".site-nav");
+        const navH = nav ? nav.offsetHeight : 0;
+        window.scrollTo({ top: btn.getBoundingClientRect().top + window.scrollY - navH - 20, behavior: "smooth" });
+      }
     });
     body.appendChild(btn);
   });

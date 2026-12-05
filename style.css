@@ -6891,3 +6891,4 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 .intro-split .photo-frame--main.visible img,
 .intro-split .reveal-photo.visible img { transform: none; }
 .photo-frame img { image-rendering: -webkit-optimize-contrast; }
+.pw-ph--b img { object-position: 39% center; }

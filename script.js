@@ -1239,15 +1239,25 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.textContent = "Read more";
     btn.setAttribute("aria-expanded", "false");
     btn.addEventListener("click", () => {
+      const before = btn.getBoundingClientRect().top; // where the button sits on screen right now
       const open = body.classList.toggle("is-open");
       btn.textContent = open ? "Show less" : "Read more";
       btn.setAttribute("aria-expanded", String(open));
-      // After collapsing, scroll so "Read more" sits just under the nav, with the promise section below it
-      if (!open) {
-        const nav = document.querySelector(".site-nav");
-        const navH = nav ? nav.offsetHeight : 0;
-        window.scrollTo({ top: btn.getBoundingClientRect().top + window.scrollY - navH - 20, behavior: "smooth" });
-      }
+      if (open) return;
+      // Collapsing: first hold the button exactly where it was (no jump as the text above disappears),
+      // then glide the page so "Read more" sits just under the nav with the promise section below it.
+      window.scrollTo({ top: window.scrollY + (btn.getBoundingClientRect().top - before), behavior: "instant" });
+      const nav = document.querySelector(".site-nav");
+      const target = window.scrollY + btn.getBoundingClientRect().top - (nav ? nav.offsetHeight : 0) - 20;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { window.scrollTo({ top: target, behavior: "instant" }); return; }
+      const start = window.scrollY, dist = target - start, dur = 650, t0 = performance.now();
+      const ease = t => 1 - Math.pow(1 - t, 3);
+      const step = now => {
+        const t = Math.min((now - t0) / dur, 1);
+        window.scrollTo({ top: start + dist * ease(t), behavior: "instant" });
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
     });
     body.appendChild(btn);
   });

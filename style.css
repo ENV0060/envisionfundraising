@@ -6896,3 +6896,6 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 .pw-ph--a img { scale: -1 1; }
 /* Partner intro top-left photo: zoomed 115% and slid ~12% left inside its frame to re-centre after mirroring */
 .pw-ph--a img { width: 115%; height: 115%; max-width: none; translate: -11% -6.5%; }
+/* Partner intro bottom photo: STC peace photo (landscape group), so the frame is landscape too */
+.pw-ph--c { aspect-ratio: 4 / 3; width: 46%; left: 24%; }
+.pw-ph--c img { object-position: 40% 40%; }

@@ -7106,3 +7106,15 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 @media (max-width: 768px) {
   .pw-card-text { grid-column: 2; margin-top: 6px; }
 }
+
+/* Join landing heading: same mixed-weight treatment as the Partner and homepage headings */
+.join-page .page-hero-default h1 {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.4vw, 3.3rem);
+  letter-spacing: 0;
+  line-height: 1.12;
+  color: var(--white);
+}
+.join-page .page-hero-default h1 .highlight { font-weight: 700; color: var(--gold); }
+.join-page .page-hero-default > p { color: var(--grey-text); }

@@ -15,7 +15,7 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
 2. **Do not push until Ollie says "push"** (Ollie often batches several changes first). To push, Ollie pastes a GitHub token in chat; push with it inline and never store it:
    `git -c credential.helper= push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" <branch>:main`
    Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
-3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=95**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
+3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=96**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
 4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
 5. **Shareable preview** (Netlify branch deploys are ON): push to branch `redesign-preview` instead of `main` (`... push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" claude/site-updates:refs/heads/redesign-preview`) and it builds at https://redesign-preview--envisionfundraising.netlify.app within ~30s (first few seconds can 404 while it propagates). The live site is untouched. Ollie uses this to gather feedback on the client-facing redesign.
 
@@ -225,7 +225,7 @@ Launch a Campaign was merged into Partner With Us. `charities.html` is now a tin
 ### join.html (Complete)
 Interactive city explorer page for team recruitment:
 - `<body class="join-page">` — custom dark navy gradient (transitions to dark faster than other pages)
-- **Page Hero**: Dual-state hero — landing shows "Join a Team Near You" (Inter 600 weight, off-white) + 5 static team photos from `Photos/Company Team Photos/Join a Team Landing Photos/`. When city selected, hero transforms to city skyline photo with Ken Burns zoom, city name + tagline overlay.
+- **Page Hero**: Dual-state hero — landing shows "Join a team **near you.**" (Outfit 400 with a 700 gold highlight, like the Partner hero; subtitle "Eleven cities across Canada and the United States. Pick yours to meet the team.") + 5 static team photos from `Photos/Company Team Photos/Join a Team Landing Photos/`. When city selected, hero transforms to city skyline photo with Ken Burns zoom, city name + tagline overlay.
 - **`.join-content-wrapper`**: Same radial gradient overlay pattern as partner/team/about pages. `::before` navy veil for seamless hero blend.
 - **City Selection Grid** (`.join-explorer`): 11 city cards in 4-column grid (`max-width: 1200px`). Each card: skyline photo, gradient scrim, city name + metadata (region, est. year). Bouncy hover (scale + translateY + gold border glow). Cities: Ottawa (2014, founding), Toronto / GTA (2016, includes the Mississauga office), Vancouver (2017), Calgary (2018), Edmonton (2020), Halifax (2023), Windsor (2024), Denver (2026), Houston (2026), Montreal (2026), Tampa (2026, photo `Location Photos/Tampa, FL.jpg`, only 612px wide). City copy lives in `cityData` / `cityOrder` in script.js. A city can set `bannerPos` (e.g. Windsor `center 35%`) to move the city-page banner crop.
 - **City Detail View** (`.join-detail`): Two-column layout — left sidebar (220px sticky, scrolls) with the other 9 city thumbnail cards + "Join a Team Near You" label; right main panel with team info card, 6-photo collage (3x2 grid), Apply Now + View All Cities CTAs.
@@ -249,7 +249,7 @@ Application/contact form page with Netlify form integration:
   - **Submit**: Gold CTA button, client-side validation (required fields + email format)
 - **CTA Section**: "Looking for Something Else?" with Partner With Us + Join a Team links
 - Shared footer + nav with visible nav-links
-- Cache busters: see "Start Here → Workflow" (currently `?v=95` on every page)
+- Cache busters: see "Start Here → Workflow" (currently `?v=96` on every page)
 
 ## Navigation — Unified Across All Pages
 

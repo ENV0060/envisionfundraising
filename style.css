@@ -6845,3 +6845,6 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 /* Homepage photo framing (2026-12-05) */
 .photo-frame--inset img { object-position: 55% 50%; }
 .channel-photo-card:nth-child(1) .channel-photo img { height: 104%; object-position: 70% 60%; }
+/* Intro photos swapped (trial): STC streets large, Children Believe inset */
+.photo-frame--main img { object-position: center 50%; }
+.photo-frame--inset img { object-position: center 35%; }

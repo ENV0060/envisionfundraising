@@ -6842,3 +6842,6 @@ body.partner-v2 .light-zone { margin-top: 90px; }
   .pw-hero-grid { grid-template-columns: 1fr; gap: 36px; }
 }
 @media (max-width: 768px) { .pw-hero h1 br { display: none; } }
+/* Homepage photo framing (2026-12-05) */
+.photo-frame--inset img { object-position: 55% 50%; }
+.channel-photo-card:nth-child(1) .channel-photo img { height: 104%; object-position: 70% 60%; }

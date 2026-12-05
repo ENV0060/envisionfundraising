@@ -146,4 +146,4 @@ Proposed fix: add a `netlify.toml` whose build command deletes those files from 
 - Office count: the homepage says "16 Offices" and "From one office to sixteen." Confirm whether Tampa makes it 17.
 
 ## 12. Featured Photos folder (2026-12-05)
-- `Photos/Company Team Photos/Featured Photos/STC - Streets.JPG` (1280×960) is waiting to be placed. Ollie will say where.
+- Done: `STC - Streets.JPG` is now the small inset photo next to "Ongoing giving, built face to face." (`Photos/Working Photos/featured-stc-streets.jpg`).

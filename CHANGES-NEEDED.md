@@ -147,3 +147,6 @@ Proposed fix: add a `netlify.toml` whose build command deletes those files from 
 
 ## 12. Featured Photos folder (2026-12-05)
 - Done: `STC - Streets.JPG` is now the small inset photo next to "Ongoing giving, built face to face." (`Photos/Working Photos/featured-stc-streets.jpg`).
+
+## 13. Sharper homepage intro photo
+- `featured-calgary-streets.jpg` is only 901px wide but shows ~577px wide (about 1,150 pixels on Retina screens), so it looks slightly soft. Ask Ollie for the original from the phone (AirDrop or iCloud, "Actual Size") rather than a copy sent through a messaging app.

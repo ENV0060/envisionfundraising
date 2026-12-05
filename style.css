@@ -6887,3 +6887,7 @@ body.partner-v2 .light-zone { margin-top: 90px; }
 .pw-card-text { grid-column: 1 / -1; grid-row: 2; margin-top: 14px; }
 .pw-card { overflow: visible; }
 @media (prefers-reduced-motion: reduce) { .pw-card-text p.is-active { animation: none; } }
+/* Large intro photo: settle at true size (no 2% zoom) and render as crisply as the browser allows */
+.intro-split .photo-frame--main.visible img,
+.intro-split .reveal-photo.visible img { transform: none; }
+.photo-frame img { image-rendering: -webkit-optimize-contrast; }

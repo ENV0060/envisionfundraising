@@ -7423,3 +7423,6 @@ body.about-v2 .page-hero.about-hero p strong { color: var(--gold); font-weight: 
   letter-spacing: 0 !important;
 }
 .join-city-spotlight h3 .highlight { font-weight: 400 !important; font-style: italic; }
+/* Meet the Team: bring "Curious about careers?" closer to the last card */
+body.team-page .team-section { padding-bottom: 30px; }
+body.team-page .team-paths-wrapper .paths-section { padding-top: 0; }

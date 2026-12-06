@@ -660,7 +660,7 @@ document.addEventListener('DOMContentLoaded', () => {
         photo: 'Location Photos/Houston, TX.jpg',
         tagline: 'Everything\'s bigger — including the opportunity.',
         heading: 'The Houston Crew',
-        description: 'Houston is huge, diverse and full of people who care: perfect territory for face-to-face fundraising. The team here is established and growing quickly, so there\'s real room to step up and lead as it expands.',
+        description: 'Houston is huge, diverse and full of people who care: perfect territory for face-to-face fundraising. The team here is established and growing quickly. If you want to grow with a team that\'s already moving, this is it.',
         established: '2026'
       },
       dallas: {
@@ -668,7 +668,7 @@ document.addEventListener('DOMContentLoaded', () => {
         photo: 'Location Photos/Dallas, TX.jpg',
         tagline: 'Big city, bigger plans.',
         heading: 'The Dallas Crew',
-        description: 'Dallas is big, ambitious and full of people ready to back a good cause: perfect territory for face-to-face fundraising. Run alongside our Houston team, it\'s established and growing quickly, with real room to step up and lead as it expands.',
+        description: 'Dallas is big, ambitious and full of people ready to back a good cause: perfect territory for face-to-face fundraising. The team here is established and growing fast. Join now and grow right along with it.',
         established: '2026'
       },
       montreal: {
@@ -684,7 +684,7 @@ document.addEventListener('DOMContentLoaded', () => {
         photo: 'Location Photos/Tampa, FL.jpg',
         tagline: 'Sun, salt air and a brand-new team.',
         heading: 'The Tampa Team',
-        description: 'Our first U.S. coastal office. Tampa brings Gulf Coast sunshine, waterfront neighbourhoods and a brand-new team, so the ground floor is wide open. Get in early and help build it from day one.',
+        description: 'Our first U.S. coastal office. Tampa brings beach-town energy, waterfront neighbourhoods and a brand-new team, so the ground floor is wide open. Get in early and help build it from day one.',
         established: '2026'
       }
     };

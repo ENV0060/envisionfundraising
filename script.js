@@ -660,7 +660,15 @@ document.addEventListener('DOMContentLoaded', () => {
         photo: 'Location Photos/Houston, TX.jpg',
         tagline: 'Everything\'s bigger — including the opportunity.',
         heading: 'The Houston Crew',
-        description: 'Our Texas launch. Houston is huge, diverse, and full of people who care — perfect territory for face-to-face fundraising. The team is brand new, so the leadership spots are wide open. Bring the energy and grow with it.',
+        description: 'Houston is huge, diverse and full of people who care: perfect territory for face-to-face fundraising. The team here is established and growing quickly, so there\'s real room to step up and lead as it expands.',
+        established: '2026'
+      },
+      dallas: {
+        name: 'Dallas',
+        photo: 'Location Photos/Dallas, TX.jpg',
+        tagline: 'Big city, bigger plans.',
+        heading: 'The Dallas Crew',
+        description: 'Dallas is big, ambitious and full of people ready to back a good cause: perfect territory for face-to-face fundraising. Run alongside our Houston team, it\'s established and growing quickly, with real room to step up and lead as it expands.',
         established: '2026'
       },
       montreal: {
@@ -673,10 +681,10 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       tampa: {
         name: 'Tampa',
-        photo: 'Location Photos/Tampa, FL.jpg', // photo still to come; .no-photo fallback shows until then
-        tagline: 'Sunshine State, brand-new team.',
+        photo: 'Location Photos/Tampa, FL.jpg',
+        tagline: 'Sun, salt air and a brand-new team.',
         heading: 'The Tampa Team',
-        description: 'Our first office in Florida. Tampa is a brand-new team on the Gulf Coast, so the ground floor is wide open. Get in early and help build it from day one.',
+        description: 'Our first U.S. coastal office. Tampa brings Gulf Coast sunshine, waterfront neighbourhoods and a brand-new team, so the ground floor is wide open. Get in early and help build it from day one.',
         established: '2026'
       }
     };
@@ -691,7 +699,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     };
 
-    const cityOrder = ['ottawa', 'toronto', 'vancouver', 'calgary', 'edmonton', 'halifax', 'windsor', 'denver', 'houston', 'montreal', 'tampa'];
+    const cityOrder = ['ottawa', 'toronto', 'vancouver', 'calgary', 'edmonton', 'halifax', 'windsor', 'denver', 'houston', 'dallas', 'montreal', 'tampa'];
 
     let selectedCity = null;
 

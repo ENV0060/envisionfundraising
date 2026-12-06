@@ -153,3 +153,7 @@ Proposed fix: add a `netlify.toml` whose build command deletes those files from 
 
 ## 14. Heading font
 - Done 2026-12-05: DM Serif Display chosen and applied to all h1/h2; the temporary picker and trial CSS were removed.
+
+## 15. Dallas office (added 2026-12-05)
+- Added everywhere (map, timeline, ticker, Join page, apply form). Year set to 2026 as an assumption: confirm with Ollie.
+- Office count ("16 offices", "From one office to sixteen.") still not updated for Tampa or Dallas: confirm the real number.

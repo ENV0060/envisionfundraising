@@ -63,6 +63,7 @@ cities = [
   ['windsor',   'Windsor',       2024, 42.31, -83.04, 'start',  12,  20],
   ['denver',    'Denver',        2026, 39.74,-104.99, 'start',  14,   5],
   ['houston',   'Houston',       2026, 29.76, -95.37, 'start',  14,   5],
+  ['dallas',    'Dallas',        2026, 32.78, -96.80, 'start',  14,   5],
   ['montreal',  'Montreal',      2026, 45.50, -73.57, 'start',  10, -14],
   ['tampa',     'Tampa',         2026, 27.95, -82.46, 'start',  14,   5],
 ]

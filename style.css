@@ -532,8 +532,8 @@ body.dropdown-open .menu-toggle {
   /* Hold for shimmer */
   56%  { top: 50%; opacity: 1;    transform: translate(-50%, -50%) scale(1);   clip-path: polygon(0 0, 100% 0, 100% 100%, 60% 100%, 60% 100%, 0 100%); }
   /* Drift down and fade to watermark */
-  71%  { top: calc(100% - 65px); opacity: 0.06; transform: translate(-50%, -100%) scale(1); clip-path: polygon(0 0, 100% 0, 100% 100%, 60% 100%, 60% 100%, 0 100%); }
-  100% { top: calc(100% - 65px); opacity: 0.06; transform: translate(-50%, -100%) scale(1); clip-path: polygon(0 0, 100% 0, 100% 100%, 60% 100%, 60% 100%, 0 100%); }
+  71%  { top: calc(100% - 65px); opacity: 0.06; transform: translate(-50%, -100%) scale(0.8); clip-path: polygon(0 0, 100% 0, 100% 100%, 60% 100%, 60% 100%, 0 100%); }
+  100% { top: calc(100% - 65px); opacity: 0.06; transform: translate(-50%, -100%) scale(0.8); clip-path: polygon(0 0, 100% 0, 100% 100%, 60% 100%, 60% 100%, 0 100%); }
 }
 
 @keyframes logo-shimmer {

@@ -15,7 +15,7 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
 2. **Do not push until Ollie says "push"** (Ollie often batches several changes first). To push, Ollie pastes a GitHub token in chat; push with it inline and never store it:
    `git -c credential.helper= push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" <branch>:main`
    Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
-3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=114**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
+3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=115**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
 4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
 5. **Shareable preview** (Netlify branch deploys are ON): push to branch `redesign-preview` instead of `main` (`... push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" claude/site-updates:refs/heads/redesign-preview`) and it builds at https://redesign-preview--envisionfundraising.netlify.app within ~30s (first few seconds can 404 while it propagates). The live site is untouched. Ollie uses this to gather feedback on the client-facing redesign.
 
@@ -139,7 +139,7 @@ To view on phone: same Wi-Fi network, navigate to `http://<laptop-ip>:8080`.
    - **Phase 1 (0–15%)**: Logo fades in centered, scaled from 0.7→1.0, polygon hides "Inspire Change."
    - **Phase 2 (22–30%)**: Polygon animates to reveal "Inspire Change." tagline
    - **Phase 3**: Gold shimmer sweeps across full logo (`logo-shimmer` 1.75s at 1.63s delay, overlay blend mode)
-   - **Phase 4 (56–71%)**: Logo drifts down from center to watermark position above ticker (`top: 50%` → `calc(100% - 65px)`), fades to 6% opacity
+   - **Phase 4 (56–71%)**: Logo drifts down from center to watermark position above ticker (`top: 50%` → `calc(100% - 65px)`), shrinks to 80% (so it sits inside the gold halo) and fades to 6% opacity
    - **Phase 5 (after animation ends)**: JS creates a separate `.inspire-boost` element (cloned logo image with `clip-path: polygon(58% 78%, 100% 78%, 100% 100%, 58% 100%)`) that isolates just the "Inspire Change." text at 0.30 opacity — brighter than the 0.06 watermark but dimmer than normal text. Must be a separate DOM element outside `.hero-logo` because parent opacity (0.06) caps all children.
    - **Hero text** fades in staggered at 4.0s, 4.3s, 4.6s (`hero-text-in` keyframe with scale+translateY)
    - Full animation: 6s `logo-intro` keyframe
@@ -249,7 +249,7 @@ Application/contact form page with Netlify form integration:
   - **Submit**: Gold CTA button, client-side validation (required fields + email format)
 - **CTA Section**: "Looking for Something Else?" with Partner With Us + Join a Team links
 - Shared footer + nav with visible nav-links
-- Cache busters: see "Start Here → Workflow" (currently `?v=114` on every page)
+- Cache busters: see "Start Here → Workflow" (currently `?v=115` on every page)
 
 ## Navigation — Unified Across All Pages
 

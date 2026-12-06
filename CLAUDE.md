@@ -15,7 +15,7 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
 2. **Do not push until Ollie says "push"** (Ollie often batches several changes first). To push, Ollie pastes a GitHub token in chat; push with it inline and never store it:
    `git -c credential.helper= push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" <branch>:main`
    Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
-3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=113**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
+3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=114**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
 4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
 5. **Shareable preview** (Netlify branch deploys are ON): push to branch `redesign-preview` instead of `main` (`... push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" claude/site-updates:refs/heads/redesign-preview`) and it builds at https://redesign-preview--envisionfundraising.netlify.app within ~30s (first few seconds can 404 while it propagates). The live site is untouched. Ollie uses this to gather feedback on the client-facing redesign.
 
@@ -249,7 +249,7 @@ Application/contact form page with Netlify form integration:
   - **Submit**: Gold CTA button, client-side validation (required fields + email format)
 - **CTA Section**: "Looking for Something Else?" with Partner With Us + Join a Team links
 - Shared footer + nav with visible nav-links
-- Cache busters: see "Start Here → Workflow" (currently `?v=113` on every page)
+- Cache busters: see "Start Here → Workflow" (currently `?v=114` on every page)
 
 ## Navigation — Unified Across All Pages
 
@@ -318,7 +318,7 @@ The locations grid converts to a 3D horizontal auto-scrolling carousel on mobile
 - Footer Pages-row link hover: `scale(1.08)` with centred transform-origin + gold underline
 - Location cards as `<a>` elements linking to `join.html`
 - **Wrapper div pattern** (`.team-paths-wrapper`, `.partner-content-wrapper`): When radial gradient overlays must span multiple sections seamlessly, wrap them in a single parent div with overlays on the parent and all sections set to `background: transparent`. Prevents visible seams at section boundaries (CSS backgrounds are confined to their element's bounding box).
-- **Editorial CTA pattern** (`.team-cta-row` / `.team-cta-block`): Two-column grid of link blocks with gold top border that animates to full width on hover via `::before` pseudo-element. Reused on both team.html and partner.html.
+- **Editorial CTA pattern** (`.team-cta-row` / `.team-cta-block`): Two-column grid of link blocks with gold top border that animates to full width on hover via `::before` pseudo-element (desktop). On phones each block gets a gold left edge, a faint warm glow fading to the right, and a round gold arrow button on the right (still open, not a boxed card). Used on join, team and contact.
 - **`.inspire-boost`**: Separate DOM element for selectively boosting opacity of part of a watermark logo. Uses `clip-path: polygon()` to isolate specific text. Must be outside the parent element whose opacity is capped by animation. Position set by JS via `getComputedStyle()` (no static CSS positioning).
 - **Wrapper div pattern** also used on about.html (`.about-content-wrapper`) — all three sub-page content areas share the same radial gradient overlay approach.
 - **Buttons (trial 2026-12-05)**: `.btn-gold` is a burnished gold gradient pill (#E2C077 → #D3A757 → #BB8C3C, halfway between the first trial and a darker one) (inset highlight, warm shadow, light sheen sweep on hover) and `.btn-outline` is a pill too. The flat `#D4A84B` square buttons are the old look; the trial lives in one labelled block at the end of style.css ("GOLD BUTTON v2"), so deleting that block reverts it.

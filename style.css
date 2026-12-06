@@ -7524,3 +7524,37 @@ body.team-page .page-hero { padding: 120px 0 60px; }
   .team-faces--panel .team-face { width: 44px; height: 44px; margin-left: -10px; }
   .team-faces--panel { padding-left: 10px; }
 }
+
+/* ===== PHONE ONLY: editorial CTA blocks (Join, Meet the Team, Apply) easier to tell apart ===== */
+@media (max-width: 768px) {
+  .team-cta-row { gap: 14px; }
+  .team-cta-block {
+    padding: 24px 64px 26px 18px;
+    border-top: none;
+    border-left: 2px solid rgba(212, 168, 75, 0.75);
+    background:
+      radial-gradient(ellipse 90% 120% at 0% 0%, rgba(212, 168, 75, 0.1), transparent 70%),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035), transparent 85%);
+    border-radius: 0 14px 14px 0;
+  }
+  .team-cta-block::before { display: none; }
+  .team-cta-label { opacity: 1; margin-bottom: 10px; }
+  .team-cta-block h3 { font-size: 1.45rem; margin-bottom: 8px; }
+  .team-cta-block p { color: rgba(245, 240, 235, 0.72); font-size: 0.9rem; line-height: 1.6; }
+  .team-cta-arrow {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    margin: -18px 0 0;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(212, 168, 75, 0.6);
+    font-size: 1rem;
+    line-height: 1;
+    opacity: 1;
+    transform: none;
+  }
+}

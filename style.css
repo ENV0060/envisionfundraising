@@ -7426,3 +7426,58 @@ body.about-v2 .page-hero.about-hero p strong { color: var(--gold); font-weight: 
 /* Meet the Team: bring "Curious about careers?" closer to the last card */
 body.team-page .team-section { padding-bottom: 30px; }
 body.team-page .team-paths-wrapper .paths-section { padding-top: 0; }
+
+/* Meet the Team hero: small label + overlapping headshot row (click to jump to a person) */
+body.team-page .page-hero { padding: 120px 0 60px; }
+.team-hero-eyebrow {
+  display: block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 14px;
+}
+.team-faces { display: flex; justify-content: center; margin-top: 30px; padding-left: 14px; }
+.team-face {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  margin-left: -14px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 168, 75, 0.85);
+  box-shadow: 0 0 0 3px #0E1F3A, 0 10px 22px rgba(0, 0, 0, 0.35);
+  background: #0E1F3A;
+  transition: transform 0.4s var(--ease-out-soft), z-index 0s;
+}
+.team-face img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: var(--photo-pos, center 25%);
+  transform: scale(var(--photo-zoom, 1));
+  transform-origin: var(--photo-origin, center);
+}
+.team-face span {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  transform: translate(-50%, -4px);
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--off-white);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-out-soft);
+}
+.team-face:hover, .team-face:focus-visible { transform: translateY(-6px) scale(1.08); z-index: 2; }
+.team-face:hover span, .team-face:focus-visible span { opacity: 1; transform: translate(-50%, 0); }
+.team-featured-card { scroll-margin-top: 110px; }
+@media (max-width: 768px) {
+  body.team-page .page-hero { padding: 100px 0 40px; }
+  .team-faces { margin-top: 22px; padding-left: 10px; }
+  .team-face { width: 50px; height: 50px; margin-left: -10px; }
+}

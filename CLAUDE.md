@@ -15,7 +15,7 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
 2. **Do not push until Ollie says "push"** (Ollie often batches several changes first). To push, Ollie pastes a GitHub token in chat; push with it inline and never store it:
    `git -c credential.helper= push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" <branch>:main`
    Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
-3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=107**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
+3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=108**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
 4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
 5. **Shareable preview** (Netlify branch deploys are ON): push to branch `redesign-preview` instead of `main` (`... push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" claude/site-updates:refs/heads/redesign-preview`) and it builds at https://redesign-preview--envisionfundraising.netlify.app within ~30s (first few seconds can 404 while it propagates). The live site is untouched. Ollie uses this to gather feedback on the client-facing redesign.
 
@@ -190,7 +190,7 @@ The homepage uses several layered techniques to create a sense of scroll progres
 ### team.html (Complete)
 Meet the Team page with:
 - `<body class="team-page">` for page-specific styling (body-level navy gradient, JS nav color stops)
-- **Page Hero**: "Meet the Team" heading only (the "people crazy enough…" subtitle was removed 2026-12-05)
+- **Page Hero**: small gold "Our leadership" label, "Meet the *Team*", then `.team-faces`: an overlapping row of the six headshots (name shows on hover; each links to its card, ids `team-john`, `team-aidan`, `team-oliver`, `team-michael`, `team-krystal`, `team-megan`). The "people crazy enough…" subtitle was removed 2026-12-05.
 - **`.team-paths-wrapper`**: Wraps both `.team-section` and `.paths-section` in a single div so radial gradient overlays (vignette, gold glow, teal glow) span both sections seamlessly — eliminates the visible seam that occurred when overlays were on separate elements. Both sections have `background: transparent` so the body gradient + wrapper overlays show through.
   - `::before` pseudo-element creates a dark navy veil (200px) that fades the page-hero into the team section
 - **Featured Team** (`.team-featured`): Side-by-side photo + bio cards for:
@@ -249,7 +249,7 @@ Application/contact form page with Netlify form integration:
   - **Submit**: Gold CTA button, client-side validation (required fields + email format)
 - **CTA Section**: "Looking for Something Else?" with Partner With Us + Join a Team links
 - Shared footer + nav with visible nav-links
-- Cache busters: see "Start Here → Workflow" (currently `?v=107` on every page)
+- Cache busters: see "Start Here → Workflow" (currently `?v=108` on every page)
 
 ## Navigation — Unified Across All Pages
 

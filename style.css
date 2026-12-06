@@ -3,7 +3,7 @@
    ============================================ */
 
 /* ---------- GOOGLE FONTS ---------- */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap');
 
 /* ---------- CSS CUSTOM PROPERTIES ---------- */
 :root {
@@ -7361,58 +7361,45 @@ body.about-v2 .page-hero.about-hero p { font-size: 0.98rem; opacity: 0.75; }
   .ab-team-cta { padding: 14px 22px 14px 26px; font-size: 0.96rem; }
 }
 
-/* ===== TEMPORARY: About page heading font trial (remove with the picker before going live) ===== */
+/* About hero: larger award inset */
 .ab-ph--inset { width: 54%; }
-.font-trial {
-  position: fixed;
-  left: 16px;
-  bottom: 16px;
-  z-index: 2000;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  max-width: calc(100vw - 32px);
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: rgba(11, 31, 58, 0.92);
-  border: 1px solid rgba(212, 168, 75, 0.45);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
-  font: 600 12px/1 var(--font-body);
-  color: var(--off-white);
-}
-.font-trial span { margin-right: 4px; color: var(--gold); letter-spacing: 0.5px; text-transform: uppercase; font-size: 10px; }
-.font-trial button {
-  padding: 7px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(245, 240, 235, 0.25);
-  background: transparent;
-  color: var(--off-white);
-  font: inherit;
-  cursor: pointer;
-}
-.font-trial button.is-on { background: var(--gold); border-color: var(--gold); color: var(--navy); }
 
-body.about-v2[data-hfont] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) { transition: none; }
-body.about-v2[data-hfont="fraunces"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) { font-family: "Fraunces", Georgia, serif; font-weight: 380; letter-spacing: -0.01em; }
-body.about-v2[data-hfont="fraunces"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) .highlight { font-weight: 500; font-style: italic; }
-body.about-v2[data-hfont="playfair"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) { font-family: "Playfair Display", Georgia, serif; font-weight: 400; letter-spacing: 0; }
-body.about-v2[data-hfont="playfair"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) .highlight { font-weight: 600; font-style: italic; }
-body.about-v2[data-hfont="dmserif"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; letter-spacing: 0; }
-body.about-v2[data-hfont="dmserif"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) .highlight { font-weight: 400; font-style: italic; }
-body.about-v2[data-hfont="instrument"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: 0; }
-body.about-v2[data-hfont="instrument"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) .highlight { font-weight: 400; font-style: italic; }
-body.about-v2[data-hfont="jakarta"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 400; letter-spacing: -0.02em; }
-body.about-v2[data-hfont="jakarta"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) .highlight { font-weight: 700; }
-@media (max-width: 768px) { .font-trial { left: 8px; right: 8px; bottom: 8px; } }
-/* TEMPORARY font trial on the landing page (h1 + section h2s) */
-body.home-page[data-hfont="fraunces"] :is(h1, h2) { font-family: "Fraunces", Georgia, serif; font-weight: 380; letter-spacing: -0.01em; }
-body.home-page[data-hfont="fraunces"] :is(h1, h2) .highlight { font-weight: 500; font-style: italic; }
-body.home-page[data-hfont="playfair"] :is(h1, h2) { font-family: "Playfair Display", Georgia, serif; font-weight: 400; letter-spacing: 0; }
-body.home-page[data-hfont="playfair"] :is(h1, h2) .highlight { font-weight: 600; font-style: italic; }
-body.home-page[data-hfont="dmserif"] :is(h1, h2) { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; letter-spacing: 0; }
-body.home-page[data-hfont="dmserif"] :is(h1, h2) .highlight { font-weight: 400; font-style: italic; }
-body.home-page[data-hfont="instrument"] :is(h1, h2) { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: 0; }
-body.home-page[data-hfont="instrument"] :is(h1, h2) .highlight { font-weight: 400; font-style: italic; }
-body.home-page[data-hfont="jakarta"] :is(h1, h2) { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 400; letter-spacing: -0.02em; }
-body.home-page[data-hfont="jakarta"] :is(h1, h2) .highlight { font-weight: 700; }
+/* ============================================
+   DISPLAY FONT (2026-12-05): DM Serif Display for all h1/h2 page and section titles.
+   Gold highlight phrases go italic. DM Serif has one weight, so headings are forced to 400 (no faux bold).
+   ============================================ */
+:root { --font-display: "DM Serif Display", Georgia, "Times New Roman", serif; }
+h1, h2, .ab-team-title {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+}
+:is(h1, h2, .ab-team-title) .highlight { font-weight: 400 !important; font-style: italic; }
+
+/* Hero logo sheen v2: the light only touches the logo's letters (masked to the logo), no lit box around it */
+.hero-logo::after {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(105deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0) 43%,
+    rgba(212, 168, 75, 0.6) 47.5%,
+    rgba(255, 248, 228, 0.95) 50%,
+    rgba(212, 168, 75, 0.6) 52.5%,
+    rgba(255, 255, 255, 0) 57%,
+    rgba(255, 255, 255, 0) 100%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  background-repeat: no-repeat;
+  mix-blend-mode: normal;
+  -webkit-mask: url("Photos/Envision Logo - Inspire Change.png") center / 100% 100% no-repeat;
+          mask: url("Photos/Envision Logo - Inspire Change.png") center / 100% 100% no-repeat;
+  animation: logo-sheen 2.2s cubic-bezier(0.4, 0, 0.3, 1) 1.63s 1 forwards;
+}
+@keyframes logo-sheen {
+  0%   { background-position: 100% 0; opacity: 1; }
+  100% { background-position: 0% 0; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-logo::after { animation: none; opacity: 0; } }

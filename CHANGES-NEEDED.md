@@ -151,5 +151,5 @@ Proposed fix: add a `netlify.toml` whose build command deletes those files from 
 ## 13. Sharper homepage intro photo
 - `featured-calgary-streets.jpg` is only 901px wide but shows ~577px wide (about 1,150 pixels on Retina screens), so it looks slightly soft. Ask Ollie for the original from the phone (AirDrop or iCloud, "Actual Size") rather than a copy sent through a messaging app.
 
-## 14. TEMPORARY heading font trial on about.html (2026-12-05)
-- about.html and index.html (landing opens on DM Serif) have a floating "Heading font" picker (`.font-trial`, inline script, extra Google Fonts link marked TEMPORARY) and matching `body.about-v2[data-hfont]` CSS. Once Ollie picks a font, apply it properly (site-wide if wanted) and remove the picker, the extra font link and the trial CSS before pushing to main.
+## 14. Heading font
+- Done 2026-12-05: DM Serif Display chosen and applied to all h1/h2; the temporary picker and trial CSS were removed.

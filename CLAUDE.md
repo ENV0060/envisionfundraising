@@ -15,7 +15,7 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
 2. **Do not push until Ollie says "push"** (Ollie often batches several changes first). To push, Ollie pastes a GitHub token in chat; push with it inline and never store it:
    `git -c credential.helper= push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" <branch>:main`
    Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
-3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=102**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
+3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=104**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
 4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
 5. **Shareable preview** (Netlify branch deploys are ON): push to branch `redesign-preview` instead of `main` (`... push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" claude/site-updates:refs/heads/redesign-preview`) and it builds at https://redesign-preview--envisionfundraising.netlify.app within ~30s (first few seconds can 404 while it propagates). The live site is untouched. Ollie uses this to gather feedback on the client-facing redesign.
 
@@ -46,7 +46,8 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
 | `--dark-card`  | `#141426` | Card backgrounds         |
 
 ### Typography
-- **Headings:** Outfit (800/900 weight; 400 base + 800 gold highlight on mixed-weight hero pages)
+- **Page and section titles (all h1/h2):** DM Serif Display (since 2026-12-05; one weight, so forced to 400; gold highlight phrases are italic). Set in one block at the end of style.css (`--font-display`).
+- **Smaller headings (h3/h4, card titles, eyebrows, buttons):** Outfit
 - **Body:** Inter (400–600 weight)
 - Both loaded via Google Fonts
 
@@ -248,7 +249,7 @@ Application/contact form page with Netlify form integration:
   - **Submit**: Gold CTA button, client-side validation (required fields + email format)
 - **CTA Section**: "Looking for Something Else?" with Partner With Us + Join a Team links
 - Shared footer + nav with visible nav-links
-- Cache busters: see "Start Here → Workflow" (currently `?v=102` on every page)
+- Cache busters: see "Start Here → Workflow" (currently `?v=104` on every page)
 
 ## Navigation — Unified Across All Pages
 
@@ -310,7 +311,7 @@ The locations grid converts to a 3D horizontal auto-scrolling carousel on mobile
 - `scroll-snap-type: none` on mobile carousel (auto-scroll handles positioning)
 - `backdrop-filter: blur()` on dropdown panel
 - Scrolled nav: dynamic JS-driven background (no border/blur/shadow — seamless gradient match)
-- Hero intro animation: `logo-intro` (6s, polygon clip-path reveal + drift), `logo-shimmer` (1.75s at 1.63s delay), `hero-text-in` (staggered at 4.0–4.6s)
+- Hero intro animation: `logo-intro` (6s, polygon clip-path reveal + drift), `logo-sheen` (2.2s at 1.63s delay; the `.hero-logo::after` glint is masked to the logo PNG so only the letters catch the light, no box), `hero-text-in` (staggered at 4.0–4.6s)
 - `clip-path: polygon()` animation for progressive logo reveal — L-shaped polygon hides bottom-right ("Inspire Change.") while keeping left (brackets) fully visible, then collapses notch to reveal
 - `filter: invert(1)` + `mix-blend-mode: screen` on hero logo img and nav logo for dark background rendering
 - `mix-blend-mode: overlay` for hero logo shimmer effect

@@ -7385,9 +7385,9 @@ h1, h2, .ab-team-title {
   background: linear-gradient(105deg,
     rgba(255, 255, 255, 0) 0%,
     rgba(255, 255, 255, 0) 43%,
-    rgba(212, 168, 75, 0.6) 47.5%,
-    rgba(255, 248, 228, 0.95) 50%,
-    rgba(212, 168, 75, 0.6) 52.5%,
+    rgba(196, 206, 222, 0.6) 47.5%,
+    rgba(248, 250, 255, 0.98) 50%,
+    rgba(196, 206, 222, 0.6) 52.5%,
     rgba(255, 255, 255, 0) 57%,
     rgba(255, 255, 255, 0) 100%);
   background-size: 300% 100%;
@@ -7403,3 +7403,23 @@ h1, h2, .ab-team-title {
   100% { background-position: 0% 0; opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-logo::after { animation: none; opacity: 0; } }
+
+/* About hero: no logo (it doubled up with the nav), larger story text, bold phrases stand out */
+body.about-v2 .page-hero.about-hero p {
+  font-size: 1.14rem;
+  line-height: 1.75;
+  opacity: 1;
+  color: rgba(245, 240, 235, 0.78);
+}
+body.about-v2 .page-hero.about-hero p strong { color: var(--gold); font-weight: 700; }
+@media (max-width: 768px) { body.about-v2 .page-hero.about-hero p { font-size: 1.02rem; } }
+
+/* Display font on the Join city titles and the editorial CTA blocks (Launch an Office, Partner With Us, ...) */
+#detail-team-heading,
+.join-city-spotlight h3,
+.team-cta-block h3 {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  letter-spacing: 0 !important;
+}
+.join-city-spotlight h3 .highlight { font-weight: 400 !important; font-style: italic; }

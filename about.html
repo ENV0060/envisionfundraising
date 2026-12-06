@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>About Us — Envision Fundraising Inc.</title>
   <meta name="description" content="Learn about Envision Fundraising — our story, our mission, and why leading charities trust us to power their face-to-face fundraising campaigns across North America.">
-  <link rel="stylesheet" href="style.css?v=99">
+  <link rel="stylesheet" href="style.css?v=101">
+  <!-- TEMPORARY font trial (About page only): remove before going live -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 </head>
 <body class="about-page about-v2">
 
@@ -51,7 +55,7 @@
         <p class="reveal">Envision was founded on a simple principle: fundraising done right means bringing donors, fundraisers and charities together through equal respect. Through hard work and dedicated teams, we've grown from a startup in Ottawa to an established company with more than 500,000 donors behind us and our sights set on a million. We've battled through everything from bad weather to a pandemic, and now we're crossing borders to bring Envision to a city near you. Every conversation is a chance to inspire change, and <strong>we're just getting started.</strong></p>
       </div>
       <div class="ab-hero-media" aria-hidden="false">
-        <figure class="ab-ph ab-ph--main reveal-photo" data-parallax="0.04"><img src="Photos/Company Team Photos/2026 Gala/SLA3437.jpg" alt="The Envision team at the 2026 Gala"></figure>
+        <figure class="ab-ph ab-ph--main reveal-photo" data-parallax="0.04"><img src="Photos/Company Team Photos/2026 Gala/gala-photo.jpg" alt="The Envision team celebrating at the 2026 Gala"></figure>
         <figure class="ab-ph ab-ph--inset reveal-photo" data-parallax="-0.05"><img src="Photos/Company Team Photos/2026 Gala/SLA3497.jpg" alt="An award presented at the 2026 Envision Gala" loading="lazy"></figure>
       </div>
     </div>
@@ -162,6 +166,28 @@
     </div>
   </footer>
 
-  <script src="script.js?v=99"></script>
+<!-- TEMPORARY font trial picker: remove before going live -->
+<div class="font-trial" role="group" aria-label="Heading font trial">
+  <span>Heading font</span>
+  <button type="button" data-hfont="outfit" class="is-on">Outfit (now)</button>
+  <button type="button" data-hfont="fraunces">Fraunces</button>
+  <button type="button" data-hfont="playfair">Playfair</button>
+  <button type="button" data-hfont="dmserif">DM Serif</button>
+  <button type="button" data-hfont="instrument">Instrument Serif</button>
+  <button type="button" data-hfont="jakarta">Plus Jakarta</button>
+</div>
+<script>
+  (function () {
+    var saved = localStorage.getItem("hfont") || "outfit";
+    var set = function (f) {
+      document.body.setAttribute("data-hfont", f);
+      localStorage.setItem("hfont", f);
+      document.querySelectorAll(".font-trial button").forEach(function (b) { b.classList.toggle("is-on", b.dataset.hfont === f); });
+    };
+    document.querySelectorAll(".font-trial button").forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.hfont); }); });
+    set(saved);
+  })();
+</script>
+  <script src="script.js?v=101"></script>
 </body>
 </html>

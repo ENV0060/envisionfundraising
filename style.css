@@ -7360,3 +7360,48 @@ body.about-v2 .page-hero.about-hero p { font-size: 0.98rem; opacity: 0.75; }
   .ab-team-panel { flex-direction: column; align-items: flex-start; gap: 24px; padding: 34px 26px; border-radius: 22px; }
   .ab-team-cta { padding: 14px 22px 14px 26px; font-size: 0.96rem; }
 }
+
+/* ===== TEMPORARY: About page heading font trial (remove with the picker before going live) ===== */
+.ab-ph--inset { width: 54%; }
+.font-trial {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 2000;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(11, 31, 58, 0.92);
+  border: 1px solid rgba(212, 168, 75, 0.45);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  font: 600 12px/1 var(--font-body);
+  color: var(--off-white);
+}
+.font-trial span { margin-right: 4px; color: var(--gold); letter-spacing: 0.5px; text-transform: uppercase; font-size: 10px; }
+.font-trial button {
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 240, 235, 0.25);
+  background: transparent;
+  color: var(--off-white);
+  font: inherit;
+  cursor: pointer;
+}
+.font-trial button.is-on { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+
+body.about-v2[data-hfont] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) { transition: none; }
+body.about-v2[data-hfont="fraunces"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) { font-family: "Fraunces", Georgia, serif; font-weight: 380; letter-spacing: -0.01em; }
+body.about-v2[data-hfont="fraunces"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) .highlight { font-weight: 500; font-style: italic; }
+body.about-v2[data-hfont="playfair"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) { font-family: "Playfair Display", Georgia, serif; font-weight: 400; letter-spacing: 0; }
+body.about-v2[data-hfont="playfair"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) .highlight { font-weight: 600; font-style: italic; }
+body.about-v2[data-hfont="dmserif"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; letter-spacing: 0; }
+body.about-v2[data-hfont="dmserif"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) .highlight { font-weight: 400; font-style: italic; }
+body.about-v2[data-hfont="instrument"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: 0; }
+body.about-v2[data-hfont="instrument"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) .highlight { font-weight: 400; font-style: italic; }
+body.about-v2[data-hfont="jakarta"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 400; letter-spacing: -0.02em; }
+body.about-v2[data-hfont="jakarta"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) .highlight { font-weight: 700; }
+@media (max-width: 768px) { .font-trial { left: 8px; right: 8px; bottom: 8px; } }

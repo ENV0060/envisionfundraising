@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Envision Fundraising Inc. — Fundraising That Moves People</title>
   <meta name="description" content="Envision Fundraising runs face-to-face donor fundraising campaigns on behalf of major charities across Canada and the United States.">
-  <link rel="stylesheet" href="style.css?v=101">
+  <link rel="stylesheet" href="style.css?v=102">
+  <!-- TEMPORARY font trial (About + landing page): remove before going live -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 </head>
 <body class="home-page">
 
@@ -435,6 +439,28 @@
     </div>
   </footer>
 
-  <script src="script.js?v=101"></script>
+<!-- TEMPORARY font trial picker: remove before going live -->
+<div class="font-trial" role="group" aria-label="Heading font trial">
+  <span>Heading font</span>
+  <button type="button" data-hfont="outfit" class="is-on">Outfit (now)</button>
+  <button type="button" data-hfont="fraunces">Fraunces</button>
+  <button type="button" data-hfont="playfair">Playfair</button>
+  <button type="button" data-hfont="dmserif">DM Serif</button>
+  <button type="button" data-hfont="instrument">Instrument Serif</button>
+  <button type="button" data-hfont="jakarta">Plus Jakarta</button>
+</div>
+<script>
+  (function () {
+    var saved = "dmserif"; // landing page opens on DM Serif for this trial
+    var set = function (f) {
+      document.body.setAttribute("data-hfont", f);
+      localStorage.setItem("hfont", f);
+      document.querySelectorAll(".font-trial button").forEach(function (b) { b.classList.toggle("is-on", b.dataset.hfont === f); });
+    };
+    document.querySelectorAll(".font-trial button").forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.hfont); }); });
+    set(saved);
+  })();
+</script>
+  <script src="script.js?v=102"></script>
 </body>
 </html>

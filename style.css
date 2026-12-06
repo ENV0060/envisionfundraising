@@ -7405,3 +7405,14 @@ body.about-v2[data-hfont="instrument"] :is(.ab-hero h1, .ab-values-title, .ab-te
 body.about-v2[data-hfont="jakarta"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 400; letter-spacing: -0.02em; }
 body.about-v2[data-hfont="jakarta"] :is(.ab-hero h1, .ab-values-title, .ab-team-title, .ab-together) .highlight { font-weight: 700; }
 @media (max-width: 768px) { .font-trial { left: 8px; right: 8px; bottom: 8px; } }
+/* TEMPORARY font trial on the landing page (h1 + section h2s) */
+body.home-page[data-hfont="fraunces"] :is(h1, h2) { font-family: "Fraunces", Georgia, serif; font-weight: 380; letter-spacing: -0.01em; }
+body.home-page[data-hfont="fraunces"] :is(h1, h2) .highlight { font-weight: 500; font-style: italic; }
+body.home-page[data-hfont="playfair"] :is(h1, h2) { font-family: "Playfair Display", Georgia, serif; font-weight: 400; letter-spacing: 0; }
+body.home-page[data-hfont="playfair"] :is(h1, h2) .highlight { font-weight: 600; font-style: italic; }
+body.home-page[data-hfont="dmserif"] :is(h1, h2) { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; letter-spacing: 0; }
+body.home-page[data-hfont="dmserif"] :is(h1, h2) .highlight { font-weight: 400; font-style: italic; }
+body.home-page[data-hfont="instrument"] :is(h1, h2) { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: 0; }
+body.home-page[data-hfont="instrument"] :is(h1, h2) .highlight { font-weight: 400; font-style: italic; }
+body.home-page[data-hfont="jakarta"] :is(h1, h2) { font-family: "Plus Jakarta Sans", sans-serif; font-weight: 400; letter-spacing: -0.02em; }
+body.home-page[data-hfont="jakarta"] :is(h1, h2) .highlight { font-weight: 700; }

@@ -254,11 +254,11 @@ Application/contact form page with Netlify form integration:
 ## Navigation — Unified Across All Pages
 
 **Homepage (`index.html`)**:
-- Nav has the logo, visible nav-links (Partner With Us · About Us · Join a Team, added 2026-12-05) and the hamburger
+- Nav has only Inspire Change logo image + hamburger toggle (no visible nav-links)
 - Dropdown uses class `dropdown-audience-links` with labels: Partner With Us, Launch Your Campaign, Join a Team Near You
 
 **Sub-pages (about, team, partner, charities, join, contact)**:
-- Nav has Inspire Change logo image + visible nav-links (Partner With Us · About Us · Join a Team) + hamburger toggle; nav-links are hidden on phones (hamburger only)
+- Nav has Inspire Change logo image + visible nav-links (Partner With Us, Launch a Campaign, Join a Team) + hamburger toggle
 - Nav-links use `margin-left: auto` to push right; `.nav-links ~ .menu-toggle { margin-left: 0 }` scoped to `@media (min-width: 769px)` so hamburger stays far-right on mobile when nav-links are hidden
 - Dropdown panel with full navigation links
 

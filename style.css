@@ -7891,3 +7891,5 @@ body.dropdown-open .float-cta { opacity: 0; pointer-events: none; }
 /* Contact page: the form section is now the last thing before the footer */
 body.apply-page .apply-section { padding-bottom: 110px; }
 @media (max-width: 768px) { body.apply-page .apply-section { padding-bottom: 70px; } }
+/* Required marker drawn by CSS so the label text (which Netlify copies into its emails) stays clean */
+label.is-required::after { content: ' *'; color: var(--gold); font-weight: 700; }

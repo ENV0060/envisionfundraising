@@ -1070,7 +1070,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const charityCard = document.getElementById("charity-card");
     const reasonField = document.getElementById("contact-reason");
     const applyIntro = document.getElementById("apply-intro");
-    const reasonValues = { team: "Join a Team", partner: "Established Office(s) considering partnership" };
+    const reasonValues = { team: "Rep", partner: "Director" };
     const intros = {
       team: "Apply for your new role today. Simply fill in the required fields and write a brief note detailing your reason for reaching out. We will be in touch once we've had time to review your request and associated documents.",
       partner: "Tell us about your team and the city you have in mind. Fill in the required fields and add anything that helps us understand your operation. We'll be in touch to talk through next steps."
@@ -1163,6 +1163,19 @@ document.addEventListener('DOMContentLoaded', () => {
       renderFileList();
     });
 
+    // Email subject line: who it is from and what it is for (Netlify uses the hidden "subject" field)
+    const setSubject = form => {
+      const v = sel => (form.querySelector(sel)?.value || "").trim();
+      const name = [v("[name=first_name]"), v("[name=last_name]")].filter(Boolean).join(" ");
+      if (form.id === "charity-form") {
+        form.querySelector("[name=subject]").value = `New charity enquiry: ${name}${v("[name=organization]") ? " · " + v("[name=organization]") : ""}`;
+      } else {
+        const as = v("[name=applying_as]") || "Rep";
+        const city = v("[name=city_applying]");
+        form.querySelector("[name=subject]").value = `New ${as === "Director" ? "director" : "rep"} applicant: ${name}${city ? " · " + city : ""}`;
+      }
+    };
+
     // Validation + submit (application and charity forms)
     [applyForm, document.getElementById("charity-form")].filter(Boolean).forEach(form => {
       form.addEventListener("submit", (e) => {
@@ -1187,7 +1200,9 @@ document.addEventListener('DOMContentLoaded', () => {
           e.preventDefault();
           const firstError = form.querySelector(".form-group.error");
           if (firstError) firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
         }
+        setSubject(form);
       });
     });
   }

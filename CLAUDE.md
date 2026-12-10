@@ -15,7 +15,7 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
 2. **Do not push until Ollie says "push"** (Ollie often batches several changes first). To push, Ollie pastes a GitHub token in chat; push with it inline and never store it:
    `git -c credential.helper= push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" <branch>:main`
    Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
-3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=125**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
+3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=126**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
 4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
 5. **Shareable preview** (Netlify branch deploys are ON): push to branch `redesign-preview` instead of `main` (`... push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" claude/site-updates:refs/heads/redesign-preview`) and it builds at https://redesign-preview--envisionfundraising.netlify.app within ~30s (first few seconds can 404 while it propagates). The live site is untouched. Ollie uses this to gather feedback on the client-facing redesign.
 
@@ -243,10 +243,10 @@ Interactive city explorer page for team recruitment:
 ### contact.html (Get in Touch, two forms since 2026-12-10)
 - `<body class="partner-page apply-page">`. Hero "Let's get *in touch.*" + "Choose what you're reaching out about and we'll get it to the right team."
 - **Three options** (`.contact-chooser`, `.contact-choice` buttons): the big title is the audience (For Fundraisers · For Charities · For Directors) and the small gold line above is the action (Join a Team · Launch a Campaign · Launch an Office). Each card has an icon circle. With no `?reason=` the page shows only the three cards and "Choose an option above to continue." (no form until someone picks). Clicking one reveals its form, scrolls to it and rewrites the URL to `?reason=team|charity|partner`. Links pass `&city=Name` to preselect City Applying To (the Join page Apply Now / Apply for Directorship buttons do this per city).
-- **Application form** (`name="apply"`, `#apply-card`): fundraisers and directors. Same fields as before (names, city of residence, City Applying To (12 cities), email, phone, preferred contact, file upload, notes). The visible "reason" radios were replaced by a hidden `contact_reason` field set by the chosen option ("Join a Team" / "Established Office(s) considering partnership"); the intro paragraph changes with the option.
+- **Application form** (`name="apply"`, `#apply-card`): fundraisers and directors. Same fields as before (names, city of residence, City Applying To (12 cities), email, phone, preferred contact, file upload, notes). A hidden `applying_as` field (first in the form, so first in the email) is set by the chosen option to "Rep" or "Director"; the intro paragraph changes with the option.
 - **Charity form** (`name="charity"`, `#charity-card`, separate Netlify form so it can notify a different inbox): First Name*, Last Name*, Organization Name*, Email*, Phone, Desired Outreach (National / Provincial / regional), Preferred Method of Contact, Notes & Questions. No location picker or attachments (low barrier; those come up in the first conversation). Submit "Send Enquiry".
 - Validation (required fields + email format) runs on both forms (script.js).
-- Cache busters: see "Start Here → Workflow" (currently `?v=125` on every page)
+- Cache busters: see "Start Here → Workflow" (currently `?v=126` on every page)
 
 ## Navigation — Unified Across All Pages
 
@@ -381,3 +381,8 @@ Partner With Us is now charity-facing, so links aimed at directors ("Launch an O
 ## Contact links and floating button (2026-12-10)
 - Link targets: charity CTAs → `contact.html?reason=charity`; director/office links → `?reason=partner` (Join city "Apply for Directorship" adds `&city=`); fundraiser apply links → `?reason=team` (Join city "Apply Now" adds `&city=`, footer "Apply Now"); generic "Get in Touch" (menu) and footer "Contact Us" → plain `contact.html` (choose an option).
 - `.float-cta`: a gold "Get in touch" pill fixed bottom-right on every page except contact.html; script.js shows it after ~60% of the first screen and hides it when the footer comes into view or the menu is open.
+
+## Netlify form emails (2026-12-10)
+- Netlify copies label text and field names into its notification emails, so required stars are drawn by CSS (`label.is-required::after`), not typed into the label.
+- Each form has a hidden `subject` field that script.js fills on submit: "New rep applicant: First Last · City", "New director applicant: …", "New charity enquiry: First Last · Organization".
+- Field names chosen to read well in the email: `applying_as`, `preferred_contact`, `desired_outreach`.

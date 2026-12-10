@@ -58,18 +58,19 @@ end
 
 # 4. City photos, four shapes each
 order = js[/const cityOrder = \[(.*?)\];/m, 1].scan(/'(\w+)'/).flatten
-city  = js.scan(/(\w+): \{\s*name: '([^']*)',\s*photo: '([^']*)',(?:\s*bannerPos: '([^']*)',)?/).map { |k, n, ph, bp| [k, [n, ph, bp]] }.to_h
+city  = js.scan(/(\w+): {\s*name: '([^']*)',\s*photo: '([^']*)',(.*?)\n      },/m).map { |k, n, ph, rest| [k, [n, ph, rest[/bannerPos: '([^']*)'/, 1], rest[/bannerDesk: '([^']*)'/, 1]]] }.to_h
 order.each do |k|
-  name, ph, banner_pos = city[k]
+  name, ph, banner_pos, banner_desk = city[k]
   img = thumb(ph, 1100)
   label = ph.sub('Location Photos/', '')
   short = name.split(' ').first.gsub(/[^A-Za-z]/, '')
-  [['BD', 'City page banner (desktop)', '1265 / 259', true],
+  [['BD', 'City page banner (desktop)', '1265 / 359', true],
    ['J',  'Join a Team city card',       '3 / 2',      false],
    ['BP', 'City page banner (phone)',    '375 / 240',  false]].each do |pre, where, aspect, wide|
-    banner = pre.start_with?('B') && banner_pos
+    bpos = pre == 'BD' ? (banner_desk || banner_pos) : (pre == 'BP' ? banner_pos : nil)
+    banner = !!bpos
     items << { id: "#{pre}-#{short}", section: 'city', city: name, where: where, label: label,
-               aspect: aspect, pos: banner ? banner_pos : '50% 50%', custom: !!banner, wide: wide, img: img }
+               aspect: aspect, pos: banner ? bpos : '50% 50%', custom: !!banner, wide: wide, img: img }
   end
 end
 

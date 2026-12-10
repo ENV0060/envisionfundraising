@@ -7893,3 +7893,10 @@ body.apply-page .apply-section { padding-bottom: 110px; }
 @media (max-width: 768px) { body.apply-page .apply-section { padding-bottom: 70px; } }
 /* Required marker drawn by CSS so the label text (which Netlify copies into its emails) stays clean */
 label.is-required::after { content: ' *'; color: var(--gold); font-weight: 700; }
+
+/* Join city banner, desktop only (2026-12-10): taller so more of each city photo shows,
+   framed per city with bannerDesk in script.js. Phones keep their own banner. */
+@media (min-width: 769px) {
+  .join-page .page-hero.city-active { padding-top: 220px; }
+  .join-page .page-hero-city-bg img { object-position: var(--banner-desk, 50% 50%) !important; }
+}

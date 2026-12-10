@@ -571,7 +571,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Photos/Company Team Photos/Calgary Team Photos/2026-03-10 13.28.59.jpg': 'center 40%',
       'Photos/Company Team Photos/2026 Gala/SLA3547.jpg': { fit: true, zoom: 1.6 },
       'Photos/Company Team Photos/2026 Gala/SLA3550.jpg': 'center 0%',
-      'Photos/Company Team Photos/2026 Gala/SLA3552.jpg': 'center 0%',
+      'Photos/Company Team Photos/2026 Gala/SLA3552.jpg': { fit: true, zoom: 1.35 }, // award photo: show her head to waist, not cut at the throat
       'Photos/Company Team Photos/2026 Gala/SLA3606.jpg': { fit: true, zoom: 1.4 },
       'Photos/Company Team Photos/Calgary Team Photos/2026-03-10 13.30.14.jpg': 'center 65%',
       'Photos/Company Team Photos/Calgary Team Photos/2026-03-10 13.33.31.jpg': 'center 65%',
@@ -601,6 +601,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ottawa: {
         name: 'Ottawa',
         photo: 'Location Photos/Ottawa, ON.jpg',
+        bannerDesk: '50% 35%', // desktop banner framing (taller banner since 2026-12-10)
         tagline: 'Where it all started.',
         heading: 'The Ottawa Crew',
         description: 'The founding city. Ottawa is where Envision began back in 2014 — a small team with a big idea about how fundraising should actually work.',
@@ -610,6 +611,7 @@ document.addEventListener('DOMContentLoaded', () => {
       toronto: {
         name: 'Toronto / GTA',
         photo: 'Location Photos/Toronto, ON.jpg',
+        bannerDesk: '50% 60%', // desktop banner framing (taller banner since 2026-12-10)
         tagline: 'The biggest stage in the country.',
         heading: 'The Toronto Squad',
         description: 'The biggest market, the biggest energy. Toronto is where campaigns scale and careers accelerate — and with our Mississauga office running since 2018, the team covers the whole GTA. Fast-paced, high-energy, and never boring — if you thrive in the action, Toronto is calling.',
@@ -626,6 +628,7 @@ document.addEventListener('DOMContentLoaded', () => {
       calgary: {
         name: 'Calgary',
         photo: 'Location Photos/Calgary, AB.jpg',
+        bannerDesk: '50% 50%', // desktop banner framing (taller banner since 2026-12-10)
         tagline: 'Alberta grit meets fundraising hustle.',
         heading: 'The Calgary Crew',
         description: 'Calgary doesn\'t mess around. The Alberta crew brings a work ethic that\'s hard to match and a culture that\'s even harder to leave. Run by friends who feel like family, they\'re always looking for their next member.',
@@ -634,6 +637,7 @@ document.addEventListener('DOMContentLoaded', () => {
       edmonton: {
         name: 'Edmonton',
         photo: 'Location Photos/Edmonton, AB.webp',
+        bannerDesk: '50% 60%', // desktop banner framing (taller banner since 2026-12-10)
         tagline: 'Cold winters, warm hearts.',
         heading: 'The Edmonton Team',
         description: 'Don\'t let the winters fool you — the Edmonton team brings the heat. A tight-knit group that punches way above its weight, this office has become a proving ground for some of Envision\'s most talented fundraisers. Small-city roots with big-city ambitions.',
@@ -642,6 +646,7 @@ document.addEventListener('DOMContentLoaded', () => {
       halifax: {
         name: 'Halifax',
         photo: 'Location Photos/Halifax, NS.jpg',
+        bannerDesk: '35% 50%', // desktop banner framing (taller banner since 2026-12-10)
         tagline: 'East coast charm, big-time energy.',
         heading: 'The Halifax Crew',
         description: 'Halifax brings East Coast warmth to everything it does — the kind of place where donors actually want to stop and chat. A tight crew with a big reputation, and plenty of room to make your mark.',
@@ -650,7 +655,8 @@ document.addEventListener('DOMContentLoaded', () => {
       windsor: {
         name: 'Windsor',
         photo: 'Location Photos/Windsor, ON.jpg',
-        bannerPos: 'center 35%', // city-page banner crop: a little more skyline, a little less water
+        bannerPos: 'center 35%',
+        bannerDesk: 'center 35%', // city-page banner crop: a little more skyline, a little less water
         tagline: 'Small city energy, big results.',
         heading: 'The Windsor Team',
         description: 'Right on the border and full of surprises. Windsor is proof that you don\'t need a massive market to build a massive impact. The crew here is close-knit and driven — the kind of team that celebrates every win together. Perfect for someone who wants to make a name for themselves.',
@@ -659,6 +665,7 @@ document.addEventListener('DOMContentLoaded', () => {
       denver: {
         name: 'Denver',
         photo: 'Location Photos/Denver, CO.jpg',
+        bannerDesk: '50% 35%', // desktop banner framing (taller banner since 2026-12-10)
         tagline: 'Mile-high ambitions.',
         heading: 'The Denver Team',
         description: 'Envision goes stateside. Denver is one of our first U.S. offices — a brand-new team in a city that loves the outdoors almost as much as it loves a good cause. Get in early and help write the first chapter of Envision in America.',
@@ -667,6 +674,7 @@ document.addEventListener('DOMContentLoaded', () => {
       houston: {
         name: 'Houston',
         photo: 'Location Photos/Houston, TX.jpg',
+        bannerDesk: '50% 38%', // desktop banner framing (taller banner since 2026-12-10)
         tagline: 'Everything\'s bigger — including the opportunity.',
         heading: 'The Houston Crew',
         description: 'Houston is huge, diverse and full of people who care: perfect territory for face-to-face fundraising. The team here is established and growing quickly. If you want to grow with a team that\'s already moving, this is it.',
@@ -675,6 +683,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dallas: {
         name: 'Dallas',
         photo: 'Location Photos/Dallas, TX.jpg',
+        bannerDesk: '50% 44%', // desktop banner framing (taller banner since 2026-12-10)
         tagline: 'Big city, bigger plans.',
         heading: 'The Dallas Crew',
         description: 'Dallas is big, ambitious and full of people ready to back a good cause: perfect territory for face-to-face fundraising. The team here is established and growing fast. Join now and grow right along with it.',
@@ -683,6 +692,7 @@ document.addEventListener('DOMContentLoaded', () => {
       montreal: {
         name: 'Montreal',
         photo: 'Location Photos/Montreal, QC.jpg',
+        bannerDesk: '50% 50%', // desktop banner framing (taller banner since 2026-12-10)
         tagline: 'Bonjour, Montréal.',
         heading: 'The Montreal Team',
         description: 'Our newest Canadian office. Montreal brings culture, character, and a whole lot of heart — and now it\'s got an Envision team to match. Bilingual? Even better. Get in on the ground floor of something brand new.',
@@ -691,6 +701,7 @@ document.addEventListener('DOMContentLoaded', () => {
       tampa: {
         name: 'Tampa',
         photo: 'Location Photos/Tampa, FL.jpg',
+        bannerDesk: '50% 38%', // desktop banner framing (taller banner since 2026-12-10)
         tagline: 'Sun, salt air and a brand-new team.',
         heading: 'The Tampa Team',
         description: 'Our first U.S. coastal office. Tampa brings beach-town energy, waterfront neighbourhoods and a brand-new team, so the ground floor is wide open. Get in early and help build it from day one.',
@@ -849,6 +860,7 @@ document.addEventListener('DOMContentLoaded', () => {
       heroCityImg.parentElement.classList.remove('no-photo');
       heroCityImg.src = city.photo;
       heroCityImg.style.objectPosition = city.bannerPos || '';
+      heroCityImg.style.setProperty('--banner-desk', city.bannerDesk || city.bannerPos || '50% 50%');
       heroCityImg.alt = city.name;
       heroCityName.textContent = city.name;
       heroCityTagline.textContent = city.tagline;

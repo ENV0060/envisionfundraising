@@ -7888,3 +7888,6 @@ body.dropdown-open .float-cta { opacity: 0; pointer-events: none; }
 @media (max-width: 768px) {
   .float-cta { right: 14px; bottom: 14px; padding: 11px 16px 11px 13px; font-size: 0.84rem; }
 }
+/* Contact page: the form section is now the last thing before the footer */
+body.apply-page .apply-section { padding-bottom: 110px; }
+@media (max-width: 768px) { body.apply-page .apply-section { padding-bottom: 70px; } }

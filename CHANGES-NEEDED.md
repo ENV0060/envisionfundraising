@@ -160,3 +160,5 @@ Proposed fix: add a `netlify.toml` whose build command deletes those files from 
 
 ## 16. Two contact forms need their own email notifications (2026-12-10)
 - contact.html now has two Netlify forms: `apply` (fundraisers + directors) and `charity` (charities). Both are live and detected by Netlify (pushed 2026-12-10). in Netlify: Site → Forms → each form → Form notifications → Email notification, and set the recipient for each (Ollie will provide the two addresses). The first live submission of each form is what makes it appear in Netlify's list.
+
+- **Stock photo check (2026-12-10):** the Windsor city photo (`Location Photos/Windsor, ON.jpg`, 612px) carries Getty Images / iStockphoto licence metadata, i.e. an unlicensed preview. Replace it with a free-licence or Envision-owned photo (Tampa was replaced the same way). Any free-licence city photo needs a `credit` entry in `cityData`.

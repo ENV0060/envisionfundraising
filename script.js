@@ -700,8 +700,9 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       tampa: {
         name: 'Tampa',
-        photo: 'Location Photos/Tampa, FL.jpg',
-        bannerDesk: '50% 38%', // desktop banner framing (taller banner since 2026-12-10)
+        photo: 'Location Photos/Tampa, FL.jpg?v=2',
+        bannerDesk: '50% 55%',
+        credit: { text: 'Photo: Ajay Suresh, CC BY 2.0 (cropped)', url: 'https://commons.wikimedia.org/wiki/File:Florida-5_(45642926561).jpg' }, // free-licence photo: the licence requires this credit // desktop banner framing (taller banner since 2026-12-10)
         tagline: 'Sun, salt air and a brand-new team.',
         heading: 'The Tampa Team',
         description: 'Our first U.S. coastal office. Tampa brings beach-town energy, waterfront neighbourhoods and a brand-new team, so the ground floor is wide open. Get in early and help build it from day one.',
@@ -864,6 +865,12 @@ document.addEventListener('DOMContentLoaded', () => {
       heroCityImg.alt = city.name;
       heroCityName.textContent = city.name;
       heroCityTagline.textContent = city.tagline;
+      const heroCredit = document.getElementById('hero-city-credit');
+      if (heroCredit) {
+        heroCredit.hidden = !city.credit;
+        heroCredit.textContent = city.credit ? city.credit.text : '';
+        heroCredit.href = city.credit ? city.credit.url : '#';
+      }
       pageHero.classList.add('city-active');
 
       // Restart Ken Burns on hero image

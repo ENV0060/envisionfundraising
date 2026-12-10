@@ -610,8 +610,10 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       toronto: {
         name: 'Toronto / GTA',
-        photo: 'Location Photos/Toronto, ON.jpg',
+        photo: 'Location Photos/Toronto, ON - banner.jpg',
+        thumb: 'Location Photos/Toronto, ON.jpg', // sidebar keeps the original photo
         bannerDesk: '50% 60%', // desktop banner framing (taller banner since 2026-12-10)
+        credit: { text: 'Photo: Dillan Payne, CC BY-SA 4.0 (resized)', url: 'https://commons.wikimedia.org/wiki/File:Toronto_Skyline_Panorama_from_Ward%27s_Island,_June_20_2026_(01).jpg' },
         tagline: 'The biggest stage in the country.',
         heading: 'The Toronto Squad',
         description: 'The biggest market, the biggest energy. Toronto is where campaigns scale and careers accelerate — and with our Mississauga office running since 2018, the team covers the whole GTA. Fast-paced, high-energy, and never boring — if you thrive in the action, Toronto is calling.',
@@ -627,8 +629,10 @@ document.addEventListener('DOMContentLoaded', () => {
       },
       calgary: {
         name: 'Calgary',
-        photo: 'Location Photos/Calgary, AB.jpg',
+        photo: 'Location Photos/Calgary, AB - banner.jpg',
+        thumb: 'Location Photos/Calgary, AB.jpg', // sidebar keeps the original photo
         bannerDesk: '50% 50%', // desktop banner framing (taller banner since 2026-12-10)
+        credit: { text: 'Photo: Realc, CC BY-SA 4.0 (resized)', url: 'https://commons.wikimedia.org/wiki/File:Calgary_Skyline_May_2018.jpg' },
         tagline: 'Alberta grit meets fundraising hustle.',
         heading: 'The Calgary Crew',
         description: 'Calgary doesn\'t mess around. The Alberta crew brings a work ethic that\'s hard to match and a culture that\'s even harder to leave. Run by friends who feel like family, they\'re always looking for their next member.',

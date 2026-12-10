@@ -184,13 +184,13 @@ The homepage uses several layered techniques to create a sense of scroll progres
 - Dark hero (`.ab-hero`, `.ab-hero-grid`): left (no logo; it doubled up with the nav) "Built on conversations. **Driven by causes.**" + the Our Story paragraph; right two overlapping Gala photos (`.ab-ph--main` `gala-photo.jpg`, the candid celebration shot Ollie added Dec 2026; `.ab-ph--inset` SLA3497 award, 54% wide), gentle parallax. The headline is the largest thing on the page (up to 3.9rem); the story paragraph is 1.14rem off-white with its bold phrase in gold.
 - `.light-zone#about-content` with the curved gold edges:
   - `.ab-values--strip`: "What we **stand for.**" as one compact row of four (`.ab-v`: navy icon circle + title + one short line drawn from the old value text; 2 × 2 on phones).
-  - `.ab-closing`: `.ab-team-panel`, a navy panel linking to team.html (gold rings, the same six-headshot strip as the team page as decorative spans `.team-faces--panel`, gold pill "Meet the Team →"), then "Ready to work **together?**" and three navy link cards (`.ab-links`, 3 across, stacked on phones): Launch an Office → contact.html?reason=partner, Partner With Us, Join a Team.
+  - `.ab-closing`: `.ab-team-panel`, a navy panel linking to team.html (gold rings, the same seven-headshot strip as the team page as decorative spans `.team-faces--panel`, gold pill "Meet the Team →"), then "Ready to work **together?**" and three navy link cards (`.ab-links`, 3 across, stacked on phones): Launch an Office → contact.html?reason=partner, Partner With Us, Join a Team.
 - Old `.about-values*`, `.about-value`, `.charity-final*` usage on this page is gone (CSS left in place).
 
 ### team.html (Complete)
 Meet the Team page with:
 - `<body class="team-page">` for page-specific styling (body-level navy gradient, JS nav color stops)
-- **Page Hero**: small gold "Our leadership" label, "Meet the *Team*", then `.team-faces`: an overlapping row of the six headshots (each face is a `.team-face-pic` circle that clips the photo, so all are identical in size and rim; `.team-face-name` shows on hover; each links to its card, ids `team-john`, `team-aidan`, `team-oliver`, `team-michael`, `team-krystal`, `team-megan`). The "people crazy enough…" subtitle was removed 2026-12-05.
+- **Page Hero**: small gold "Our leadership" label, "Meet the *Team*", then `.team-faces`: an overlapping row of the seven headshots (each face is a `.team-face-pic` circle that clips the photo, so all are identical in size and rim; `.team-face-name` shows on hover; each links to its card, ids `team-john`, `team-aidan`, `team-oliver`, `team-michael`, `team-krystal`, `team-osama`, `team-megan`). The "people crazy enough…" subtitle was removed 2026-12-05.
 - **`.team-paths-wrapper`**: Wraps both `.team-section` and `.paths-section` in a single div so radial gradient overlays (vignette, gold glow, teal glow) span both sections seamlessly — eliminates the visible seam that occurred when overlays were on separate elements. Both sections have `background: transparent` so the body gradient + wrapper overlays show through.
   - `::before` pseudo-element creates a dark navy veil (200px) that fades the page-hero into the team section
 - **Featured Team** (`.team-featured`): Side-by-side photo + bio cards for:
@@ -199,6 +199,7 @@ Meet the Team page with:
   - Oliver Beatty — Director Liaison & Analytics (real photo: `Photos/Oliver Beatty.png`) — full bio + quote ("Fear in the face of adversity...")
   - Michael Beatty — Payroll & Administration (`Photos/Michael Beatty.png`) — door-to-door fundraiser since 2016 bio, quote "Life is a lot easier if you always do what you say you're going to do."
   - Krystal Shannon — Director of Strategic Partnerships (`Photos/Krystal Shannon.jpg?v=2`, cropped from a phone screenshot to 800px) — "first point of contact" bio (ten years), quote by Angela Davis
+  - Osama Qamrul — Chief Growth Officer (`Photos/Osama Qamrul.jpg`, 800px from the square studio PNG, added 2026-12-10) — two-paragraph bio (16+ years, teams across Canada and the U.S.; relationships, developing leaders), quote "Sustainable growth starts with people…"
   - Megan White — Campaign Coordinator (real photo: `Photos/Megan White.jpg`)
   - Even-numbered cards use `flex-direction: row-reverse` for alternating layout
   - Each has circular photo (200px, gold border), bio text, and italic quote. Photo framing is set per image with inline CSS variables `--photo-pos` (object-position), `--photo-zoom` (scale) and `--photo-origin` (transform-origin) — defaults are centered, no zoom

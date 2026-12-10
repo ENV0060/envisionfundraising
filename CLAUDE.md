@@ -15,7 +15,7 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
 2. **Do not push until Ollie says "push"** (Ollie often batches several changes first). To push, Ollie pastes a GitHub token in chat; push with it inline and never store it:
    `git -c credential.helper= push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" <branch>:main`
    Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
-3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=129**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
+3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=130**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
 4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
 5. **Shareable preview** (Netlify branch deploys are ON): push to branch `redesign-preview` instead of `main` (`... push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" claude/site-updates:refs/heads/redesign-preview`) and it builds at https://redesign-preview--envisionfundraising.netlify.app within ~30s (first few seconds can 404 while it propagates). The live site is untouched. Ollie uses this to gather feedback on the client-facing redesign.
 
@@ -246,7 +246,7 @@ Interactive city explorer page for team recruitment:
 - **Application form** (`name="apply"`, `#apply-card`): fundraisers and directors. Same fields as before (names, city of residence, City Applying To (12 cities), email, phone, preferred contact, file upload, notes). A hidden `applying_as` field (first in the form, so first in the email) is set by the chosen option to "Rep" or "Director"; the intro paragraph changes with the option.
 - **Charity form** (`name="charity"`, `#charity-card`, separate Netlify form so it can notify a different inbox): First Name*, Last Name*, Organization Name*, Email*, Phone, Desired Outreach (National / Provincial / regional), Preferred Method of Contact, Notes & Questions. No location picker or attachments (low barrier; those come up in the first conversation). Submit "Send Enquiry".
 - Validation (required fields + email format) runs on both forms (script.js).
-- Cache busters: see "Start Here → Workflow" (currently `?v=129` on every page)
+- Cache busters: see "Start Here → Workflow" (currently `?v=130` on every page)
 
 ## Navigation — Unified Across All Pages
 

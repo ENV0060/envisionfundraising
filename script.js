@@ -683,7 +683,7 @@ document.addEventListener('DOMContentLoaded', () => {
       dallas: {
         name: 'Dallas',
         photo: 'Location Photos/Dallas, TX.jpg',
-        bannerDesk: '50% 44%', // desktop banner framing (taller banner since 2026-12-10)
+        bannerDesk: '50% 52%', // desktop banner framing (taller banner since 2026-12-10)
         tagline: 'Big city, bigger plans.',
         heading: 'The Dallas Crew',
         description: 'Dallas is big, ambitious and full of people ready to back a good cause: perfect territory for face-to-face fundraising. The team here is established and growing fast. Join now and grow right along with it.',
@@ -692,7 +692,7 @@ document.addEventListener('DOMContentLoaded', () => {
       montreal: {
         name: 'Montreal',
         photo: 'Location Photos/Montreal, QC.jpg',
-        bannerDesk: '50% 50%', // desktop banner framing (taller banner since 2026-12-10)
+        bannerDesk: '50% 45%', // desktop banner framing (taller banner since 2026-12-10)
         tagline: 'Bonjour, Montréal.',
         heading: 'The Montreal Team',
         description: 'Our newest Canadian office. Montreal brings culture, character, and a whole lot of heart — and now it\'s got an Envision team to match. Bilingual? Even better. Get in on the ground floor of something brand new.',
@@ -735,18 +735,35 @@ document.addEventListener('DOMContentLoaded', () => {
     // Render sidebar with all cities except the selected one
     function renderSidebar(excludeKey) {
       sidebar.innerHTML = '';
-      cityOrder.filter(k => k !== excludeKey).forEach((key, i) => {
-        const city = cityData[key];
-        const card = document.createElement('div');
-        card.className = 'join-sidebar-card';
-        card.dataset.city = key;
-        card.innerHTML = `
-          <img src="${city.photo}" alt="${city.name}" loading="lazy">
-          <span class="join-sidebar-name">${city.name}</span>
-        `;
-        sidebar.appendChild(card);
-        // Stagger animation
-        setTimeout(() => card.classList.add('visible'), 80 + i * 60);
+      // Grouped by country, with a small label before each group
+      const usCities = ['denver', 'houston', 'dallas', 'tampa'];
+      const groups = [
+        ['Canada', cityOrder.filter(k => !usCities.includes(k))],
+        ['United States', cityOrder.filter(k => usCities.includes(k))]
+      ];
+      let i = 0;
+      groups.forEach(([country, keys]) => {
+        const shown = keys.filter(k => k !== excludeKey);
+        if (!shown.length) return;
+        const label = document.createElement('div');
+        label.className = 'join-sidebar-country';
+        label.textContent = country;
+        sidebar.appendChild(label);
+        shown.forEach(key => {
+          const city = cityData[key];
+          const card = document.createElement('div');
+          card.className = 'join-sidebar-card';
+          card.dataset.city = key;
+          // city.thumb keeps the original sidebar photo when only the banner photo changes
+          card.innerHTML = `
+            <img src="${city.thumb || city.photo}" alt="${city.name}" loading="lazy">
+            <span class="join-sidebar-name">${city.name}</span>
+          `;
+          sidebar.appendChild(card);
+          // Stagger animation
+          const delay = 80 + i++ * 60;
+          setTimeout(() => card.classList.add('visible'), delay);
+        });
       });
     }
 

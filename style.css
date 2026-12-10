@@ -7918,3 +7918,15 @@ label.is-required::after { content: ' *'; color: var(--gold); font-weight: 700; 
   .join-team-apply { display: inline-flex; position: absolute; top: 22px; right: 24px; padding: 10px 22px; font-size: 0.85rem; }
   .join-team-info #detail-team-heading { padding-right: 150px; }
 }
+
+/* Join city sidebar: Canada / United States group labels (desktop; phones keep the plain row) */
+.join-sidebar-country { display: none; }
+@media (min-width: 769px) {
+  .join-sidebar-country {
+    display: flex; align-items: center; gap: 10px;
+    font: 600 0.7rem/1 var(--font-body); letter-spacing: 1.4px; text-transform: uppercase;
+    color: var(--gold); margin: 8px 0 0;
+  }
+  .join-sidebar-country::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, rgba(212, 168, 75, 0.45), transparent); }
+  .join-sidebar-country:first-child { margin-top: 0; }
+}

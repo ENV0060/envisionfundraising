@@ -15,7 +15,7 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
 2. **Do not push until Ollie says "push"** (Ollie often batches several changes first). To push, Ollie pastes a GitHub token in chat; push with it inline and never store it:
    `git -c credential.helper= push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" <branch>:main`
    Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
-3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=118**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
+3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=120**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
 4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
 5. **Shareable preview** (Netlify branch deploys are ON): push to branch `redesign-preview` instead of `main` (`... push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" claude/site-updates:refs/heads/redesign-preview`) and it builds at https://redesign-preview--envisionfundraising.netlify.app within ~30s (first few seconds can 404 while it propagates). The live site is untouched. Ollie uses this to gather feedback on the client-facing redesign.
 
@@ -129,7 +129,7 @@ To view on phone: same Wi-Fi network, navigate to `http://<laptop-ip>:8080`.
 
 8 sections including decorative curve dividers (stripped down from earlier 10-section version):
 
-1. **Navigation** — Fixed sticky nav with Inspire Change logo image + hamburger (homepage has no visible nav-links). The hamburger opens the **menu panel v2** (2026-12-10, identical on every page): navy gradient with a gold left edge and two faint gold rings, "Menu" eyebrow, four links in the display font with a small descriptor under each (Partner With Us · For charities; Join a Team Near You · Twelve cities, two countries; About Us · Our story and values; Meet the Team · Our leadership), links glide in when it opens, the current page is gold italic with a gold bar (script.js adds `.is-current`), then a gold "Get in Touch" button and the email. No LinkedIn/social links anywhere on the site. Scrolled state: dynamic JS-driven background that samples the body gradient (no border). Desktop padding `14px 0 42px`, mobile `10px 0 32px`.
+1. **Navigation** — Fixed sticky nav with Inspire Change logo image + hamburger (homepage has no visible nav-links). The hamburger opens the **menu panel v2** (2026-12-10, identical on every page): navy gradient with a gold left edge and two faint gold rings, "Menu" eyebrow, four links in the display font (1.22rem, trimmed back to stay subtle; panel 340px on desktop, full width on phones) with a small descriptor under each (Partner With Us · For charities; Join a Team Near You · Twelve cities, two countries; About Us · Our story and values; Meet the Team · Our leadership), links glide in when it opens, the current page is gold italic with a gold bar (script.js adds `.is-current`), then a gold "Get in Touch" button and the email. No LinkedIn/social links anywhere on the site. Scrolled state: dynamic JS-driven background that samples the body gradient (no border). Desktop padding `14px 0 42px`, mobile `10px 0 32px`.
 
 2. **Hero** — Full-viewport with animated intro sequence using **Inspire Change logo** (`Photos/Envision Logo - Inspire Change.png`):
    - Single image with `filter: invert(1)` + `mix-blend-mode: screen` for dark background rendering
@@ -250,7 +250,7 @@ Application/contact form page with Netlify form integration:
   - **Submit**: Gold CTA button, client-side validation (required fields + email format)
 - **CTA Section**: "Looking for Something Else?" with Partner With Us + Join a Team links
 - Shared footer + nav with visible nav-links
-- Cache busters: see "Start Here → Workflow" (currently `?v=118` on every page)
+- Cache busters: see "Start Here → Workflow" (currently `?v=120` on every page)
 
 ## Navigation — Unified Across All Pages
 

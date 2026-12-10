@@ -7741,3 +7741,24 @@ body.team-page .page-hero { padding: 120px 0 60px; }
 @media (prefers-reduced-motion: reduce) {
   .dd-links a, .dd-contact { opacity: 1; transform: none; transition: none; }
 }
+/* Menu panel v2: trimmed back (smaller, quieter) */
+.dropdown-panel { width: 340px; }
+.dropdown-panel-inner { padding: 100px 36px 110px; }
+.dd-eyebrow { font-size: 0.66rem; margin-bottom: 8px; }
+.dd-links a { padding: 12px 0; gap: 2px; border-bottom-color: rgba(212, 168, 75, 0.1); }
+.dd-title { font-size: 1.22rem; }
+.dd-sub { font-size: 0.74rem; color: rgba(245, 240, 235, 0.45); }
+.dd-links a.is-current::before { left: -36px; top: 14px; bottom: 14px; }
+.dd-contact { margin-top: 26px; gap: 10px; }
+.dd-btn { padding: 10px 22px; font-size: 0.84rem; }
+.dd-email { font-size: 0.82rem; }
+.dd-rings { width: 340px; height: 340px; right: -170px; bottom: -140px; border-color: rgba(212, 168, 75, 0.14); outline-color: rgba(212, 168, 75, 0.07); }
+.dropdown-panel .dropdown-logo { left: 36px; opacity: 0.18; }
+.dropdown-panel .dropdown-logo img { height: 26px; }
+@media (max-width: 768px) {
+  .dropdown-panel { width: 100%; }
+  .dropdown-panel-inner { padding: 92px 28px 100px; }
+  .dd-links a.is-current::before { left: -28px; }
+  .dd-title { font-size: 1.2rem; }
+  .dropdown-panel .dropdown-logo { left: 28px; }
+}

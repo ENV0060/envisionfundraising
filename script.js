@@ -163,6 +163,13 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- DROPDOWN MENU PANEL ---------- */
   const menuToggle = document.querySelector('.menu-toggle');
   const dropdownPanel = document.querySelector('.dropdown-panel');
+  // Mark the current page in the menu
+  if (dropdownPanel) {
+    const here = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    dropdownPanel.querySelectorAll('.dd-links a').forEach(a => {
+      if (a.getAttribute('href').toLowerCase() === here) { a.classList.add('is-current'); a.setAttribute('aria-current', 'page'); }
+    });
+  }
 
   if (menuToggle && dropdownPanel) {
     // Create overlay element for closing on click outside

@@ -545,6 +545,7 @@ document.addEventListener('DOMContentLoaded', () => {
       'Photos/Company Team Photos/Vancouver Team Photos/2026-03-10 13.31.11.jpg',
       'Photos/Company Team Photos/Vancouver Team Photos/2026-03-10 13.31.46.jpg',
       'Photos/Company Team Photos/Vancouver Team Photos/2026-03-10 13.33.59.jpg',
+      'Photos/Company Team Photos/WM Vancouver/wm-vancouver-art-gallery.jpg',
       // 2026 Gala — web-sized copies (originals are 5–17 MB camera files kept outside the site)
       'Photos/Company Team Photos/2026 Gala/SLA3342.jpg',
       'Photos/Company Team Photos/2026 Gala/SLA3347.jpg',
@@ -566,6 +567,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // { fit: true } zooms out to show the whole photo over a blurred copy of itself;
     // add zoom (e.g. 1.4) to zoom partway back in, anchored at `pos` (default: top centre).
     const photoFocus = {
+      'Photos/Company Team Photos/WM Vancouver/wm-vancouver-art-gallery.jpg': 'center 72%', // team on the gallery steps, lower half of a tall photo
       'Photos/Company Team Photos/Calgary Team Photos/2026-03-10 13.28.59.jpg': 'center 40%',
       'Photos/Company Team Photos/2026 Gala/SLA3547.jpg': { fit: true, zoom: 1.6 },
       'Photos/Company Team Photos/2026 Gala/SLA3550.jpg': 'center 0%',

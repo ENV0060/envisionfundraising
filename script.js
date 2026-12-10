@@ -839,6 +839,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Update only city-specific content: hero photo + text box
     function renderCityContent(key) {
       const city = cityData[key];
+      // "Apply Now" opens the fundraiser application with this city already chosen
+      const applyBtn = document.getElementById('detail-apply');
+      if (applyBtn) applyBtn.href = `contact.html?reason=team&city=${encodeURIComponent(city.name)}`;
 
       // Update page hero with city info
       heroCityImg.parentElement.classList.remove('no-photo');
@@ -871,6 +874,8 @@ document.addEventListener('DOMContentLoaded', () => {
           document.getElementById('spotlight-city-name').textContent = city.name;
           document.getElementById('spotlight-lead').textContent = opening.lead;
           document.getElementById('spotlight-meta').textContent = `${city.name}-based · Full-time`;
+          const dirApply = document.getElementById('spotlight-apply');
+          if (dirApply) dirApply.href = `contact.html?reason=partner&city=${encodeURIComponent(city.name)}`;
         }
         spotlight.classList.toggle('active', Boolean(opening));
       }
@@ -1068,9 +1073,12 @@ document.addEventListener('DOMContentLoaded', () => {
       team: "Apply for your new role today. Simply fill in the required fields and write a brief note detailing your reason for reaching out. We will be in touch once we've had time to review your request and associated documents.",
       partner: "Tell us about your team and the city you have in mind. Fill in the required fields and add anything that helps us understand your operation. We'll be in touch to talk through next steps."
     };
+    const chooserHint = document.getElementById("contact-hint");
     const choose = (reason, updateUrl) => {
-      const btn = choices.find(b => b.dataset.reason === reason) || choices[0];
+      const btn = choices.find(b => b.dataset.reason === reason);
       choices.forEach(b => { const on = b === btn; b.classList.toggle("is-active", on); b.setAttribute("aria-selected", on); });
+      if (chooserHint) chooserHint.hidden = !!btn;
+      if (!btn) { if (applyCard) applyCard.hidden = true; if (charityCard) charityCard.hidden = true; return; }
       const isCharity = btn.dataset.form === "charity";
       if (applyCard) applyCard.hidden = isCharity;
       if (charityCard) charityCard.hidden = !isCharity;
@@ -1078,10 +1086,22 @@ document.addEventListener('DOMContentLoaded', () => {
         if (reasonField) reasonField.value = reasonValues[btn.dataset.reason];
         if (applyIntro && intros[btn.dataset.reason]) applyIntro.textContent = intros[btn.dataset.reason];
       }
-      if (updateUrl) history.replaceState(null, "", `${location.pathname}?reason=${btn.dataset.reason}`);
+      if (updateUrl) {
+        history.replaceState(null, "", `${location.pathname}?reason=${btn.dataset.reason}`);
+        const card = isCharity ? charityCard : applyCard;
+        if (card) setTimeout(() => card.scrollIntoView({ behavior: "smooth", block: "start" }), 60);
+      }
     };
     choices.forEach(b => b.addEventListener("click", () => choose(b.dataset.reason, true)));
-    choose(new URLSearchParams(window.location.search).get("reason") || "team", false);
+    const params = new URLSearchParams(window.location.search);
+    choose(params.get("reason"), false); // no reason in the link = no form until someone picks
+    // Links from a city page carry the city (e.g. ?reason=team&city=Ottawa): preselect it
+    const cityParam = params.get("city");
+    const citySelect = document.getElementById("city-applying");
+    if (cityParam && citySelect) {
+      const opt = [...citySelect.options].find(o => o.value.toLowerCase() === cityParam.toLowerCase() || o.value.toLowerCase().startsWith(cityParam.toLowerCase()));
+      if (opt) citySelect.value = opt.value;
+    }
     
     const fileInput = document.getElementById('resume');
     const fileList = document.getElementById('file-list');
@@ -1277,5 +1297,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     body.appendChild(btn);
   });
+
+  // ===== Floating "Get in touch" button: appears after the first screen, hides over the footer =====
+  const floatCta = document.querySelector(".float-cta");
+  if (floatCta) {
+    const footer = document.querySelector(".site-footer");
+    const updateFloat = () => {
+      const pastHero = window.scrollY > window.innerHeight * 0.6;
+      const footerTop = footer ? footer.getBoundingClientRect().top : Infinity;
+      floatCta.classList.toggle("is-visible", pastHero && footerTop > window.innerHeight - 40);
+    };
+    window.addEventListener("scroll", () => requestAnimationFrame(updateFloat), { passive: true });
+    window.addEventListener("resize", updateFloat);
+    updateFloat();
+  }
 
 });

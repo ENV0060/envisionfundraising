@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Get in Touch — Envision Fundraising Inc.</title>
   <meta name="description" content="Apply to join the Envision Fundraising team. Fill out our application form and attach your resume to get started on your new career in fundraising.">
-  <link rel="stylesheet" href="style.css?v=122">
+  <link rel="stylesheet" href="style.css?v=123">
 </head>
 <body class="partner-page apply-page">
 
@@ -57,24 +57,29 @@
     <section class="apply-section">
       <div class="container">
         <div class="contact-chooser reveal" role="tablist" aria-label="What are you reaching out about?">
-          <button type="button" class="contact-choice is-active" role="tab" aria-selected="true" data-reason="team" data-form="apply">
+          <button type="button" class="contact-choice" role="tab" aria-selected="false" data-reason="team" data-form="apply">
+            <span class="contact-choice-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11.5" cy="11" r="4"/><circle cx="22" cy="12.5" r="3.2"/><path d="M4 26c0-4.4 3.4-7.5 7.5-7.5s7.5 3.1 7.5 7.5"/><path d="M19.5 19.2c.8-.4 1.6-.6 2.5-.6 3.4 0 6 2.6 6 6.4"/></svg></span>
             <span class="contact-choice-label">For fundraisers</span>
             <span class="contact-choice-title">Join a Team</span>
             <span class="contact-choice-text">Apply to join a team in one of our twelve cities.</span>
           </button>
           <button type="button" class="contact-choice" role="tab" aria-selected="false" data-reason="charity" data-form="charity">
+            <span class="contact-choice-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27s-10-6.2-10-13.2A5.8 5.8 0 0 1 16 10a5.8 5.8 0 0 1 10 3.8C26 20.8 16 27 16 27z"/></svg></span>
             <span class="contact-choice-label">For charities</span>
             <span class="contact-choice-title">Launch a Campaign</span>
             <span class="contact-choice-text">Tell us about your cause and the donors you want to reach.</span>
           </button>
           <button type="button" class="contact-choice" role="tab" aria-selected="false" data-reason="partner" data-form="apply">
+            <span class="contact-choice-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 28h22"/><path d="M8 28V9l9-4v23"/><path d="M17 12h7v16"/><path d="M11.5 12.5h2M11.5 17h2M11.5 21.5h2M20 17h1.5M20 21.5h1.5"/></svg></span>
             <span class="contact-choice-label">For directors</span>
             <span class="contact-choice-title">Launch an Office</span>
             <span class="contact-choice-text">Established teams or those looking to launch something new.</span>
           </button>
         </div>
 
-        <div class="apply-form-card" id="apply-card">
+        <p class="contact-hint" id="contact-hint">Choose an option above to continue.</p>
+
+        <div class="apply-form-card" id="apply-card" hidden>
           <p class="apply-intro" id="apply-intro">Apply for your new role today. Simply fill in the required fields and write a brief note detailing your reason for reaching out. We will be in touch once we've had time to review your request and associated documents.</p>
           <p class="apply-required-note">Fields marked with <span class="required-star">*</span> are required.</p>
 
@@ -326,7 +331,7 @@
             <li><a href="about.html">About Us</a></li>
             <li><a href="team.html">Meet the Team</a></li>
             <li><a href="join.html">Join a Team</a></li>
-            <li><a href="contact.html">Apply Now</a></li>
+            <li><a href="contact.html?reason=team">Apply Now</a></li>
           </ul>
         </nav>
         <div class="sf-col">
@@ -359,6 +364,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=122"></script>
+  <script src="script.js?v=123"></script>
 </body>
 </html>

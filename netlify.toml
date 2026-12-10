@@ -1,0 +1,6 @@
+# Netlify build settings.
+# The site is plain HTML/CSS/JS, so there is nothing to build. The command below only
+# removes internal working files from the published site (they stay in the repository).
+[build]
+  publish = "."
+  command = "rm -rf CLAUDE.md CHANGES-NEEDED.md ./*.docx index-new-logo.html style-new-logo.css join-cramped-save.html style-cramped-save.css tools .gitignore && echo 'Internal files removed from the published site'"

@@ -123,7 +123,7 @@ Change the `@` TXT record to `v=spf1 include:spf.protection.outlook.com -all` â€
 
 ## 9. Stop publishing internal files on the live site
 
-**Status:** Pending (found 2026-10-07; needs Ollie's go-ahead)
+**Status:** Done (2026-12-10): `netlify.toml` build command deletes the internal files from each published deploy.
 **Priority:** High
 
 Netlify publishes every file in the repo, so these are publicly downloadable from envisionfundraising.ca: `CLAUDE.md`, `CHANGES-NEEDED.md`, `Considerations and To-Do's.docx`, `Charity Websites List.docx`, the save-state pages (`index-new-logo.html`, `style-new-logo.css`, `join-cramped-save.html`, `style-cramped-save.css`) and `tools/`.

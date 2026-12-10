@@ -121,6 +121,9 @@ Ruby HTTP server on port 8080. Config in `.claude/launch.json`:
 
 To view on phone: same Wi-Fi network, navigate to `http://<laptop-ip>:8080`.
 
+## Hidden files on the live site
+`netlify.toml` (repo root) runs a build command that deletes CLAUDE.md, CHANGES-NEEDED.md, the .docx files, the save-state pages and `tools/` from every deploy, so they are not publicly downloadable. Add any new internal file to that command.
+
 ## Git
 - Remote: GitHub (`origin`)
 - **Push command**: `git -c credential.helper= push` — bypasses macOS Keychain credential helper which caches stale tokens. Uses inline token auth instead.

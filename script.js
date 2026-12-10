@@ -856,6 +856,8 @@ document.addEventListener('DOMContentLoaded', () => {
       // "Apply Now" opens the fundraiser application with this city already chosen
       const applyBtn = document.getElementById('detail-apply');
       if (applyBtn) applyBtn.href = `contact.html?reason=team&city=${encodeURIComponent(city.name)}`;
+      const applyTop = document.getElementById('detail-apply-top');
+      if (applyTop) applyTop.href = `contact.html?reason=team&city=${encodeURIComponent(city.name)}`;
 
       // Update page hero with city info
       heroCityImg.parentElement.classList.remove('no-photo');

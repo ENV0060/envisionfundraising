@@ -7897,7 +7897,7 @@ label.is-required::after { content: ' *'; color: var(--gold); font-weight: 700; 
 /* Join city banner, desktop only (2026-12-10): taller so more of each city photo shows,
    framed per city with bannerDesk in script.js. Phones keep their own banner. */
 @media (min-width: 769px) {
-  .join-page .page-hero.city-active { padding-top: 220px; }
+  .join-page .page-hero.city-active { padding-top: 150px; }
   .join-page .page-hero-city-bg img { object-position: var(--banner-desk, 50% 50%) !important; }
 }
 
@@ -7909,3 +7909,12 @@ label.is-required::after { content: ' *'; color: var(--gold); font-weight: 700; 
 }
 .page-hero-city-credit:hover { color: var(--gold); }
 .page-hero-city-credit[hidden] { display: none; }
+
+/* Apply Now at the top of the city team card (desktop) so it is visible on landing;
+   phones keep only the button under the collage */
+.join-team-apply { display: none; }
+@media (min-width: 769px) {
+  .join-team-info { position: relative; }
+  .join-team-apply { display: inline-flex; position: absolute; top: 22px; right: 24px; padding: 10px 22px; font-size: 0.85rem; }
+  .join-team-info #detail-team-heading { padding-right: 150px; }
+}

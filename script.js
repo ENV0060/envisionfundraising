@@ -1009,6 +1009,7 @@ document.addEventListener('DOMContentLoaded', () => {
             renderCityContent(cityKey);
             renderSidebar(cityKey);
             selectedCity = cityKey;
+            window.scrollTo(0, 0); // e.g. a footer office link clicked while on another city
           } else {
             // From grid to detail — init collage fresh
             joinExplorer.style.display = 'none';

@@ -65,7 +65,6 @@ order.each do |k|
   label = ph.sub('Location Photos/', '')
   short = name.split(' ').first.gsub(/[^A-Za-z]/, '')
   [['BD', 'City page banner (desktop)', '1265 / 259', true],
-   ['H',  'Homepage city card',          '4 / 3',      false],
    ['J',  'Join a Team city card',       '3 / 2',      false],
    ['BP', 'City page banner (phone)',    '375 / 240',  false]].each do |pre, where, aspect, wide|
     banner = pre.start_with?('B') && banner_pos

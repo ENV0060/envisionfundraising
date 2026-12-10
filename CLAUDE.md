@@ -198,7 +198,7 @@ Meet the Team page with:
   - `::before` pseudo-element creates a dark navy veil (200px) that fades the page-hero into the team section
 - **Featured Team** (`.team-featured`): Side-by-side photo + bio cards for:
   - John MacInnis — CEO & Founder (`Photos/John MacInnis.png?v=2`) — founder-story bio ("Sales showed me…"), quote "Inspire Change."
-  - Aidan Hughes — C.O.O. (`Photos/Aidan Hughes.jpg?v=2`, new studio headshot Dec 2026, cropped square 800px) — new bio (record-setting fundraiser and director; growth, strategy and technology; love for the charities; support), quote "Macro patience, micro speed."
+  - Aidan Hughes — Chief Operating Officer (`Photos/Aidan Hughes.jpg?v=2`, new studio headshot Dec 2026, cropped square 800px) — new bio (record-setting fundraiser and director; growth, strategy and technology; love for the charities; support), quote "Macro patience, micro speed."
   - Oliver Beatty — Director Liaison & Analytics (real photo: `Photos/Oliver Beatty.png`) — full bio + quote ("Fear in the face of adversity...")
   - Michael Beatty — Payroll & Administration (`Photos/Michael Beatty.png`) — door-to-door fundraiser since 2016 bio, quote "Life is a lot easier if you always do what you say you're going to do."
   - Krystal Shannon — Director of Strategic Partnerships (`Photos/Krystal Shannon.jpg?v=2`, cropped from a phone screenshot to 800px) — "first point of contact" bio (ten years), quote by Angela Davis

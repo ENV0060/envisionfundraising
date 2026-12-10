@@ -7762,3 +7762,6 @@ body.team-page .page-hero { padding: 120px 0 60px; }
   .dd-title { font-size: 1.2rem; }
   .dropdown-panel .dropdown-logo { left: 28px; }
 }
+/* Footer brand without tagline: centre the logo against the Get in touch block */
+.sf-top { align-items: center; }
+@media (max-width: 900px) { .sf-top { align-items: flex-start; } }

@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Apply Now — Envision Fundraising Inc.</title>
+  <title>Get in Touch — Envision Fundraising Inc.</title>
   <meta name="description" content="Apply to join the Envision Fundraising team. Fill out our application form and attach your resume to get started on your new career in fundraising.">
-  <link rel="stylesheet" href="style.css?v=121">
+  <link rel="stylesheet" href="style.css?v=122">
 </head>
 <body class="partner-page apply-page">
 
@@ -46,8 +46,8 @@
   <!-- ========== PAGE HERO ========== -->
   <section class="page-hero">
     <div class="container">
-      <h1 class="reveal">Become an <span class="highlight">Envisionite</span> Today</h1>
-      <p class="reveal">Your next chapter starts here.</p>
+      <h1 class="reveal">Let&rsquo;s get <span class="highlight">in touch.</span></h1>
+      <p class="reveal">Choose what you&rsquo;re reaching out about and we&rsquo;ll get it to the right team.</p>
     </div>
   </section>
 
@@ -56,8 +56,26 @@
 
     <section class="apply-section">
       <div class="container">
-        <div class="apply-form-card reveal">
-          <p class="apply-intro">Apply for your new role today. Simply fill in the required fields and write a brief note detailing your reason for reaching out. We will be in touch once we've had time to review your request and associated documents.</p>
+        <div class="contact-chooser reveal" role="tablist" aria-label="What are you reaching out about?">
+          <button type="button" class="contact-choice is-active" role="tab" aria-selected="true" data-reason="team" data-form="apply">
+            <span class="contact-choice-label">For fundraisers</span>
+            <span class="contact-choice-title">Join a Team</span>
+            <span class="contact-choice-text">Apply to join a team in one of our twelve cities.</span>
+          </button>
+          <button type="button" class="contact-choice" role="tab" aria-selected="false" data-reason="charity" data-form="charity">
+            <span class="contact-choice-label">For charities</span>
+            <span class="contact-choice-title">Launch a Campaign</span>
+            <span class="contact-choice-text">Tell us about your cause and the donors you want to reach.</span>
+          </button>
+          <button type="button" class="contact-choice" role="tab" aria-selected="false" data-reason="partner" data-form="apply">
+            <span class="contact-choice-label">For directors</span>
+            <span class="contact-choice-title">Launch an Office</span>
+            <span class="contact-choice-text">Established teams or those looking to launch something new.</span>
+          </button>
+        </div>
+
+        <div class="apply-form-card" id="apply-card">
+          <p class="apply-intro" id="apply-intro">Apply for your new role today. Simply fill in the required fields and write a brief note detailing your reason for reaching out. We will be in touch once we've had time to review your request and associated documents.</p>
           <p class="apply-required-note">Fields marked with <span class="required-star">*</span> are required.</p>
 
           <form name="apply" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" class="apply-form" id="apply-form" novalidate>
@@ -114,29 +132,7 @@
               </div>
             </div>
 
-            <!-- Reason for Contact -->
-            <div class="form-row">
-              <div class="form-group">
-                <label>Which Best Describes Your Reason for Contacting Us?</label>
-                <div class="select-circles">
-                  <label class="select-circle-label">
-                    <input type="radio" name="contact_reason" value="Join a Team" checked>
-                    <span class="select-circle"></span>
-                    Join a Team
-                  </label>
-                  <label class="select-circle-label">
-                    <input type="radio" name="contact_reason" value="Charity looking to launch a campaign">
-                    <span class="select-circle"></span>
-                    Charity looking to launch a campaign
-                  </label>
-                  <label class="select-circle-label">
-                    <input type="radio" name="contact_reason" value="Established Office(s) considering partnership">
-                    <span class="select-circle"></span>
-                    Established Office(s) considering partnership
-                  </label>
-                </div>
-              </div>
-            </div>
+            <input type="hidden" name="contact_reason" id="contact-reason" value="Join a Team">
 
             <!-- Preferred Contact Method -->
             <div class="form-row">
@@ -190,6 +186,93 @@
               <button type="submit" class="btn btn-gold btn-submit">Submit Application</button>
             </div>
 
+          </form>
+        </div>
+
+        <!-- Charity enquiry form (separate Netlify form so it can go to its own inbox) -->
+        <div class="apply-form-card" id="charity-card" hidden>
+          <p class="apply-intro">Tell us a little about your organization and how to reach you. We'll follow up to talk through your goals, the areas you'd like to reach and what a campaign could look like.</p>
+          <p class="apply-required-note">Fields marked with <span class="required-star">*</span> are required.</p>
+
+          <form name="charity" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="apply-form" id="charity-form" novalidate>
+            <input type="hidden" name="form-name" value="charity">
+            <p class="hidden-field" style="display:none;"><label>Don't fill this out: <input name="bot-field"></label></p>
+
+            <div class="form-row form-row--half">
+              <div class="form-group">
+                <label for="c-first-name">First Name <span class="required-star">*</span></label>
+                <input type="text" id="c-first-name" name="first_name" required placeholder="First name">
+              </div>
+              <div class="form-group">
+                <label for="c-last-name">Last Name <span class="required-star">*</span></label>
+                <input type="text" id="c-last-name" name="last_name" required placeholder="Last name">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-org">Organization Name <span class="required-star">*</span></label>
+                <input type="text" id="c-org" name="organization" required placeholder="Your charity or organization">
+              </div>
+            </div>
+
+            <div class="form-row form-row--half">
+              <div class="form-group">
+                <label for="c-email">Email <span class="required-star">*</span></label>
+                <input type="email" id="c-email" name="email" required placeholder="you@organization.org">
+              </div>
+              <div class="form-group">
+                <label for="c-phone">Phone Number</label>
+                <input type="tel" id="c-phone" name="phone" placeholder="+1 (000) 000-0000">
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Desired Outreach</label>
+                <div class="select-circles select-circles--inline">
+                  <label class="select-circle-label">
+                    <input type="radio" name="outreach" value="National" checked>
+                    <span class="select-circle"></span>
+                    National
+                  </label>
+                  <label class="select-circle-label">
+                    <input type="radio" name="outreach" value="Provincial / regional">
+                    <span class="select-circle"></span>
+                    Provincial / regional
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label>Preferred Method of Contact</label>
+                <div class="select-circles select-circles--inline">
+                  <label class="select-circle-label">
+                    <input type="radio" name="contact_method" value="Email" checked>
+                    <span class="select-circle"></span>
+                    Email
+                  </label>
+                  <label class="select-circle-label">
+                    <input type="radio" name="contact_method" value="Phone">
+                    <span class="select-circle"></span>
+                    Phone
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="c-notes">Notes &amp; Questions</label>
+                <textarea id="c-notes" name="notes" rows="5" placeholder="Anything you'd like us to know about your cause or what you're looking for."></textarea>
+              </div>
+            </div>
+
+            <div class="form-row form-submit-row">
+              <button type="submit" class="btn btn-gold btn-submit">Send Enquiry</button>
+            </div>
           </form>
         </div>
       </div>
@@ -276,6 +359,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=121"></script>
+  <script src="script.js?v=122"></script>
 </body>
 </html>

@@ -157,3 +157,6 @@ Proposed fix: add a `netlify.toml` whose build command deletes those files from 
 ## 15. Dallas office (added 2026-12-05)
 - Added everywhere (map, timeline, ticker, Join page, apply form). Year set to 2026 as an assumption: confirm with Ollie.
 - Office count ("16 offices", "From one office to sixteen.") still not updated for Tampa or Dallas: confirm the real number.
+
+## 16. Two contact forms need their own email notifications (2026-12-10)
+- contact.html now has two Netlify forms: `apply` (fundraisers + directors) and `charity` (charities). After the next push to main, in Netlify: Site → Forms → each form → Form notifications → Email notification, and set the recipient for each (Ollie will provide the two addresses). The first live submission of each form is what makes it appear in Netlify's list.

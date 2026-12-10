@@ -1057,18 +1057,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const applyForm = document.getElementById('apply-form');
   if (applyForm) {
-    // Preselect contact reason from links like contact.html?reason=charity
-    const reasonValues = {
-      team: 'Join a Team',
-      charity: 'Charity looking to launch a campaign',
-      partner: 'Established Office(s) considering partnership'
+    // Contact page: three options; charities get their own form, fundraisers and directors share the application
+    const choices = [...document.querySelectorAll(".contact-choice")];
+    const applyCard = document.getElementById("apply-card");
+    const charityCard = document.getElementById("charity-card");
+    const reasonField = document.getElementById("contact-reason");
+    const applyIntro = document.getElementById("apply-intro");
+    const reasonValues = { team: "Join a Team", partner: "Established Office(s) considering partnership" };
+    const intros = {
+      team: "Apply for your new role today. Simply fill in the required fields and write a brief note detailing your reason for reaching out. We will be in touch once we've had time to review your request and associated documents.",
+      partner: "Tell us about your team and the city you have in mind. Fill in the required fields and add anything that helps us understand your operation. We'll be in touch to talk through next steps."
     };
-    const reasonParam = new URLSearchParams(window.location.search).get('reason');
-    if (reasonValues[reasonParam]) {
-      const reasonInput = applyForm.querySelector(`input[name="contact_reason"][value="${reasonValues[reasonParam]}"]`);
-      if (reasonInput) reasonInput.checked = true;
-    }
-
+    const choose = (reason, updateUrl) => {
+      const btn = choices.find(b => b.dataset.reason === reason) || choices[0];
+      choices.forEach(b => { const on = b === btn; b.classList.toggle("is-active", on); b.setAttribute("aria-selected", on); });
+      const isCharity = btn.dataset.form === "charity";
+      if (applyCard) applyCard.hidden = isCharity;
+      if (charityCard) charityCard.hidden = !isCharity;
+      if (!isCharity) {
+        if (reasonField) reasonField.value = reasonValues[btn.dataset.reason];
+        if (applyIntro && intros[btn.dataset.reason]) applyIntro.textContent = intros[btn.dataset.reason];
+      }
+      if (updateUrl) history.replaceState(null, "", `${location.pathname}?reason=${btn.dataset.reason}`);
+    };
+    choices.forEach(b => b.addEventListener("click", () => choose(b.dataset.reason, true)));
+    choose(new URLSearchParams(window.location.search).get("reason") || "team", false);
+    
     const fileInput = document.getElementById('resume');
     const fileList = document.getElementById('file-list');
     const uploadArea = document.getElementById('file-upload-area');
@@ -1127,46 +1141,32 @@ document.addEventListener('DOMContentLoaded', () => {
       renderFileList();
     });
 
-    // Validation + submit
-    applyForm.addEventListener('submit', (e) => {
-      let valid = true;
-      // Clear previous errors
-      applyForm.querySelectorAll('.form-group.error').forEach(g => g.classList.remove('error'));
-      applyForm.querySelectorAll('.form-error-msg').forEach(m => m.remove());
-
-      const required = applyForm.querySelectorAll('[required]');
-      required.forEach(field => {
-        const group = field.closest('.form-group');
-        if (!field.value.trim()) {
+    // Validation + submit (application and charity forms)
+    [applyForm, document.getElementById("charity-form")].filter(Boolean).forEach(form => {
+      form.addEventListener("submit", (e) => {
+        let valid = true;
+        form.querySelectorAll(".form-group.error").forEach(g => g.classList.remove("error"));
+        form.querySelectorAll(".form-error-msg").forEach(m => m.remove());
+        const flag = (field, text) => {
           valid = false;
-          group.classList.add('error');
-          const msg = document.createElement('span');
-          msg.className = 'form-error-msg';
-          msg.textContent = 'This field is required.';
-          group.appendChild(msg);
+          const group = field.closest(".form-group");
+          group.classList.add("error");
+          if (!group.querySelector(".form-error-msg")) {
+            const msg = document.createElement("span");
+            msg.className = "form-error-msg";
+            msg.textContent = text;
+            group.appendChild(msg);
+          }
+        };
+        form.querySelectorAll("[required]").forEach(field => { if (!field.value.trim()) flag(field, "This field is required."); });
+        const emailField = form.querySelector("input[type=email]");
+        if (emailField && emailField.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim())) flag(emailField, "Please enter a valid email address.");
+        if (!valid) {
+          e.preventDefault();
+          const firstError = form.querySelector(".form-group.error");
+          if (firstError) firstError.scrollIntoView({ behavior: "smooth", block: "center" });
         }
       });
-
-      // Email format check
-      const emailField = document.getElementById('email');
-      if (emailField.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailField.value.trim())) {
-        valid = false;
-        const group = emailField.closest('.form-group');
-        group.classList.add('error');
-        if (!group.querySelector('.form-error-msg')) {
-          const msg = document.createElement('span');
-          msg.className = 'form-error-msg';
-          msg.textContent = 'Please enter a valid email address.';
-          group.appendChild(msg);
-        }
-      }
-
-      if (!valid) {
-        e.preventDefault();
-        // Scroll to first error
-        const firstError = applyForm.querySelector('.form-group.error');
-        if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
     });
   }
 

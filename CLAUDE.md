@@ -15,7 +15,7 @@ Multi-page marketing website for **Envision Fundraising Inc.**, a Canadian/US co
 2. **Do not push until Ollie says "push"** (Ollie often batches several changes first). To push, Ollie pastes a GitHub token in chat; push with it inline and never store it:
    `git -c credential.helper= push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" <branch>:main`
    Then confirm the change is live on envisionfundraising.ca (curl the page / script with a cache-busting query) and remind Ollie to delete the token.
-3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=121**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
+3. **Cache busters**: every page links `style.css?v=N` and `script.js?v=N` (currently **v=122**). Bump N on all 7 pages whenever CSS or JS changes. Images replaced under the same filename also need a `?v=` (e.g. `John MacInnis.png?v=2`).
 4. Keep `CLAUDE.md` and `CHANGES-NEEDED.md` (open to-dos) up to date as part of each change.
 5. **Shareable preview** (Netlify branch deploys are ON): push to branch `redesign-preview` instead of `main` (`... push "https://x-access-token:<TOKEN>@github.com/ENV0060/envisionfundraising.git" claude/site-updates:refs/heads/redesign-preview`) and it builds at https://redesign-preview--envisionfundraising.netlify.app within ~30s (first few seconds can 404 while it propagates). The live site is untouched. Ollie uses this to gather feedback on the client-facing redesign.
 
@@ -237,20 +237,14 @@ Interactive city explorer page for team recruitment:
 - **Nav Contrast**: When city photo hero is active, `body.join-city-active` adds heavier text-shadow on nav links and drop-shadow on logo/hamburger for readability over photos.
 - Shared footer + nav with visible nav-links
 
-### contact.html (Complete — Apply Page)
-Application/contact form page with Netlify form integration:
-- `<body class="partner-page apply-page">` — reuses dark navy theme + apply-specific overrides
-- **Page Hero**: "Become an Envisionite Today" heading + "Your next chapter starts here." subtitle. Compact hero padding (`90px 0 24px` via `body.apply-page .page-hero`).
-- **Apply Form** (`.apply-form`): Netlify-powered form (`data-netlify="true"`, `name="apply"`) with honeypot spam protection (`netlify-honeypot="bot-field"`), `enctype="multipart/form-data"` for file uploads.
-  - Form fields: First Name\*, Last Name\*, City of Residence, City Applying To\* (select dropdown with 12 cities (Toronto / GTA covers Mississauga)), Email\*, Phone Number
-  - **Contact Reason**: Radio group with custom selection circles (`.select-circle`) — "Join a Team" (default), "Charity looking to launch a campaign", "Established Office(s) considering partnership"
-  - **Preferred Contact Method**: Inline radio group — Email (default), Phone
-  - **File Upload**: Drag-and-drop area with file list + remove buttons. Uses DataTransfer API for managing multiple files. Accepts PDF, DOC, DOCX, TXT, RTF, JPG, JPEG, PNG.
-  - **Notes & Questions**: Textarea
-  - **Submit**: Gold CTA button, client-side validation (required fields + email format)
+### contact.html (Get in Touch, two forms since 2026-12-10)
+- `<body class="partner-page apply-page">`. Hero "Let's get *in touch.*" + "Choose what you're reaching out about and we'll get it to the right team."
+- **Three options** (`.contact-chooser`, `.contact-choice` buttons): Join a Team (fundraisers) · Launch a Campaign (charities) · Launch an Office (directors). Clicking one swaps the form and rewrites the URL to `?reason=team|charity|partner`; links from elsewhere use the same parameter (default `team`).
+- **Application form** (`name="apply"`, `#apply-card`): fundraisers and directors. Same fields as before (names, city of residence, City Applying To (12 cities), email, phone, preferred contact, file upload, notes). The visible "reason" radios were replaced by a hidden `contact_reason` field set by the chosen option ("Join a Team" / "Established Office(s) considering partnership"); the intro paragraph changes with the option.
+- **Charity form** (`name="charity"`, `#charity-card`, separate Netlify form so it can notify a different inbox): First Name*, Last Name*, Organization Name*, Email*, Phone, Desired Outreach (National / Provincial / regional), Preferred Method of Contact, Notes & Questions. No location picker or attachments (low barrier; those come up in the first conversation). Submit "Send Enquiry".
+- Validation (required fields + email format) runs on both forms (script.js).
 - **CTA Section**: "Looking for Something Else?" with Partner With Us + Join a Team links
-- Shared footer + nav with visible nav-links
-- Cache busters: see "Start Here → Workflow" (currently `?v=121` on every page)
+- Cache busters: see "Start Here → Workflow" (currently `?v=122` on every page)
 
 ## Navigation — Unified Across All Pages
 

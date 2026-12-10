@@ -7765,3 +7765,61 @@ body.team-page .page-hero { padding: 120px 0 60px; }
 /* Footer brand without tagline: centre the logo against the Get in touch block */
 .sf-top { align-items: center; }
 @media (max-width: 900px) { .sf-top { align-items: flex-start; } }
+
+/* ============================================
+   CONTACT PAGE: three options, two forms (2026-12-10)
+   ============================================ */
+.contact-chooser {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  max-width: 780px;
+  margin: 0 auto 22px;
+}
+.contact-choice {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 20px 20px 22px;
+  text-align: left;
+  border-radius: 18px;
+  border: 1px solid rgba(212, 168, 75, 0.22);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--off-white);
+  cursor: pointer;
+  transition: border-color 0.3s ease, background 0.3s ease, translate 0.4s var(--ease-out-soft), box-shadow 0.3s ease;
+}
+.contact-choice:hover { border-color: rgba(212, 168, 75, 0.5); translate: 0 -2px; }
+.contact-choice.is-active {
+  border-color: var(--gold);
+  background: radial-gradient(ellipse 90% 120% at 0% 0%, rgba(212, 168, 75, 0.16), transparent 70%), rgba(255, 255, 255, 0.05);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.3);
+}
+.contact-choice.is-active::after {
+  content: '';
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%230B1F3A' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+.contact-choice-label {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.66rem;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.contact-choice-title { font-family: var(--font-display); font-size: 1.3rem; color: var(--white); }
+.contact-choice-text { font-size: 0.84rem; line-height: 1.5; color: rgba(245, 240, 235, 0.62); }
+.apply-form-card[hidden] { display: none; }
+@media (max-width: 768px) {
+  .contact-chooser { grid-template-columns: 1fr; gap: 10px; }
+  .contact-choice { padding: 16px 18px; }
+  .contact-choice-text { display: none; }
+}
